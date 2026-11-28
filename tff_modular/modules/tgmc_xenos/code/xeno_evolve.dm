@@ -23,7 +23,7 @@
 /datum/action/cooldown/alien/tgmc/generic_evolve/update_button_status(atom/movable/screen/movable/action_button/button, force)
 	. = ..()
 	var/mob/living/carbon/alien/adult/tgmc/alien_owner = owner
-	var/percentage_shown = "[round(CLAMP01((world.time - alien_owner.birth_time - alien_owner.evolution_time) / alien_owner.evolution_time) * 100, 1)]"
+	var/percentage_shown = "[round(CLAMP01((world.time - alien_owner.birth_time - alien_owner.evolution_time) / alien_owner.evolution_time) * 100, 0.1)]"
 	button.maptext_x = (length(percentage_shown) >= 3) ? 0 : 1
 	button.maptext = MAPTEXT_TINY_UNICODE("<span style='text-align: center'>[percentage_shown]%</span>")
 
