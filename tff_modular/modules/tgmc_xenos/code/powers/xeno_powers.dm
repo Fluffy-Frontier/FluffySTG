@@ -235,3 +235,50 @@
 	playsound(xeno_owner, 'sound/effects/stonedoor_openclose.ogg', 30, TRUE)
 	build_all_button_icons(UPDATE_BUTTON_OVERLAY)
 	xeno_owner.update_icons()
+
+
+// Способность строить штуки! (Да пришлось ее полностью скопировать из-за статик листа)
+/datum/action/cooldown/alien/make_structure/tgmc_resin
+	name = "Secrete Resin"
+	desc = "Secrete tough malleable resin."
+	button_icon_state = "alien_resin"
+	plasma_cost = 55
+	/// A list of all structures we can make.
+	var/static/list/structures = list(
+		"resin wall" = /obj/structure/alien/resin/wall,
+		"resin membrane" = /obj/structure/alien/resin/membrane,
+		"resin nest" = /obj/structure/bed/nest,
+		"resin door" = /obj/structure/mineral_door/tgmc_xeno,
+	)
+	var/build_duration = 1.5 SECONDS
+
+// Snowflake to check for multiple types of alien resin structures
+/datum/action/cooldown/alien/make_structure/tgmc_resin/check_for_duplicate()
+	for(var/blocker_name in structures)
+		var/obj/structure/blocker_type = structures[blocker_name]
+		if(locate(blocker_type) in owner.loc)
+			to_chat(owner, span_warning("There is already a resin structure there!"))
+			return FALSE
+
+	return TRUE
+
+/datum/action/cooldown/alien/make_structure/tgmc_resin/Activate(atom/target)
+	var/choice = tgui_input_list(owner, "Select a shape to build", "Resin building", structures)
+	if(isnull(choice) || QDELETED(src) || QDELETED(owner) || !check_for_duplicate() || !IsAvailable(feedback = TRUE))
+		return FALSE
+
+	var/obj/structure/choice_path = structures[choice]
+	if(!ispath(choice_path))
+		return FALSE
+
+	owner.visible_message(
+		span_notice("[owner] vomits up a thick purple substance and begins to shape it."),
+		span_notice("You shape a [choice] out of resin."),
+	)
+	//NOVA EDIT START - Roundstart xenohybrid organs
+	if(build_duration && !do_after(owner, build_duration))
+		owner.balloon_alert(owner, "interrupted!")
+		return
+	//NOVA EDIT END
+	new choice_path(owner.loc)
+	return TRUE
