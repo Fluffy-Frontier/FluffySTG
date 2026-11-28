@@ -4,6 +4,7 @@
 	name = "Evolve"
 	desc = "Allows us to evolve to a higher caste of our type, if there is not one already."
 	button_icon_state = "evolution"
+	transparent_when_unavailable = FALSE
 	/// What type this ability will turn the owner into upon completion
 	var/type_to_evolve_into
 
@@ -13,6 +14,33 @@
 		return
 	var/mob/living/carbon/alien/target_alien = owner
 	plasma_cost = target_alien.get_max_plasma() //This ability should always require that a xeno be at their max plasma capacity to use
+
+/datum/action/cooldown/alien/tgmc/generic_evolve/create_button(mob/viewer)
+	var/atom/movable/screen/movable/action_button/button = ..()
+	button.maptext_x = 1
+	return button
+
+/datum/action/cooldown/alien/tgmc/generic_evolve/update_button_status(atom/movable/screen/movable/action_button/button, force)
+	. = ..()
+	var/mob/living/carbon/alien/adult/tgmc/alien_owner = owner
+	var/percentage_shown = "[round(world.time / (alien_owner.birth_time + alien_owner.evolution_time) * 100, 0.1)]"
+	button.maptext_x = (length(percentage_shown) >= 3) ? 0 : 1
+	button.maptext = MAPTEXT_TINY_UNICODE("<span style='text-align: center'>[percentage_shown]%</span>")
+
+/datum/action/cooldown/alien/tgmc/generic_evolve/IsAvailable(feedback)
+	. = ..()
+	if(!.)
+		return FALSE
+	if(!isalien(owner))
+		return FALSE
+
+	var/mob/living/carbon/alien/adult/tgmc/alien_owner = owner
+	if(world.time >= (alien_owner.birth_time + alien_owner.evolution_time))
+		return FALSE
+	if(alien_owner.movement_type & VENTCRAWLING)
+		return FALSE
+
+	return TRUE
 
 /datum/action/cooldown/alien/tgmc/generic_evolve/Activate()
 	var/mob/living/carbon/alien/adult/tgmc/evolver = owner
@@ -42,10 +70,6 @@
 		to_chat(evolver, span_bolddanger("The death of our queen... We can't seem to gather the mental energy required to evolve..."))
 		return FALSE
 
-	if(evolver.has_evolved_recently)
-		evolver.balloon_alert(evolver, "can evolve in 1.5 minutes") //Make that 1.5 variable later, but it keeps fucking up for me :(
-		return FALSE
-
 	var/new_beno = new type_to_evolve_into(evolver.loc)
 	evolver.alien_evolve(new_beno)
 	return TRUE
@@ -69,16 +93,3 @@
 		mind.transfer_to(new_xeno)
 	drop_all_held_items()
 	qdel(src)
-
-/// Called when a larva or xeno evolves, adds a configurable timer on evolving again to the xeno
-/mob/living/carbon/alien/adult/tgmc/proc/has_just_evolved()
-	if(has_evolved_recently)
-		return
-	has_evolved_recently = TRUE
-	addtimer(CALLBACK(src, PROC_REF(can_evolve_once_again)), evolution_cooldown_time)
-
-/// Allows xenos to evolve again if they are currently unable to
-/mob/living/carbon/alien/adult/tgmc/proc/can_evolve_once_again()
-	if(!has_evolved_recently)
-		return
-	has_evolved_recently = FALSE

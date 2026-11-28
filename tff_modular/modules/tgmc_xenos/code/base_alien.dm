@@ -36,10 +36,9 @@
 	var/alt_inhands_file = 'tff_modular/modules/tgmc_xenos/icons/big_xenos.dmi'
 	/// Setting this will give a xeno generic_evolve set to evolve them into this type
 	var/next_evolution
-	/// Keeps track of if a xeno has evolved recently, if so then we prevent them from evolving until that time is up
-	var/has_evolved_recently = FALSE
 	/// How long xenos should be unable to evolve after recently evolving
-	var/evolution_cooldown_time = 90 SECONDS
+	var/evolution_time = 90 SECONDS
+	var/birth_time
 	/// Determines if a xeno is unable to use abilities
 	var/unable_to_use_abilities = FALSE
 	/// Все дополнительные органы, что должны находиться в телах ксеносов
@@ -63,6 +62,7 @@
 /mob/living/carbon/alien/adult/tgmc/Initialize(mapload)
 	. = ..()
 	real_name = "alien [caste]"
+	birth_time = world.time
 
 	update_offsets() // Необходимо, чтобы base_pixel_w применился
 	set_armor(armor_type)
