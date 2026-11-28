@@ -155,7 +155,7 @@
 	..()
 	if(!mind.has_antag_datum(/datum/antagonist/xeno))
 		// FLUFFY FRONTIER ADDITION START
-		if(istgmcalien(src))
+		if(istgmcalien(src) || istype(src, /mob/living/carbon/alien/larva/tgmc))
 			mind.add_antag_datum(/datum/antagonist/xeno/tgmc)
 			mind.set_assigned_role(SSjob.get_job_type(/datum/job/xenomorph))
 			return
