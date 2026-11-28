@@ -86,8 +86,6 @@
 	new_xeno.name = new_xeno.real_name
 	new_xeno.set_name()
 
-	if(!islarva(new_xeno))
-		new_xeno.has_just_evolved()
 	if(mind)
 		mind.name = new_xeno.real_name
 		mind.transfer_to(new_xeno)

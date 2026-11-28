@@ -130,5 +130,4 @@
 		else
 			CRASH("Alien evolve was given an invalid / incorrect alien cast type. Got: [alien_caste]")
 
-	new_xeno.has_just_evolved()
 	larva.alien_evolve(new_xeno)
