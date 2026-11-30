@@ -182,6 +182,21 @@
 	new_paper.copy_overlays(src)
 	return new_paper
 
+/obj/item/paper/proc/replace_paper_macros(text)
+	if(findtextEx(text, "{{date}}"))
+		var/date_text = server_timestamp("DD/MM/YYYY", ic_time = TRUE)
+		text = replacetextEx(text, "{{date}}", date_text)
+
+	if(findtextEx(text, "{{time}}"))
+		var/time_text = round_timestamp()
+		text = replacetextEx(text, "{{time}}", time_text)
+
+	if(findtextEx(text, "{{station_name}}"))
+		var/station_name_text = station_name()
+		text = replacetextEx(text, "{{station_name}}", station_name_text)
+
+	return text
+
 /**
  * This simple helper adds the supplied raw text to the paper, appending to the end of any existing contents.
  *
@@ -225,21 +240,6 @@
 
 	if(length(text_after_marker))
 		add_raw_text_entry(text_after_marker, font, color, bold, advanced_html)
-
-/obj/item/paper/proc/replace_paper_macros(text)
-	if(findtextEx(text, "{{date}}"))
-		var/date_text = server_timestamp("DD/MM/YYYY", ic_time = TRUE)
-		text = replacetextEx(text, "{{date}}", date_text)
-
-	if(findtextEx(text, "{{time}}"))
-		var/time_text = round_timestamp()
-		text = replacetextEx(text, "{{time}}", time_text)
-
-	if(findtextEx(text, "{{station_name}}"))
-		var/station_name_text = station_name()
-		text = replacetextEx(text, "{{station_name}}", station_name_text)
-
-	return text
 
 /**
  * Adds a single raw text entry to the paper.
