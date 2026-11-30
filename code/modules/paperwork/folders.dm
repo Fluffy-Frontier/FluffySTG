@@ -144,6 +144,13 @@
 		ui = new(user, src, "Folder")
 		ui.open()
 
+// FLUFFY FRONTIER ADDITION START
+/obj/item/folder/ui_status(mob/user, datum/ui_state/state)
+	. = ..()
+	// So that admins can view the contents of folders from ghosts without having to use VV!
+	if(isAdminObserver(user))
+		return UI_INTERACTIVE
+// FLUFFY FRONTIER ADDITION END
 /obj/item/folder/ui_data(mob/user)
 	var/list/data = list()
 	if(istype(src, /obj/item/folder/syndicate))
