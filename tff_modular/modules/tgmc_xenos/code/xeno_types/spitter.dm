@@ -10,7 +10,7 @@
 	mob_size = MOB_SIZE_LARGE
 	melee_damage_lower = 15
 	melee_damage_upper = 20
-	alien_speed = 1
+	alien_speed = 0.5
 
 	armor_type = /datum/armor/tgmc_xeno/spitter
 

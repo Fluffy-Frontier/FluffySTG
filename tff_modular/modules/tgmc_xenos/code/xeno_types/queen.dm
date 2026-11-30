@@ -10,7 +10,7 @@
 	mob_size = MOB_SIZE_LARGE
 	melee_damage_lower = 30
 	melee_damage_upper = 35
-	alien_speed = 3
+	alien_speed = 2
 
 	armor_type = /datum/armor/tgmc_xeno/queen
 
@@ -92,7 +92,7 @@
 			screech_target.AdjustParalyzed(80)
 		else if(distance_to_target >= 5 && distance_to_target < 7)
 			to_chat(src, span_danger("The roar shakes your body to the core, freezing you in place!"))
-			screech_target.AdjustStun(40)
+			screech_target.AdjustStun(50)
 
 	return TRUE
 
