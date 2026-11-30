@@ -41,6 +41,7 @@ export class PrimaryView extends Component {
     const {
       raw_text_input,
       raw_field_input,
+      raw_text_revision,
       default_pen_font,
       default_pen_color,
       paper_color,
@@ -56,6 +57,10 @@ export class PrimaryView extends Component {
       'inputFieldData',
       {},
     );
+    const [textareaInputData, setTextareaInputData] = useLocalState(
+      'textareaInputData',
+      {} as Record<string, string>,
+    );
 
     const [textAreaText, setTextAreaText] = useLocalState('textAreaText', '');
 
@@ -63,14 +68,22 @@ export class PrimaryView extends Component {
       held_item_details?.interaction_mode || InteractionType.reading;
 
     const savableData =
-      textAreaText.length || Object.keys(inputFieldData).length;
+      textAreaText.length ||
+      Object.keys(inputFieldData).length ||
+      Object.keys(textareaInputData).length;
 
     const dmCharacters =
       raw_text_input?.reduce((lhs: number, rhs: PaperInput) => {
         return lhs + rhs.raw_text.length;
       }, 0) || 0;
 
-    const usedCharacters = dmCharacters + textAreaText.length;
+    const textareaCharacters = Object.values(textareaInputData).reduce(
+      (total, value) => total + value.length,
+      0,
+    );
+
+    const usedCharacters =
+      dmCharacters + textAreaText.length + textareaCharacters;
 
     const tooManyCharacters = usedCharacters > max_length;
 
@@ -82,7 +95,7 @@ export class PrimaryView extends Component {
         <Flex direction="column" fillPositionedParent>
           <Flex.Item grow={3} basis={1}>
             <PreviewView
-              key={`${raw_field_input?.length || 0}_${
+              key={`${raw_text_revision}_${raw_field_input?.length || 0}_${
                 raw_text_input?.length || 0
               }`}
               scrollableRef={this.scrollableRef}
@@ -119,6 +132,17 @@ export class PrimaryView extends Component {
                             field_data: inputFieldData,
                           });
                           setInputFieldData({});
+                        }
+                        if (Object.keys(textareaInputData).length) {
+                          Object.entries(textareaInputData).forEach(
+                            ([textareaIndex, text]) => {
+                              act('fill_textarea', {
+                                textarea_index: Number(textareaIndex),
+                                text,
+                              });
+                            },
+                          );
+                          setTextareaInputData({});
                         }
                       }}
                     >

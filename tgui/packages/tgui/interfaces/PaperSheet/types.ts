@@ -12,6 +12,7 @@ export type PaperContext = {
   sanitize_text: boolean;
   signature_font: string;
   user_name: string;
+  raw_text_revision: number;
 
   // ui_data
   held_item_details?: WritingImplement;
@@ -30,6 +31,7 @@ export type PaperInput = {
   color: string;
   bold: boolean;
   advanced_html: boolean;
+  is_textarea: boolean;
 }>;
 
 type StampInput = {
