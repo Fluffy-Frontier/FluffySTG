@@ -170,7 +170,7 @@ export class PreviewView extends Component<PreviewViewProps> {
     input.style.fontFamily = held_item_details?.font || default_pen_font;
     input.style.color = held_item_details?.color || default_pen_color;
     input.defaultValue = input.value;
-    this.enabledInputFieldCache[input.id] = input;
+    this.enabledInputFieldCache[input.id] = input as HTMLInputElement;
   };
 
   componentDidMount() {
