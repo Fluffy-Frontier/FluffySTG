@@ -643,8 +643,8 @@ SUBSYSTEM_DEF(dynamic)
 	*/
 	// У нас мало людей с включенными префами на антагов, поэтому каждый подобный человек на вес золота и ваниальная формула не подходит
 	var/num_sec_alive = length(SSjob.get_living_sec())
-	chance = clamp(100 - 40 * (2 * num_antags - num_sec_alive), 0, 100)
-	if(num_antags <= 0)
+	chance = clamp(100 - 40 * (2 * length(GLOB.current_living_antags)  - num_sec_alive), 0, 100)
+	if(length(GLOB.current_living_antags) <= 0)
 		chance = 100
 	// FLUFFY FRONTIER EDIT END
 
