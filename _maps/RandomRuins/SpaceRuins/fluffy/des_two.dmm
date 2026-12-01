@@ -135,7 +135,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/nova/des_two/security)
 "ar" = (
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/research{
 	name = "Research"
@@ -490,7 +490,7 @@
 	},
 /obj/machinery/door/airlock/hatch,
 /obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/engineering)
@@ -1516,7 +1516,7 @@
 	name = "Security Checkpoint"
 	},
 /obj/structure/cable,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/machinery/door/firedoor,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/cargo/hangar)
@@ -2123,7 +2123,7 @@
 /obj/machinery/door/airlock/security{
 	name = "Security"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/security)
 "gC" = (
@@ -2569,7 +2569,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/door/airlock/service,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/machinery/door/firedoor,
 /turf/open/floor/engine,
@@ -2830,7 +2830,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/marker_beacon/burgundy,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/security)
 "iZ" = (
@@ -3153,7 +3153,7 @@
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer4{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -4343,7 +4343,7 @@
 /obj/structure/cable,
 /obj/machinery/door/airlock/hatch,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/machinery/door/firedoor,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/engineering)
@@ -4680,7 +4680,7 @@
 /obj/machinery/door/airlock/medical{
 	name = "Surgeon"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/engine,
@@ -4706,7 +4706,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/structure/marker_beacon/burgundy,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/security)
 "pL" = (
@@ -4958,7 +4958,7 @@
 	cycle_id = "DS2permabrig"
 	},
 /obj/structure/marker_beacon/burgundy,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/security)
 "qu" = (
@@ -4975,7 +4975,7 @@
 	name = "Dormitories"
 	},
 /obj/effect/mapping_helpers/airlock/cutaiwire,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -5397,7 +5397,7 @@
 /obj/machinery/door/airlock/medical{
 	name = "Medbay"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/medbay)
@@ -6931,6 +6931,12 @@
 	dir = 1
 	},
 /obj/structure/marker_beacon/burgundy,
+/obj/item/card/id/advanced/black{
+	pixel_x = 2;
+	pixel_y = 13;
+	access = list("cybersun");
+	name = "Cybersun reserve card"
+	},
 /turf/open/floor/iron/dark/textured_half,
 /area/ruin/space/has_grav/nova/des_two/bridge)
 "wl" = (
@@ -6943,7 +6949,7 @@
 /obj/machinery/door/airlock/security{
 	name = "Armory"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/security/armory)
@@ -7056,7 +7062,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/service/lounge)
 "wF" = (
@@ -8496,7 +8502,7 @@
 	},
 /area/ruin/space/has_grav/nova/des_two/bridge)
 "Bt" = (
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/research{
 	name = "Research"
@@ -9074,7 +9080,7 @@
 	},
 /obj/effect/mapping_helpers/airlock/locked,
 /obj/structure/holosign/barrier/atmos/sturdy,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/nova/des_two/engineering)
 "Dc" = (
@@ -9960,7 +9966,7 @@
 /obj/machinery/door/airlock/medical{
 	name = "Medbay"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -10009,7 +10015,7 @@
 	id_tag = "syndie_ds2_vault"
 	},
 /obj/effect/mapping_helpers/airlock/locked,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 1
 	},
@@ -10312,7 +10318,7 @@
 	name = "Hydroponics"
 	},
 /obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -10715,7 +10721,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/stripes/line,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/structure/disposalpipe/segment{
 	dir = 2
 	},
@@ -10891,7 +10897,7 @@
 /obj/machinery/door/airlock/command{
 	name = "E.V.A."
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/delivery/red,
@@ -10931,7 +10937,6 @@
 	name = "Engineering"
 	},
 /obj/structure/cable,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -10943,6 +10948,7 @@
 	dir = 2
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/engineering)
 "IY" = (
@@ -10953,7 +10959,7 @@
 /area/ruin/space/has_grav/nova/des_two/security/prison)
 "Ja" = (
 /obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/machinery/door/airlock/service/glass{
 	name = "Hydroponics"
@@ -11025,7 +11031,7 @@
 /obj/machinery/door/airlock/security{
 	name = "Security"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -11459,7 +11465,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 2
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/structure/curtain/cloth/fancy/mechanical{
 	color = "#555555";
 	icon_state = "bathroom-open";
@@ -12149,7 +12155,7 @@
 "MT" = (
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/delivery/red,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/halls)
 "MY" = (
@@ -12640,7 +12646,7 @@
 	name = "Security Checkpoint"
 	},
 /obj/structure/cable,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/cargo/hangar)
 "OJ" = (
@@ -13833,7 +13839,7 @@
 	name = "Security Checkpoint"
 	},
 /obj/structure/cable,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/security/lawyer)
 "RK" = (
@@ -13904,7 +13910,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/halls)
 "RY" = (
@@ -14023,7 +14029,7 @@
 "Sm" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/silver,
@@ -14464,7 +14470,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/nova/des_two/medbay)
@@ -14496,7 +14502,7 @@
 /obj/machinery/door/airlock{
 	name = "Kitchen Cold Room"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -15813,7 +15819,7 @@
 /obj/machinery/door/airlock/security{
 	name = "Security"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/machinery/door/firedoor,
 /obj/structure/disposalpipe/segment{
@@ -16074,7 +16080,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/ds2,
 /obj/structure/disposalpipe/segment{
 	dir = 2
 	},

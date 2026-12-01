@@ -1507,13 +1507,13 @@
 "hC" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/highsecurity{
-	name = "Interdyne Armory Airlock";
-	req_one_access = list("interdyne")
+	name = "Interdyne Armory Airlock"
 	},
 /obj/effect/turf_decal/tile/dark/full,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/effect/decal/cleanable/blood/old,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/interdyne,
 /turf/open/floor/iron/recharge_floor,
 /area/ruin/interdyne_planetary_base/main)
 "hH" = (
@@ -3824,11 +3824,10 @@
 	id_tag = "syndie_lavaland_vault";
 	name = "Interdyne Vault"
 	},
-/obj/effect/mapping_helpers/airlock/locked{
-	req_one_access = list("interdyne")
-	},
+/obj/effect/mapping_helpers/airlock/locked,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/interdyne,
 /turf/open/floor/iron/recharge_floor,
 /area/ruin/interdyne_planetary_base/main/vault)
 "sT" = (
@@ -4526,9 +4525,9 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/structure/cable,
 /obj/machinery/door/airlock/engineering/glass{
-	name = "Engineering";
-	req_one_access = list("interdyne")
+	name = "Engineering"
 	},
+/obj/effect/mapping_helpers/airlock/access/any/syndicate/interdyne,
 /turf/open/floor/iron/dark/textured_large,
 /area/ruin/interdyne_planetary_base/main)
 "xc" = (
@@ -5525,6 +5524,11 @@
 /obj/item/pen{
 	pixel_y = -1;
 	pixel_x = -5
+	},
+/obj/item/card/id/advanced/interdyne/shaftminer{
+	pixel_y = 10;
+	pixel_x = 1;
+	name = "Interdyne reserve card"
 	},
 /turf/open/floor/carpet/red,
 /area/ruin/interdyne_planetary_base/main/vault)
@@ -6806,8 +6810,7 @@
 "Iw" = (
 /obj/machinery/door/airlock/security{
 	name = "Deck Officer Quarters";
-	id_tag = "interdyneofficerroom";
-	req_one_access = list("interdyne")
+	id_tag = "interdyneofficerroom"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/leader,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -8310,7 +8313,9 @@
 /turf/open/floor/plating/reinforced/lavaland,
 /area/lavaland/surface/outdoors)
 "PP" = (
-/obj/machinery/computer/order_console/mining/interdyne,
+/obj/machinery/computer/order_console/mining/interdyne{
+	req_one_access = list("interdyne")
+	},
 /obj/effect/turf_decal/tile/dark/full,
 /obj/effect/turf_decal/stripes/box,
 /obj/structure/marker_beacon/bronze,
@@ -9959,9 +9964,7 @@
 /obj/item/reagent_containers/cup/glass/bottle/vodka{
 	pixel_x = -9
 	},
-/obj/item/radio/headset/interdyne,
 /obj/structure/marker_beacon/cerulean,
-/obj/item/card/id/advanced/chameleon/black,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "Xr" = (
