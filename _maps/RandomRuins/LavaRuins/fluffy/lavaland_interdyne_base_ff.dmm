@@ -1260,7 +1260,8 @@
 "gd" = (
 /obj/effect/turf_decal/tile/dark/full,
 /obj/machinery/computer/rdconsole/interdyne{
-	dir = 4
+	dir = 4;
+	req_access = list("interdyne")
 	},
 /turf/open/floor/iron/dark/textured_large,
 /area/ruin/interdyne_planetary_base/science)
@@ -1506,12 +1507,12 @@
 "hC" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/highsecurity{
-	name = "Interdyne Armory Airlock"
+	name = "Interdyne Armory Airlock";
+	req_one_access = list("interdyne")
 	},
 /obj/effect/turf_decal/tile/dark/full,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/iron/recharge_floor,
 /area/ruin/interdyne_planetary_base/main)
@@ -2208,7 +2209,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynebar";
 	name = "Interdyne Storm Shutters Bar"
 	},
@@ -2249,7 +2250,7 @@
 	icon_state = "tram";
 	id = "interdynegate";
 	light_color = "#22CCFF";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	pixel_x = 0;
 	pixel_y = -20
 	},
@@ -2378,7 +2379,7 @@
 	light_color = "#22CCFF";
 	pixel_x = 0;
 	pixel_y = 32;
-	req_access = list("syndicate")
+	req_access = list("interdyne")
 	},
 /obj/structure/plaque/static_plaque/golden/commission/interdyne_planetary_base/lavaland,
 /turf/open/floor/iron/dark/textured_large,
@@ -2530,7 +2531,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynelibrary";
 	name = "Interdyne Storm Shutters Library"
 	},
@@ -2611,7 +2612,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynexeno";
 	name = "Interdyne Storm Shutters Xeno"
 	},
@@ -3823,7 +3824,9 @@
 	id_tag = "syndie_lavaland_vault";
 	name = "Interdyne Vault"
 	},
-/obj/effect/mapping_helpers/airlock/locked,
+/obj/effect/mapping_helpers/airlock/locked{
+	req_one_access = list("interdyne")
+	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron/recharge_floor,
@@ -4523,9 +4526,9 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/structure/cable,
 /obj/machinery/door/airlock/engineering/glass{
-	name = "Engineering"
+	name = "Engineering";
+	req_one_access = list("interdyne")
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/open/floor/iron/dark/textured_large,
 /area/ruin/interdyne_planetary_base/main)
 "xc" = (
@@ -5746,7 +5749,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynemed";
 	name = "Interdyne Storm Shutters Med";
 	pixel_y = 32
@@ -6710,7 +6713,7 @@
 	desc = "Used to control the base's automated defenses.";
 	dir = 1;
 	pixel_y = 30;
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	lethal = 1;
 	control_area = "/area/ruin/interdyne_planetary_base";
 	ailock = 1;
@@ -6803,7 +6806,8 @@
 "Iw" = (
 /obj/machinery/door/airlock/security{
 	name = "Deck Officer Quarters";
-	id_tag = "interdyneofficerroom"
+	id_tag = "interdyneofficerroom";
+	req_one_access = list("interdyne")
 	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/leader,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -6828,7 +6832,7 @@
 	icon_state = "tram";
 	id = "interdynegateout";
 	light_color = "#22CCFF";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	pixel_x = 0;
 	pixel_y = -20
 	},
@@ -7689,7 +7693,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynekitchen";
 	name = "Interdyne Storm Shutters Kitchen"
 	},
@@ -8330,7 +8334,7 @@
 	light_color = "#22CCFF";
 	pixel_x = 0;
 	pixel_y = 32;
-	req_access = list("syndicate")
+	req_access = list("interdyne")
 	},
 /obj/structure/closet/crate/internals{
 	anchored = 1
@@ -8657,7 +8661,9 @@
 	dir = 1
 	},
 /obj/machinery/digital_clock/directional/north,
-/obj/machinery/computer/cargo/express/ghost/interdyne,
+/obj/machinery/computer/cargo/express/ghost/interdyne{
+	req_access = list("interdyne")
+	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/interdyne_planetary_base/cargo)
 "Rz" = (
@@ -9557,7 +9563,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynelabs";
 	name = "Interdyne Storm Shutters Labs"
 	},
@@ -10392,7 +10398,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynernd";
 	name = "Interdyne Storm Shutters RnD";
 	pixel_x = 24

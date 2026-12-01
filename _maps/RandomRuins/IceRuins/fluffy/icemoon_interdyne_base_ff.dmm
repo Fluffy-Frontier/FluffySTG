@@ -565,12 +565,12 @@
 "cl" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/highsecurity{
-	name = "Interdyne Armory Airlock"
+	name = "Interdyne Armory Airlock";
+	req_one_access = list("interdyne")
 	},
 /obj/effect/turf_decal/tile/dark/full,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/iron/recharge_floor,
 /area/ruin/interdyne_planetary_base/main)
@@ -992,7 +992,8 @@
 "dO" = (
 /obj/effect/turf_decal/tile/dark/full,
 /obj/machinery/computer/rdconsole/interdyne{
-	dir = 4
+	dir = 4;
+	req_access = list("interdyne")
 	},
 /turf/open/floor/iron/dark/textured_large,
 /area/ruin/interdyne_planetary_base/science)
@@ -1270,7 +1271,9 @@
 	dir = 1
 	},
 /obj/machinery/digital_clock/directional/north,
-/obj/machinery/computer/cargo/express/ghost/interdyne,
+/obj/machinery/computer/cargo/express/ghost/interdyne{
+	req_access = list("interdyne")
+	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/interdyne_planetary_base/cargo)
 "eS" = (
@@ -1738,7 +1741,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynekitchen";
 	name = "Interdyne Storm Shutters Kitchen"
 	},
@@ -1768,11 +1771,11 @@
 /area/ruin/interdyne_planetary_base/main)
 "hj" = (
 /obj/structure/fans/tiny,
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /obj/structure/marker_beacon/burgundy,
 /obj/effect/turf_decal/weather/snow,
 /obj/machinery/door/airlock/mining{
-	name = "Interdyne Garage"
+	name = "Interdyne Garage";
+	req_one_access = list("interdyne")
 	},
 /turf/open/floor/plating/reinforced/icemoon,
 /area/ruin/interdyne_planetary_base)
@@ -2557,9 +2560,9 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/structure/cable,
 /obj/machinery/door/airlock/engineering/glass{
-	name = "Engineering"
+	name = "Engineering";
+	req_one_access = list("interdyne")
 	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/open/floor/iron/dark/textured_large,
 /area/ruin/interdyne_planetary_base/main)
 "le" = (
@@ -3639,7 +3642,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynelabs";
 	name = "Interdyne Storm Shutters Labs"
 	},
@@ -4266,7 +4269,7 @@
 	light_color = "#22CCFF";
 	pixel_x = 0;
 	pixel_y = 32;
-	req_access = list("syndicate")
+	req_access = list("interdyne")
 	},
 /obj/structure/closet/crate/internals{
 	anchored = 1
@@ -4377,7 +4380,7 @@
 	icon_state = "tram";
 	id = "interdynegateout";
 	light_color = "#22CCFF";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	pixel_x = 0;
 	pixel_y = -20
 	},
@@ -4727,7 +4730,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynexeno";
 	name = "Interdyne Storm Shutters Xeno"
 	},
@@ -4944,7 +4947,7 @@
 	icon_state = "tram";
 	id = "interdynegate";
 	light_color = "#22CCFF";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	pixel_x = 0;
 	pixel_y = -20
 	},
@@ -5978,7 +5981,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynemed";
 	name = "Interdyne Storm Shutters Med";
 	pixel_y = 32
@@ -6077,7 +6080,7 @@
 	light_color = "#22CCFF";
 	pixel_x = 0;
 	pixel_y = 32;
-	req_access = list("syndicate")
+	req_access = list("interdyne")
 	},
 /obj/structure/plaque/static_plaque/golden/commission/interdyne_planetary_base/icemoon,
 /turf/open/floor/iron/dark/textured_large,
@@ -6519,7 +6522,8 @@
 /obj/structure/marker_beacon/burgundy,
 /obj/machinery/door/airlock/vault{
 	id_tag = "syndie_lavaland_vault";
-	name = "Interdyne Vault"
+	name = "Interdyne Vault";
+	req_one_access = list("interdyne")
 	},
 /obj/effect/mapping_helpers/airlock/locked,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -8002,7 +8006,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynebar";
 	name = "Interdyne Storm Shutters Bar"
 	},
@@ -8293,7 +8297,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynernd";
 	name = "Interdyne Storm Shutters RnD";
 	pixel_x = 24
@@ -9590,7 +9594,7 @@
 /obj/machinery/button/door/directional/west{
 	base_icon_state = "tram";
 	icon_state = "tram";
-	req_access = list("syndicate");
+	req_access = list("interdyne");
 	id = "interdynelibrary";
 	name = "Interdyne Storm Shutters Library"
 	},
