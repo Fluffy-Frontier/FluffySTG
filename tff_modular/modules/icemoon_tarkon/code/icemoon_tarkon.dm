@@ -327,7 +327,7 @@
 	prompt_name = "a port security member"
 	outfit = /datum/outfit/tarkon/sec
 
-/datum/outfit/shiptarkon/sec //
+/datum/outfit/shiptarkon/sec
 	name = "Tarkon Ship Security Outfit"
 	uniform = /obj/item/clothing/under/tarkon/sec
 	glasses = /obj/item/clothing/glasses/hud/security
