@@ -20,7 +20,9 @@
 	var/list/background_paths
 	/// Typecache of overlay icon states to the typecache of types that get that overlay.
 	var/list/overlay_states
-
+	// FLUFFY FRONTIER ADDITION STARFT
+	var/list/blacklisted_paths
+	// FLUFFY FRONTIER ADDITION END
 	/// Combined typecache of all (UNCHANGING) types we want to echolocate, for faster checking.
 	VAR_PRIVATE/list/combined_filter
 
@@ -54,10 +56,10 @@
 				/turf/closed/wall/space,
 				/turf/open/chasm,
 				/turf/open/floor/fakepit,
-				/turf/open/floor/fakespace,
+			//	/turf/open/floor/fakespace, FLUFFY FRONTIER REMOVAL
 				/turf/open/lava,
-				/turf/open/openspace,
-				/turf/open/space,
+			//	/turf/open/openspace, FLUFFY FRONTIER REMOVAL
+			//	/turf/open/space, FLUFFY FRONTIER REMOVAL
 			),
 		),
 		"door" = typecacheof(
@@ -69,7 +71,13 @@
 	)
 	highlighted_paths = list()
 	background_paths = typecacheof(list(/obj/structure/bed, /obj/structure/table))
+	// FLUFFY FRONTIER ADDITION START
+	// This is a blacklist! Add anything here, and you will never see that shit again!
+	blacklisted_paths = typecacheof(list(
 
+
+	))
+	// FLUFFY FRONTIER ADDITION END
 	combined_filter = list()
 	for(var/state, typecache in overlay_states)
 		combined_filter |= typecache
@@ -162,6 +170,10 @@
 	for(var/atom/seen_atom as anything in dview(echo_range, get_turf(echolocator.client?.eye || echolocator), invis_flags = echolocator.see_invisible))
 		if(!seen_atom.alpha)
 			continue
+		// FLUFFY FRONTIER ADDITION START
+		if(!is_type_in_typecache(seen_atom, blacklisted_paths))
+			continue
+		// FLUFFY FRONTIER ADDITION END
 		if(!is_type_in_typecache(seen_atom, combined_filter) && !is_type_in_typecache(seen_atom, highlighted_paths))
 			continue
 		filtered += seen_atom
