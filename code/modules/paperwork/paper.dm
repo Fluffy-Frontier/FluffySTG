@@ -55,8 +55,8 @@
 	/// The number of input fields
 	var/input_field_count = 0
 
-	/// Increments when an existing raw text entry is replaced.
-	var/raw_text_revision = 0
+	/// The number of filled multiline fields
+	var/multiline_fields_count = 0
 
 	/// Paper can be shown via cameras. When that is done, a deep copy of the paper is made and stored as a var on the camera.
 	/// The paper is located in nullspace, and holds a weak ref to the camera that once contained it so the paper can do some
@@ -182,19 +182,19 @@
 	new_paper.copy_overlays(src)
 	return new_paper
 
-/obj/item/paper/proc/replace_paper_macros(text)
-	if(findtextEx(text, "{{date}}"))
+/obj/item/paper/proc/replace_paper_macro(text)
+	var/static/date_macro = "\[\[date\]\]"
+	if(findtextEx(text, date_macro))
 		var/date_text = server_timestamp("DD/MM/YYYY", ic_time = TRUE)
-		text = replacetextEx(text, "{{date}}", date_text)
-
-	if(findtextEx(text, "{{time}}"))
+		text = replacetextEx(text, date_macro, date_text)
+	var/static/time_macro = "\[\[time\]\]"
+	if(findtextEx(text, time_macro))
 		var/time_text = round_timestamp()
-		text = replacetextEx(text, "{{time}}", time_text)
-
-	if(findtextEx(text, "{{station_name}}"))
+		text = replacetextEx(text, time_macro, time_text)
+	var/static/station_name_macro = "\[\[station_name\]\]"
+	if(findtextEx(text, station_name_macro))
 		var/station_name_text = station_name()
-		text = replacetextEx(text, "{{station_name}}", station_name_text)
-
+		text = replacetextEx(text, station_name_macro, station_name_text)
 	return text
 
 /**
@@ -209,64 +209,58 @@
  * * color - The font color to use.
  * * bold - Whether this text should be rendered completely bold.
  * * advanced_html - Boolean that is true when the writer has R_FUN permission, which sanitizes less HTML (such as images) from the new paper_input
+ * * is_multiline_field - Boolean that is true when /datum/paper_input should be a multiline field
  */
-/obj/item/paper/proc/add_raw_text(text, font, color, bold, advanced_html)
-	text = replace_paper_macros(text)
-
-	var/static/textarea_marker = "{{textarea}}"
-	var/segment_start = 1
-	var/marker_position = findtext(text, textarea_marker, segment_start)
-
-	// No textarea markers
-	if(!marker_position)
-		add_raw_text_entry(text, font, color, bold, advanced_html)
-		return
-
-	// Split the text into regular entries and textarea placeholders
-	while(marker_position)
-		var/text_before_marker = copytext(text, segment_start, marker_position)
-
-		if(length(text_before_marker))
-			add_raw_text_entry(text_before_marker, font, color, bold, advanced_html)
-
-		// Add an empty placeholder representing the textarea
-		add_raw_text_entry("", font, color, bold, advanced_html, TRUE)
-
-		segment_start = marker_position + length(textarea_marker)
-		marker_position = findtext(text, textarea_marker, segment_start)
-
-	// Add remaining text after the last textarea marker
-	var/text_after_marker = copytext(text, segment_start)
-
-	if(length(text_after_marker))
-		add_raw_text_entry(text_after_marker, font, color, bold, advanced_html)
-
-/**
- * Adds a single raw text entry to the paper.
- *
- * Unlike add_raw_text(), this proc does not parse textarea markers.
- *
- * Arguments:
- * * text - Raw text to add.
- * * font - Font to use.
- * * color - Font color.
- * * bold - Whether the text should be bold.
- * * advanced_html - Whether less HTML sanitization is allowed.
- * * is_textarea - Whether this entry represents an unfilled textarea.
- */
-/obj/item/paper/proc/add_raw_text_entry(text, font, color, bold, advanced_html, is_textarea = FALSE)
-	var/datum/paper_input/new_input_datum = new /datum/paper_input(
+/obj/item/paper/proc/add_raw_text_entry(text, font, color, bold, advanced_html, is_multiline_field = FALSE)
+	var/new_input_datum = new /datum/paper_input(
 		text,
 		font,
 		color,
 		bold,
 		advanced_html,
-		is_textarea,
+		is_multiline_field,
 	)
 
 	input_field_count += get_input_field_count(text)
 
 	LAZYADD(raw_text_inputs, new_input_datum)
+
+/**
+ * This helper adds the supplied raw text to the paper. Unlike /proc/add_raw_text_entry(), this proc checks the text
+ * for multiline fields and splits the entered text into multiple /datum/paper_input entries to support multi-line fields.
+ *
+ * This proc does not care about paper max length and expects sanity checking beforehand if you want to respect it.
+ *
+ * The caller is expected to handle updating icons and appearance after adding text, to allow for more efficient batch adding loops.
+ * * Arguments:
+ * * text - The text to append to the paper.
+ * * font - The font to use.
+ * * color - The font color to use.
+ * * bold - Whether this text should be rendered completely bold.
+ * * advanced_html - Boolean that is true when the writer has R_FUN permission, which sanitizes less HTML (such as images) from the new paper_input
+ */
+/obj/item/paper/proc/add_raw_text(text, font, color, bold, advanced_html)
+	text = replace_paper_macro(text)
+	var/multiline_field_macro = "\[\[textarea\]\]"
+	var/search_start_pos = 1
+	var/macro_pos = findtext(text, multiline_field_macro, search_start_pos)
+
+	if(!macro_pos)
+		add_raw_text_entry(text, font, color, bold, advanced_html)
+		return
+
+	while(macro_pos)
+		var/text_before_macro = copytext(text, search_start_pos, macro_pos)
+		if(length(text_before_macro) != 0)
+			add_raw_text_entry(text_before_macro, font, color, bold, advanced_html)
+
+		add_raw_text_entry("", font, color, bold, advanced_html, is_multiline_field = TRUE)
+		search_start_pos = macro_pos + length(multiline_field_macro)
+		macro_pos = findtext(text, multiline_field_macro, search_start_pos)
+
+	var/text_after_macro = copytext(text, search_start_pos)
+	if(length(text_after_macro) != 0)
+		add_raw_text_entry(text_after_macro, font, color, bold, advanced_html)
 
 /**
  * This simple helper adds the supplied input field data to the paper.
@@ -347,7 +341,7 @@
  * * stamp_y - Y coordinate to render the stamp in tgui.
  * * rotation - Degrees of rotation for the stamp to be rendered with in tgui.
  * * stamp_icon_state - Icon state for the stamp as part of overlay rendering.
-* * stamp_icon_state - An alternate Icon file can be passed for the stamp as part of overlay rendering if desired
+ * * stamp_icon_state - An alternate Icon file can be passed for the stamp as part of overlay rendering if desired
  */
 /obj/item/paper/proc/add_stamp(stamp_class, stamp_x, stamp_y, rotation, stamp_icon_state, stamp_icon = 'icons/obj/service/bureaucracy.dmi')
 	var/new_stamp_datum = new /datum/paper_stamp(stamp_class, stamp_x, stamp_y, rotation)
@@ -674,9 +668,9 @@ GAME_VERB_SRC(/obj/item/paper, rename, usr, "Rename paper", null)
 	var/list/static_data = list()
 
 	static_data["user_name"] = user.real_name
+	static_data["multiline_fields_count"] = multiline_fields_count
 
 	static_data += convert_to_data()
-	static_data["raw_text_revision"] = raw_text_revision
 
 	static_data["max_length"] = MAX_PAPER_LENGTH
 	static_data["max_input_field_length"] = MAX_PAPER_INPUT_FIELD_LENGTH
@@ -709,7 +703,7 @@ GAME_VERB_SRC(/obj/item/paper, rename, usr, "Rename paper", null)
 
 /obj/item/paper/proc/write_from_data(list/data)
 	for(var/list/input as anything in data[LIST_PAPER_RAW_TEXT_INPUT])
-		add_raw_text(input[LIST_PAPER_RAW_TEXT], input[LIST_PAPER_FONT], input[LIST_PAPER_FIELD_COLOR], input[LIST_PAPER_BOLD], input[LIST_PAPER_ADVANCED_HTML], input[LIST_PAPER_IS_TEXTAREA])
+		add_raw_text(input[LIST_PAPER_RAW_TEXT], input[LIST_PAPER_FONT], input[LIST_PAPER_FIELD_COLOR], input[LIST_PAPER_BOLD], input[LIST_PAPER_ADVANCED_HTML], input[LIST_PAPER_IS_MULTILINE_FIELD])
 
 	for(var/list/field as anything in data[LIST_PAPER_RAW_FIELD_INPUT])
 		var/list/input = field[LIST_PAPER_FIELD_DATA]
@@ -767,7 +761,7 @@ GAME_VERB_SRC(/obj/item/paper, rename, usr, "Rename paper", null)
 			update_static_data_for_all_viewers()
 			return TRUE
 		if("add_text")
-			var/paper_input = replace_paper_macros(params["text"])
+			var/paper_input = replace_paper_macro(params["text"])
 			var/this_input_length = length_char(paper_input)
 
 			if(this_input_length == 0)
@@ -807,92 +801,45 @@ GAME_VERB_SRC(/obj/item/paper, rename, usr, "Rename paper", null)
 
 			playsound(src, /datum/sound_effect/writing_pen, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls = FALSE)
 
-			add_raw_text(paper_input, writing_implement_data["font"], writing_implement_data["color"], writing_implement_data["use_bold"], check_rights_for(user?.client, R_FUN))
+			var/multiline_field_index = params["multiline_field_index"]
+			if(!isnull(multiline_field_index))
+				multiline_field_index = text2num(replacetext(multiline_field_index, "multilinefield_", "")) + 1
+
+				if(multiline_field_index < 1 || multiline_field_index > LAZYLEN(raw_text_inputs))
+					log_paper("[key_name(user)] tied to fill invalid multiline field index [multiline_field_index] on [name]: \"[paper_input]\"")
+					return TRUE
+
+				var/datum/paper_input/old_paper_input = raw_text_inputs[multiline_field_index]
+				if(!old_paper_input.is_multiline_field)
+					log_paper("[key_name(user)] tied to fill invalid multiline field index [multiline_field_index] on [name]: \"[paper_input]\"")
+					return TRUE
+
+				var/fields_before_multiline_field = 0
+				for(var/i in 1 to multiline_field_index)
+					var/datum/paper_input/prev_input = raw_text_inputs[i]
+					fields_before_multiline_field += get_input_field_count(prev_input.raw_text)
+				var/new_fields_count = get_input_field_count(paper_input)
+				if(new_fields_count)
+					for(var/datum/paper_field/field_input in raw_field_input_data)
+						var/field_index = text2num(field_input.field_index)
+						if(field_index >= fields_before_multiline_field)
+							field_input.field_index = "[field_index + new_fields_count]"
+
+				var/datum/paper_input/new_paper_input = new /datum/paper_input(
+					paper_input,
+					writing_implement_data["font"],
+					writing_implement_data["color"],
+					writing_implement_data["use_bold"],
+					check_rights_for(user?.client, R_FUN),
+				)
+				raw_text_inputs[multiline_field_index] = new_paper_input
+				input_field_count += new_fields_count
+				multiline_fields_count += 1
+			else
+				add_raw_text(paper_input, writing_implement_data["font"], writing_implement_data["color"], writing_implement_data["use_bold"], check_rights_for(user?.client, R_FUN))
 
 			log_paper("[key_name(user)] wrote to [name]: \"[paper_input]\"")
 			to_chat(user, "You have added to your paper masterpiece!");
-
-			update_static_data_for_all_viewers()
-			update_appearance()
-			return TRUE
-		if("fill_textarea")
-			var/textarea_index = text2num(params["textarea_index"])
-			var/textarea_text = replace_paper_macros(params["text"])
-
-			if(!istext(textarea_text))
-				log_paper("[key_name(user)] tried to fill a textarea with invalid data on [name].")
-				return TRUE
-
-			if(textarea_index < 1 || textarea_index > LAZYLEN(raw_text_inputs) || round(textarea_index) != textarea_index)
-				log_paper("[key_name(user)] tried to fill an invalid textarea index [textarea_index] on [name].")
-				return TRUE
-
-			var/datum/paper_input/textarea_input = raw_text_inputs[textarea_index]
-
-			// Make sure the requested entry is actually an unfilled textarea
-			if(!istype(textarea_input, /datum/paper_input) || !textarea_input.is_textarea)
-				log_paper("[key_name(user)] tried to fill a non-existent or already filled textarea [textarea_index] on [name].")
-				return TRUE
-
-			// If the paper is on an unwritable noticeboard, this usually shouldn't be possible.
-			if(istype(loc, /obj/structure/noticeboard))
-				var/obj/structure/noticeboard/noticeboard = loc
-				if(!noticeboard.allowed(user))
-					log_paper("[key_name(user)] tried to fill a textarea on [name] when it was on an unwritable noticeboard: \"[textarea_text]\"")
-					return TRUE
-
-			var/obj/item/holding = user.get_active_held_item()
-			// Use a clipboard's pen, if applicable
-			if(istype(loc, /obj/item/clipboard))
-				var/obj/item/clipboard/clipboard = loc
-				// This is just so you can still use a stamp if you're holding one. Otherwise, it'll
-				// use the clipboard's pen, if applicable.
-				if(!istype(holding, /obj/item/stamp) && clipboard.pen)
-					holding = clipboard.pen
-
-			// As of the time of writing, can_write outputs a message to the user so we don't have to.
-			if(!user.can_write(holding))
-				return TRUE
-
-			var/current_length = get_total_length()
-			var/this_input_length = length_char(textarea_text)
-			var/new_length = current_length + this_input_length
-
-			if(new_length > MAX_PAPER_LENGTH)
-				log_paper("[key_name(user)] tried to fill textarea on [name] when it would exceed the length limit by [new_length - MAX_PAPER_LENGTH] characters: \"[textarea_text]\"")
-				return TRUE
-
-			// Safe to assume there are writing implement details as user.can_write(...) fails with an invalid writing implement.
-			var/writing_implement_data = holding.get_writing_implement_details()
-
-			// Count newly introduced single-line fields
-			var/fields_added = get_input_field_count(textarea_text)
-			// Shift the indexes of all existing fields after this textarea
-			if(fields_added)
-				for(var/datum/paper_field/field_input as anything in raw_field_input_data)
-					var/current_field_index = text2num(field_input.field_index)
-
-					if(current_field_index >= input_field_count)
-						field_input.field_index = "[current_field_index + fields_added]"
-
-			// Replace the textarea placeholder with an ordinary text input
-			var/datum/paper_input/new_input_datum = new /datum/paper_input(
-				textarea_text,
-				writing_implement_data["font"],
-				writing_implement_data["color"],
-				writing_implement_data["use_bold"],
-				check_rights_for(user?.client, R_FUN),
-			)
-			raw_text_inputs[textarea_index] = new_input_datum
-			raw_text_revision++
-
-			// Update the total number of single-line fields
-			input_field_count += fields_added
-
-			playsound(src, /datum/sound_effect/writing_pen, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls = FALSE)
-
-			log_paper("[key_name(user)] filled textarea [textarea_index] on [name]: \"[textarea_text]\"")
-			to_chat(user, "You have added to your paper masterpiece!")
 
 			update_static_data_for_all_viewers()
 			update_appearance()
@@ -978,19 +925,19 @@ GAME_VERB_SRC(/obj/item/paper, rename, usr, "Rename paper", null)
 	var/bold = FALSE
 	/// Whether the creator of this input field has the R_FUN permission, thus allowing less sanitization
 	var/advanced_html = FALSE
-	/// If TRUE, this input represents an unfilled multiline textarea.
-	var/is_textarea = FALSE
+	/// this paper input is multiline field or not
+	var/is_multiline_field = FALSE
 
-/datum/paper_input/New(_raw_text, _font, _colour, _bold, _advanced_html, _is_textarea = FALSE)
+/datum/paper_input/New(_raw_text, _font, _colour, _bold, _advanced_html, _is_multiline_field = FALSE)
 	raw_text = _raw_text
 	font = _font
 	colour = _colour
 	bold = _bold
 	advanced_html = _advanced_html
-	is_textarea = _is_textarea
+	is_multiline_field = _is_multiline_field
 
 /datum/paper_input/proc/make_copy()
-	return new /datum/paper_input(raw_text, font, colour, bold, advanced_html, is_textarea)
+	return new /datum/paper_input(raw_text, font, colour, bold, advanced_html, is_multiline_field)
 
 /datum/paper_input/proc/to_list()
 	return list(
@@ -999,7 +946,7 @@ GAME_VERB_SRC(/obj/item/paper, rename, usr, "Rename paper", null)
 		LIST_PAPER_FIELD_COLOR = colour,
 		LIST_PAPER_BOLD = bold,
 		LIST_PAPER_ADVANCED_HTML = advanced_html,
-		LIST_PAPER_IS_TEXTAREA = is_textarea,
+		LIST_PAPER_IS_MULTILINE_FIELD = is_multiline_field,
 	)
 
 /// Returns the raw contents of the input as html, with **ZERO SANITIZATION**

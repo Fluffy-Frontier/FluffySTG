@@ -39,7 +39,7 @@ const fieldRegex: RegExp = /\[((?:_+))\]/gi;
 export class PreviewView extends Component<PreviewViewProps> {
   // Array containing cache of HTMLInputElements that are enabled.
   enabledInputFieldCache: Record<string, HTMLInputElement> = {};
-  enabledTextareaCache: Record<string, HTMLTextAreaElement> = {};
+  enableMultilineFieldCache: Record<string, HTMLTextAreaElement> = {};
 
   // State checking variables. Used to determine whether or not to use cache.
   lastReadOnly: boolean = true;
@@ -114,42 +114,39 @@ export class PreviewView extends Component<PreviewViewProps> {
   // allowing us to re-use them in the input field creation process to persist
   // their state across updates.
   onInputHandler = (ev: Event): void => {
-    const input = ev.target as HTMLInputElement | HTMLTextAreaElement;
+    const input = ev.target as HTMLInputElement;
 
-    // Handle our custom multiline textarea fields.
-    if (
-      input.nodeName === 'TEXTAREA' &&
-      input.id.startsWith('papertextarea_')
-    ) {
-      const [textareaInputData, setTextareaInputData] = useLocalState(
-        'textareaInputData',
-        {} as Record<string, string>,
-      );
-
-      const textareaID = input.id.replace('papertextarea_', '');
-      const updatedData = { ...textareaInputData };
-
-      if (input.value.length) {
-        updatedData[textareaID] = input.value;
-      } else {
-        delete updatedData[textareaID];
-      }
-
-      setTextareaInputData(updatedData);
-
-      // Keep the entered contents when recreating the HTML element.
-      const textarea = input as HTMLTextAreaElement;
-      textarea.defaultValue = textarea.value;
-
-      this.enabledTextareaCache[input.id] = textarea;
-
-      return;
-    }
-
-    // We don't care about other textarea elements.
-    // This includes the main text editor at the bottom of the paper.
+    // We don't care about text area input, but this is a good place to
+    // clear the text box cache if we've had new input.
     if (input.nodeName !== 'INPUT') {
       this.parsedTextBoxCache = '';
+
+      // handle multiline fields
+      if (
+        input.nodeName === 'TEXTAREA' &&
+        input.id.startsWith('multilinefield_')
+      ) {
+        const multilineFieldElement = ev.target as HTMLTextAreaElement;
+        const [multilineFieldData, setMultilineFieldData] = useLocalState(
+          'multilineFieldData',
+          {} as Record<string, string>,
+        );
+        const multilineFieldID = multilineFieldElement.id;
+        const newData = { ...multilineFieldData };
+
+        const textareaValue = multilineFieldElement.value;
+        if (textareaValue.length) {
+          newData[multilineFieldID] = textareaValue;
+        } else {
+          delete newData[multilineFieldID];
+        }
+        setMultilineFieldData(newData);
+
+        multilineFieldElement.defaultValue = textareaValue;
+        this.enableMultilineFieldCache[multilineFieldID] =
+          multilineFieldElement;
+      }
+
       return;
     }
 
@@ -170,7 +167,7 @@ export class PreviewView extends Component<PreviewViewProps> {
     input.style.fontFamily = held_item_details?.font || default_pen_font;
     input.style.color = held_item_details?.color || default_pen_color;
     input.defaultValue = input.value;
-    this.enabledInputFieldCache[input.id] = input as HTMLInputElement;
+    this.enabledInputFieldCache[input.id] = input;
   };
 
   componentDidMount() {
@@ -218,13 +215,8 @@ export class PreviewView extends Component<PreviewViewProps> {
     this.lastReadOnly = readOnly;
 
     raw_text_input?.forEach((value, index) => {
-      // Render an unfilled textarea placeholder.
-      if (value.is_textarea) {
-        output += this.createTextareaField(index + 1, readOnly);
-        return;
-      }
       const rawText = value.raw_text.trim();
-      if (!rawText.length) {
+      if (!rawText.length && !value.is_multiline_field) {
         return;
       }
 
@@ -232,6 +224,20 @@ export class PreviewView extends Component<PreviewViewProps> {
       const fontFace = value.font || default_pen_font;
       const fontBold = value.bold || false;
       const advancedHtml = value.advanced_html || false;
+
+      if (value.is_multiline_field) {
+        const multilineFieldId = `multilinefield_${index}`;
+        const multilineField = this.createMultilineField(
+          multilineFieldId,
+          fontFace,
+          fontColor,
+          paper_color,
+          fontBold,
+          readOnly,
+        );
+        output += multilineField;
+        return;
+      }
 
       const processingOutput = this.formatAndProcessRawText(
         rawText,
@@ -533,73 +539,55 @@ export class PreviewView extends Component<PreviewViewProps> {
     input.defaultValue = fieldData.raw_text;
     input.disabled = true;
 
-    return `[${input.outerHTML}]`;
+    return `${input.outerHTML}`;
   };
 
-  // Builds a multiline textarea field.
-  createTextareaField = (index: number, readOnly: boolean): string => {
+  // almost an exact copy of createInputField, but it creates a <textarea> element
+  createMultilineField = (
+    id: string,
+    font: string,
+    color: string,
+    paperColor: string,
+    bold: boolean,
+    readOnly: boolean,
+  ): string => {
     const { data } = useBackend<PaperContext>();
+    const { held_item_details, max_length } = data;
 
-    const {
-      default_pen_font,
-      default_pen_color,
-      paper_color,
-      held_item_details,
-      max_length,
-    } = data;
+    const fontColor = held_item_details?.color || color;
+    const fontFace = held_item_details?.font || font;
 
-    const id = `papertextarea_${index}`;
+    let multilineField = this.enableMultilineFieldCache[id];
 
-    const fontColor = held_item_details?.color || default_pen_color;
-    const fontFace = held_item_details?.font || default_pen_font;
-
-    let textarea = this.enabledTextareaCache[id];
-
-    // Reuse an existing textarea if available.
-    if (textarea) {
+    if (multilineField) {
       if (readOnly) {
-        delete this.enabledTextareaCache[id];
+        delete this.enableMultilineFieldCache[id];
       }
-
-      textarea.disabled = readOnly;
     } else {
-      textarea = document.createElement('textarea');
-
-      textarea.id = id;
-      textarea.rows = 4;
-      textarea.maxLength = max_length;
-      textarea.disabled = readOnly;
-
+      multilineField = document.createElement('textarea');
+      multilineField.className = 'Paper__MulilineField';
+      multilineField.id = id;
+      multilineField.maxLength = max_length;
+      multilineField.style.backgroundColor = paperColor;
       if (!readOnly) {
-        this.enabledTextareaCache[id] = textarea;
+        this.enableMultilineFieldCache[id] = multilineField;
       }
     }
 
-    // Apply the writing implement properties.
-    textarea.style.display = 'block';
-    textarea.style.boxSizing = 'border-box';
-    textarea.style.width = '100%';
-    textarea.style.minHeight = '90px';
-    textarea.style.margin = '5px 0';
-    textarea.style.padding = '5px';
+    multilineField.disabled = readOnly;
+    multilineField.placeholder = readOnly ? '' : 'Write something...';
 
-    textarea.style.fontSize = '12px';
-    textarea.style.fontFamily = fontFace;
-    textarea.style.fontWeight = held_item_details?.use_bold ? 'bold' : 'normal';
+    multilineField.style.fontFamily = fontFace;
+    multilineField.style.color = fontColor;
+    multilineField.style.border = readOnly
+      ? '1px rgba(0, 0, 0, 0.3)'
+      : '1px dashed rgba(0, 0, 0, 1)';
 
-    textarea.style.color = fontColor;
-    textarea.style.backgroundColor = paper_color;
+    if (bold) {
+      multilineField.style.fontWeight = 'bold';
+    }
 
-    textarea.style.border = readOnly
-      ? '1px solid rgba(0, 0, 0, 0.2)'
-      : '1px dashed rgba(0, 0, 0, 0.5)';
-
-    textarea.style.resize = readOnly ? 'none' : 'vertical';
-    textarea.style.whiteSpace = 'pre-wrap';
-
-    textarea.placeholder = readOnly ? '' : 'Write something...';
-
-    return textarea.outerHTML;
+    return multilineField.outerHTML;
   };
 
   render() {
