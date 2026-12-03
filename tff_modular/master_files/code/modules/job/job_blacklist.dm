@@ -10,14 +10,14 @@
 	species_blacklist = list(SPECIES_NABBER = TRUE)
 
 /datum/job/blueshield
-	species_blacklist = list(SPECIES_NABBER = TRUE, SPECIES_TESHARI = TRUE)
+	species_blacklist = list(SPECIES_NABBER = TRUE, SPECIES_TESHARI = TRUE, SPECIES_CERULEAN = TRUE)
 
 //Служба безопасности
 /datum/job/head_of_security
-	species_blacklist = list(SPECIES_NABBER = TRUE, SPECIES_TESHARI = TRUE)
+	species_blacklist = list(SPECIES_NABBER = TRUE, SPECIES_TESHARI = TRUE, SPECIES_CERULEAN = TRUE)
 
 /datum/job/warden
-	species_blacklist = list(SPECIES_NABBER = TRUE, SPECIES_TESHARI = TRUE)
+	species_blacklist = list(SPECIES_NABBER = TRUE, SPECIES_TESHARI = TRUE, SPECIES_CERULEAN = TRUE)
 
 /datum/job/detective
 	species_blacklist = list(SPECIES_NABBER = TRUE)
