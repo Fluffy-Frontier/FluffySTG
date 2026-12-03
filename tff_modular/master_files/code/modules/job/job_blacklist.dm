@@ -23,7 +23,7 @@
 	species_blacklist = list(SPECIES_NABBER = TRUE)
 
 /datum/job/security_officer
-	species_blacklist = list(SPECIES_NABBER = TRUE, SPECIES_TESHARI = TRUE)
+	species_blacklist = list(SPECIES_NABBER = TRUE, SPECIES_TESHARI = TRUE, SPECIES_CERULEAN = TRUE)
 
 /datum/job/corrections_officer
 	species_blacklist = list(SPECIES_NABBER = TRUE)
