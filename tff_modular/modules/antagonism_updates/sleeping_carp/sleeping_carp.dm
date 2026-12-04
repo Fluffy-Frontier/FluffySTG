@@ -78,6 +78,3 @@
 	You are not invincible, however- while you may not suffer debilitating wounds often, you must still watch your health and should have appropriate medical supplies for use during downtime. \n\
 	In addition, your training has imbued you with a loathing of guns, and you can no longer use them.</span>")
 	return .
-
-/datum/uplink_item/stealthy_weapons/martialarts
-	cost = /datum/uplink_item/low_cost/martial_arts::cost
