@@ -17,8 +17,7 @@
 	damage = 22
 
 /obj/projectile/bullet/pulse
-	damage = 7
-	var/secondary_damage = 11
+	damage = 4 // Why 4 while it should be 7? Because i can't change secondary damage. I dunno how to do it. sorre
 
 /obj/projectile/bullet/p60strela
 	damage = 37
