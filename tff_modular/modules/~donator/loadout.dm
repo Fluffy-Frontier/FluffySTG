@@ -152,15 +152,10 @@
 	item_path = /obj/item/clothing/suit/jacket/leather/futuristic
 	ckeywhitelist = list("PhenyaMomota", "Deadsec17", "Lafrien", "Iajret", "Vishenka0704")
 
-/datum/loadout_item/neck/voidarr_cape
-	name = "Voidarr Personel cape"
-	item_path = /obj/item/clothing/neck/voidarr_cape
-	ckeywhitelist = list("Smol42", "Sage4or")
-
-/datum/loadout_item/neck/smoltrenchcoat
-	name = "Secure Trenchcoat"
-	item_path = /obj/item/clothing/neck/smoltrenchcoat
-	ckeywhitelist = list("Smol42")
+/datum/loadout_item/neck/smolcoat
+	name = "Elegant Greatcoat"
+	item_path = /obj/item/clothing/neck/smolcoat
+	ckeywhitelist = list("Smol42", "Weirdbutton")
 
 /datum/loadout_item/neck/mousecloak
 	name = "Winter Assault Jacket"
@@ -177,3 +172,28 @@
 	name = "Tactical Catcrin Gasmask"
 	item_path = /obj/item/clothing/mask/gas/catcrin
 	ckeywhitelist = list("oni3288", "sutulayapsina")
+
+/datum/loadout_item/suit/sailorlongcoat
+	name = "Sailor's longcoat"
+	item_path = /obj/item/clothing/suit/jacket/leather/sailorlongcoat
+	ckeywhitelist = list("Your Own Enemy")
+
+/datum/loadout_item/neck/urscloak
+	name = "Project: Urs-W"
+	item_path = /obj/item/clothing/suit/hooded/cloak/urscloak
+	ckeywhitelist = list("BCFiks")
+
+/datum/loadout_item/neck/tattered_cloak
+	name = "Tattered cloak"
+	item_path = /obj/item/clothing/neck/cloak/tattered_cloak
+	ckeywhitelist = list("IamHyddra")
+
+/datum/loadout_item/neck/meowcloak
+	name = "Nanotrasen 'Kitty' Replica Greatcoat"
+	item_path = /obj/item/clothing/neck/cloak/meowcloak
+	ckeywhitelist = list("yaqapi", "sutulayapsina", "kiritikuno12")
+
+/datum/loadout_item/neck/paddedsec
+	name = "Vanguard Cloak"
+	item_path = /obj/item/clothing/suit/hooded/cloak/paddedsec
+	ckeywhitelist = list("IamHyddra", "napaslavandos", "blackrainman")

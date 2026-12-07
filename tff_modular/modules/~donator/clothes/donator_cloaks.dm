@@ -1,4 +1,24 @@
 // TFF Донаторские плащи и капюшоны
+/obj/item/clothing/suit/hooded/cloak/urscloak
+	name = "Project: Urs-W"
+	desc = "A standard version of a prototype cloak given out by Nanotrasen higher ups. It's surprisingly thick and heavy for a cloak despite having most of its tech stripped. It also comes with a bluespace trinket which calls its accompanying hat onto the user. A worn inscription on the inside of the cloak reads 'Vanguard' ...the rest is faded away."
+	icon_state = "BCFiks_urscloak"
+	icon = 'tff_modular/master_files/icons/donator/obj/clothing/cloaks.dmi'
+	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
+	hoodtype = /obj/item/clothing/head/hooded/cloakhood/urscloak
+	body_parts_covered = CHEST|GROIN|ARMS
+	slot_flags = ITEM_SLOT_OCLOTHING | ITEM_SLOT_NECK //it's a cloak. it's cosmetic. so why the hell not? what could possibly go wrong?
+	supports_variations_flags = NONE
+
+/obj/item/clothing/head/hooded/cloakhood/urscloak
+	name = "Vanguard special issue"
+	desc = "This hat is unquestionably the best one, bluespaced to and from CentCom. It smells of Fox and 24 Volt Energy with a hint of antagonism"
+	icon_state = "BCFiks_urscap"
+	icon = 'tff_modular/master_files/icons/donator/obj/clothing/cloaks.dmi'
+	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
+	flags_inv = null
+	supports_variations_flags = NONE
+
 /datum/atom_skin/officer_cloak
 	abstract_type = /datum/atom_skin/officer_cloak
 /datum/atom_skin/officer_cloak/Nanotrasen
@@ -42,45 +62,29 @@
 	icon_state = "romontesque_haori"
 	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
 	resistance_flags = FIRE_PROOF
-/datum/atom_skin/voidarr_cape
-	abstract_type = /datum/atom_skin/voidarr_cape
-/datum/atom_skin/voidarr_cape/snow
-	preview_name = "snow"
-	new_icon_state = "smol42_voidarr_cape_snow"
-	new_worn_icon = "smol42_voidarr_cape_snow"
-/obj/item/clothing/neck/voidarr_cape
-	name = "Voidarr personel cape"
-	desc = "Garment fit for Voidarr workforce, darker than the void of stars, as though woven from the very shadow that falleth betwixt dusk and dawn. The cape doth glisten faintly, upon its length, there lieth a subtle sprinkling of moondust."
+
+/datum/atom_skin/smolcoat
+	abstract_type = /datum/atom_skin/smolcoat
+
+/datum/atom_skin/smolcoat/b
+	preview_name = "Elegant Greatcoat"
+	new_icon_state = "smol42_coat_B"
+
+/datum/atom_skin/smolcoat/a
+	preview_name = "Elegant Robe"
+	new_icon_state = "smol42_coat_A"
+
+/obj/item/clothing/neck/smolcoat
+	name = "Elegant Greatcoat"
+	desc = "A heavy greatcoat with tactical design, oversized pockets, sturdy buttons and a high collar."
 	icon = 'tff_modular/master_files/icons/donator/obj/clothing/cloaks.dmi'
-	icon_state = "smol42_voidarr_cape"
 	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
+	icon_state = "smol42_coat_B"
+	body_parts_covered = CHEST|ARMS
 	resistance_flags = FIRE_PROOF
-/obj/item/clothing/neck/voidarr_cape/setup_reskins()
-	AddComponent(/datum/component/reskinable_item, /datum/atom_skin/voidarr_cape)
-/datum/atom_skin/smoltrenchcoat
-	abstract_type = /datum/atom_skin/smoltrenchcoat
-/datum/atom_skin/smoltrenchcoat/white
-	preview_name = "white"
-	new_icon_state = "smol42_trenchcoat_white"
-	new_worn_icon = "smol42_trenchcoat_white"
-/datum/atom_skin/smoltrenchcoat/tin
-	preview_name = "tin"
-	new_icon_state = "smol42_trenchcoat_tin"
-	new_worn_icon = "smol42_trenchcoat_tin"
-/datum/atom_skin/smoltrenchcoat/blue
-	preview_name = "blue"
-	new_icon_state = "smol42_trenchcoat_blue"
-	new_worn_icon = "smol42_trenchcoat_blue"
 
-/obj/item/clothing/neck/smoltrenchcoat
-	name = "Secure Trenchcoat"
-	icon = 'tff_modular/master_files/icons/donator/obj/clothing/cloaks.dmi'
-	icon_state = "smol42_trenchcoat"
-	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
-	body_parts_covered = CHEST|GROIN|LEGS|ARMS
-
-/obj/item/clothing/neck/smoltrenchcoat/setup_reskins()
-	AddComponent(/datum/component/reskinable_item, /datum/atom_skin/smoltrenchcoat)
+/obj/item/clothing/neck/smolcoat/setup_reskins()
+	AddComponent(/datum/component/reskinable_item, /datum/atom_skin/smolcoat)
 
 /obj/item/clothing/neck/mousecloak
 	name = "Winter assault cloak"
@@ -95,3 +99,53 @@
 	. = ..()
 	AddComponent(/datum/component/toggle_icon, "over shoulder")
 
+
+/obj/item/clothing/neck/cloak/tattered_cloak
+	name = "Tattered Cloak"
+	desc = "A worn, battle-torn cloak. Complete with light red trimmings, tears, burns, and even some holes through out it's design, it clearly has seen better days. You can practically smell the despair, a hint of gunpowder, and a bit of a blood smell. On the surviving part, the inside is embroidered with silver thread and initals of \"R.A.\""
+	icon = 'tff_modular/master_files/icons/donator/obj/clothing/cloaks.dmi'
+	icon_state = "tattered_cloak"
+	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
+	supports_variations_flags = NONE
+
+/obj/item/clothing/neck/cloak/meowcloak
+	name = "Nanotrasen 'Kitty' Replica Greatcoat"
+	desc = "An award replica of HoS greatcoat with colourable NT logo! The label states that it was manufactured at the infamous factory that used the labor of tajaran kittens, ugh."
+	icon = 'icons/map_icons/clothing/neck.dmi'
+	icon_state = "/obj/item/clothing/neck/cloak/meowcloak"
+	post_init_icon_state = "meowcloak"
+	greyscale_config = /datum/greyscale_config/meowcloak
+	greyscale_config_worn = /datum/greyscale_config/meowcloak/worn
+	greyscale_colors = "#FFFFFF"
+	flags_1 = IS_PLAYER_COLORABLE_1
+	resistance_flags = FIRE_PROOF //Cause yes.
+
+/datum/greyscale_config/meowcloak
+	name = "Meowcloak"
+	icon_file = 'tff_modular/master_files/icons/donator/obj/clothing/cloaks.dmi'
+	json_config = 'modular_nova/modules/GAGS/json_configs/cloak/meowcloak.json'
+
+/datum/greyscale_config/meowcloak/worn
+	name = "Meowcloak (Worn)"
+	icon_file = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
+
+/obj/item/clothing/suit/hooded/cloak/paddedsec
+	name = "Vanguard cloak"
+	desc = "A meticulously handcrafted cloak that is lined with subtle pockets always filled with some medicine. Oddly enough, you always feel comfortable regardless of the weather."
+	icon_state = "paddedsec"
+	icon = 'tff_modular/master_files/icons/donator/obj/clothing/cloaks.dmi'
+	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
+	hoodtype = /obj/item/clothing/head/hooded/cloakhood/paddedsec
+	body_parts_covered = CHEST|GROIN|ARMS
+	slot_flags = ITEM_SLOT_OCLOTHING | ITEM_SLOT_NECK
+	supports_variations_flags = NONE
+	hood_up_affix = ""
+
+/obj/item/clothing/head/hooded/cloakhood/paddedsec
+	name = "Vanguard cloak hood"
+	desc = "A meticulously handcrafted cloak that is lined with subtle pockets always filled with some medicine. Oddly enough, you always feel comfortable regardless of the weather."
+	icon_state = "paddedsechood"
+	icon = 'tff_modular/master_files/icons/donator/obj/clothing/cloaks.dmi'
+	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
+	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
+	supports_variations_flags = NONE

@@ -1,5 +1,5 @@
-#define FAUNA_MULTIPLIER 1
-#define MEGAFAUNA_MULTIPLIER 1
+#define FAUNA_MULTIPLIER 2
+#define MEGAFAUNA_MULTIPLIER 2
 
 /obj/item/forging/reagent_weapon
 	icon = 'modular_nova/modules/reagent_forging/icons/obj/forge_items.dmi'
@@ -14,14 +14,11 @@
 	throwforce = 5
 	throw_speed = 3
 	throw_range = 7
-	var/static/list/nemesis = MOB_BEAST
 
 /obj/item/forging/reagent_weapon/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/reagent_weapon)
-	AddElement(/datum/element/bane, mob_biotypes = MOB_BEAST, damage_multiplier = FAUNA_MULTIPLIER, requires_combat_mode = FALSE)
-	AddElement(/datum/element/bane, target_type = /mob/living/basic/mining/legion, damage_multiplier = FAUNA_MULTIPLIER, requires_combat_mode = FALSE)
-	AddElement(/datum/element/bane, target_type = /mob/living/simple_animal/hostile/megafauna, damage_multiplier = MEGAFAUNA_MULTIPLIER, requires_combat_mode = FALSE)
+	AddComponent(/datum/component/bane, affected_biotypes = (MOB_MINING | MOB_BEAST), damage_multiplier = FAUNA_MULTIPLIER)
 
 /obj/item/forging/reagent_weapon/examine(mob/user)
 	. = ..()
@@ -46,6 +43,13 @@
 	sharpness = SHARP_EDGED
 	max_integrity = 150
 
+/obj/item/forging/reagent_weapon/sword/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/butchering, \
+		speed = 4 SECONDS, \
+		effectiveness = 105, \
+	)
+
 /obj/item/forging/reagent_weapon/katana
 	name = "forged katana"
 	desc = "A katana sharp enough to penetrate body armor, but not quite million-times-folded sharp."
@@ -56,6 +60,7 @@
 	worn_icon_state = "katana_back"
 	inside_belt_icon_state = "katana_belt"
 	hitsound = 'sound/items/weapons/bladeslice.ogg'
+	pickup_sound = 'sound/items/unsheath.ogg'
 	block_chance = 10
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_BACK
 	w_class = WEIGHT_CLASS_BULKY
@@ -82,6 +87,9 @@
 	attack_verb_simple = list("attack", "slash", "stab", "slice", "tear", "lacerate", "rip", "dice", "cut")
 	sharpness = SHARP_EDGED
 	tool_behaviour = TOOL_KNIFE
+	operating_sound = /datum/sound_effect/knife_slice
+	pickup_sound = /datum/sound_effect/knife_pickup
+	drop_sound = /datum/sound_effect/knife_drop
 
 /obj/item/forging/reagent_weapon/dagger/Initialize(mapload)
 	. = ..()
@@ -141,6 +149,7 @@
 	. = ..()
 	AddComponent(/datum/component/two_handed, force_unwielded = 13, force_wielded = 23)
 	AddComponent(/datum/component/jousting)
+	AddComponent(/datum/component/butchering, speed = 10 SECONDS, effectiveness = 70)
 
 /obj/item/forging/reagent_weapon/axe
 	name = "forged axe"
@@ -158,6 +167,13 @@
 	attack_verb_continuous = list("slashes", "bashes")
 	attack_verb_simple = list("slash", "bash")
 	sharpness = SHARP_EDGED
+
+/obj/item/forging/reagent_weapon/axe/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/butchering, \
+		speed = 7 SECONDS, \
+		effectiveness = 100, \
+	)
 
 /datum/embedding/forged_axe
 	embed_chance = 40
@@ -180,6 +196,8 @@
 	attack_verb_continuous = list("bashes", "whacks")
 	attack_verb_simple = list("bash", "whack")
 	tool_behaviour = TOOL_HAMMER
+	drop_sound = 'sound/items/handling/tools/crowbar_drop.ogg'
+	pickup_sound = 'sound/items/handling/tools/crowbar_pickup.ogg'
 
 /obj/item/forging/reagent_weapon/hammer/Initialize(mapload)
 	. = ..()
@@ -220,29 +238,27 @@
 /obj/item/shield/buckler/reagent_weapon/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/reagent_weapon)
-	AddElement(/datum/element/bane, mob_biotypes = MOB_BEAST, damage_multiplier = FAUNA_MULTIPLIER, requires_combat_mode = FALSE)
-	AddElement(/datum/element/bane, target_type = /mob/living/basic/mining/legion, damage_multiplier = FAUNA_MULTIPLIER, requires_combat_mode = FALSE)
-	AddElement(/datum/element/bane, target_type = /mob/living/simple_animal/hostile/megafauna, damage_multiplier = MEGAFAUNA_MULTIPLIER, requires_combat_mode = FALSE)
+	AddComponent(/datum/component/bane, affected_biotypes = (MOB_MINING | MOB_BEAST), damage_multiplier = FAUNA_MULTIPLIER)
 
 /obj/item/shield/buckler/reagent_weapon/examine(mob/user)
 	. = ..()
 	. += span_notice("Using a hammer on [src] will repair its damage!")
 	. += span_notice("This weapon seems twice as effective when used on beasts and monsters.")
 
-/obj/item/shield/buckler/reagent_weapon/attackby(obj/item/attacking_item, mob/user, list/modifiers, list/attack_modifiers)
+/obj/item/shield/buckler/reagent_weapon/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(atom_integrity >= max_integrity)
 		return ..()
-	if(istype(attacking_item, /obj/item/forging/hammer))
-		var/obj/item/forging/hammer/attacking_hammer = attacking_item
+	if(istype(tool, /obj/item/forging/hammer))
+		var/obj/item/forging/hammer/attacking_hammer = tool
 		var/skill_modifier = user.mind.get_skill_modifier(/datum/skill/smithing, SKILL_SPEED_MODIFIER) * attacking_hammer.toolspeed
 		while(atom_integrity < max_integrity)
 			if(!do_after(user, skill_modifier SECONDS, src))
-				return
+				return ITEM_INTERACT_BLOCKING
 			var/fixing_amount = min(max_integrity - atom_integrity, 5)
 			atom_integrity += fixing_amount
 			user.mind.adjust_experience(/datum/skill/smithing, 5)
 			balloon_alert(user, "partially repaired!")
-		return
+		return ITEM_INTERACT_SUCCESS
 	return ..()
 
 /obj/item/shield/buckler/reagent_weapon/pavise
@@ -285,8 +301,7 @@
 /obj/item/pickaxe/reagent_weapon/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/reagent_weapon)
-	AddElement(/datum/element/bane, mob_biotypes = MOB_BEAST, damage_multiplier = FAUNA_MULTIPLIER, requires_combat_mode = FALSE)
-	AddElement(/datum/element/bane, target_type = /mob/living/simple_animal/hostile/megafauna, damage_multiplier = MEGAFAUNA_MULTIPLIER, requires_combat_mode = FALSE)
+	AddComponent(/datum/component/bane, affected_biotypes = (MOB_MINING | MOB_BEAST), damage_multiplier = FAUNA_MULTIPLIER)
 
 /obj/item/shovel/reagent_weapon
 	name = "forged shovel"
@@ -295,32 +310,32 @@
 /obj/item/shovel/reagent_weapon/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/reagent_weapon)
-	AddElement(/datum/element/bane, mob_biotypes = MOB_BEAST, damage_multiplier = FAUNA_MULTIPLIER, requires_combat_mode = FALSE)
-	AddElement(/datum/element/bane, target_type = /mob/living/simple_animal/hostile/megafauna, damage_multiplier = MEGAFAUNA_MULTIPLIER, requires_combat_mode = FALSE)
+	AddComponent(/datum/component/bane, affected_biotypes = (MOB_MINING | MOB_BEAST), damage_multiplier = FAUNA_MULTIPLIER)
 
-/obj/item/ammo_casing/arrow/attackby(obj/item/attacking_item, mob/user, list/modifiers, list/attack_modifiers)
+/obj/item/ammo_casing/arrow/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	var/spawned_item
-	if(istype(attacking_item, /obj/item/stack/sheet/sinew))
+	if(istype(tool, /obj/item/stack/sheet/sinew))
 		spawned_item = /obj/item/ammo_casing/arrow/ash
 
-	if(istype(attacking_item, /obj/item/stack/sheet/bone))
+	if(istype(tool, /obj/item/stack/sheet/bone))
 		spawned_item = /obj/item/ammo_casing/arrow/bone
 
-	if(istype(attacking_item, /obj/item/stack/tile/bronze))
+	if(istype(tool, /obj/item/stack/tile/bronze))
 		spawned_item = /obj/item/ammo_casing/arrow/bronze
 
 	if(!spawned_item)
 		return ..()
 
-	var/obj/item/stack/stack_item = attacking_item
+	var/obj/item/stack/stack_item = tool
 	if(!stack_item.use(1))
-		return
+		return ITEM_INTERACT_BLOCKING
 
 	var/obj/item/ammo_casing/arrow/converted_arrow = new spawned_item(get_turf(src))
 	transfer_fingerprints_to(converted_arrow)
 	remove_item_from_storage(user)
 	user.put_in_hands(converted_arrow)
 	qdel(src)
+	return ITEM_INTERACT_SUCCESS
 
 /obj/item/forging/reagent_weapon/bokken
 	name = "bokken"

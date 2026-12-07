@@ -32,7 +32,7 @@ type IconnedDropdownInputProps = FeatureValueProps<
 
 export type FeatureWithIcons<T> = Feature<string, T, FeatureChoicedServerData>;
 
-type DropdownOptions = ComponentProps<typeof Dropdown>['options'];
+export type DropdownOptions = ComponentProps<typeof Dropdown>['options'];
 
 type DropdownEntry = {
   displayText: ReactNode;
@@ -61,14 +61,31 @@ export function generateOptions(
 }
 
 export function FeatureDropdownInput(props: DropdownInputProps) {
-  return FeatureDropdownInputCore(props, generateOptions);
+  const { serverData, disabled, buttons, handleSetValue, value } = props;
+  const dropdownOptions = serverData ? generateOptions(serverData) : [];
+  const displayText = serverData?.display_names?.[value] || String(value);
+  const searchable = dropdownOptions.length > 10; // NOVA EDIT ADDITION - searchable if over 10 elements
+  return (
+    <Dropdown
+      buttons={buttons}
+      disabled={disabled || !serverData}
+      onSelected={handleSetValue}
+      displayText={displayText ? capitalizeFirst(displayText) : ''}
+      options={dropdownOptions}
+      selected={value}
+      width="100%"
+      searchInput={searchable} // NOVA EDIT ADDITION
+      styledInput={searchable} // NOVA EDIT ADDITION
+    />
+  );
 }
 
-export function FeatureDropdownInputCore(
-  props: DropdownInputProps,
-  populateOptions: (serverData: FeatureChoicedServerData) => DropdownOptions,
-) {
-  const { serverData, disabled, buttons, handleSetValue, value } = props;
+export type FeatureDropdownInputCoreProps = DropdownInputProps & {
+  populateOptions: (serverData: FeatureChoicedServerData) => DropdownOptions;
+};
+
+export function FeatureDropdownInputCore(props: FeatureDropdownInputCoreProps) {
+  const { serverData, disabled, buttons, handleSetValue, value, populateOptions } = props;
   const dropdownOptions = serverData ? populateOptions(serverData) : [];
   const displayText = serverData?.display_names?.[value] || String(value);
 
@@ -84,6 +101,7 @@ export function FeatureDropdownInputCore(
     />
   );
 }
+
 
 export function FeatureIconnedDropdownInput(props: IconnedDropdownInputProps) {
   const { serverData, handleSetValue, value } = props;

@@ -1,13 +1,15 @@
-/datum/species/nabber/get_scream_sound(mob/living/carbon/human/nabber)
-	return 'tff_modular/modules/nabbers/sounds/nabberscream.ogg'
+/obj/item/organ/tongue/nabber/get_tongue_emote_sound(datum/source, key, list/sounds)
+	. = ..()
+	if(key == "scream")
+		return 'tff_modular/modules/nabbers/sounds/nabberscream.ogg'
 
 /datum/laugh_type/nabber
 	name = "Ascent Laugh"
-	male_laughsounds = list('tff_modular/modules/nabbers/sounds/nabberlaugh.ogg')
-	female_laughsounds = null
+	laugh_sounds = list('tff_modular/modules/nabbers/sounds/nabberlaugh.ogg')
+	female_laugh_type = null
 
 
 /datum/scream_type/nabber
 	name = "Ascent Scream"
-	male_screamsounds = list('tff_modular/modules/nabbers/sounds/nabberscream.ogg')
-	female_screamsounds = null
+	scream_sounds = list('tff_modular/modules/nabbers/sounds/nabberscream.ogg')
+	female_scream_type = null

@@ -127,7 +127,7 @@
 		var/datum/sprite_accessory/sprite_acc = bodypart_overlay.sprite_datum
 		if(sprite_acc)
 			organ_owner.dna.mutant_bodyparts[mutantpart_key] = build_mutant_part(sprite_acc.name, bodypart_overlay.draw_color || sprite_acc.get_default_color(organ_owner.dna.features, organ_owner.dna.species), bodypart_overlay.emissive_eligibility_by_color_index)
-			bodypart_overlay.set_appearance_from_dna(organ_owner.dna)
+			bodypart_overlay.set_appearance_from_dna(organ_owner.dna, limb = bodypart_owner)
 	// NOVA EDIT ADDITION END
 
 /// Insert an organ into a limb, assume the limb as always detached and include no owner operations here (except the get_bodypart helper here I guess)
@@ -277,6 +277,8 @@
 	limb.owner?.synchronize_bodytypes()
 	limb.owner?.synchronize_bodyshapes()
 
+	SEND_SIGNAL(src, COMSIG_ORGAN_BODYPART_REMOVED, limb)
+
 	if(!bodypart_overlay)
 		return
 
@@ -284,8 +286,6 @@
 
 	if(use_mob_sprite_as_obj_sprite)
 		update_appearance(UPDATE_OVERLAYS)
-
-	color = bodypart_overlay.draw_color // so a pink felinid doesn't drop a gray tail
 
 	if(greyscale_config)
 		get_greyscale_color_from_draw_color()

@@ -16,15 +16,8 @@
 	if(.)
 		return
 	var/mob/living/carbon/human/H = user.mob
-	H.cqd_holster_action()
+	H.execute_cqd_holster_action()
 	return TRUE
-
-/mob/living/carbon/human/verb/cqd_holster_action()
-	set name = "cqd-holster-action"
-	set hidden = TRUE
-
-	DEFAULT_QUEUE_OR_CALL_VERB(VERB_CALLBACK(src, PROC_REF(execute_cqd_holster_action)))
-
 /*
 	Proc
 */
@@ -36,7 +29,7 @@
 	if(!u)
 		return
 	var/obj/item/clothing/accessory/cqd_holster/holster
-	for(var/accessory in u.attached_accessories) 
+	for(var/accessory in u.attached_accessories)
 		if(istype(accessory, /obj/item/clothing/accessory/cqd_holster))
 			holster = accessory
 			break
@@ -52,6 +45,7 @@
 				visible_message(span_notice("[src] takes [I] out of [src]."), span_notice("You take [I] out of [holster]."))
 		else
 			to_chat(src, span_warning("You are not holding anything and the holster is empty!"))
-			return	
-		
-		
+			return
+
+
+#undef COMSIG_KB_HUMAN_CQD_HOLSTER_ACTION_DOWN

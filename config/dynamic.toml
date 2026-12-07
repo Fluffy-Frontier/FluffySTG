@@ -364,7 +364,7 @@ repeatable_weight_decrease = 2
 repeatable = 1
 minimum_required_age = 0
 
-["Midround Mass Changelings"]
+["Mass Changelings"]
 weight.1 = 0
 weight.2 = 3
 weight.3 = 4
@@ -460,6 +460,10 @@ repeatable_weight_decrease = 2
 repeatable = 1
 minimum_required_age = 0
 
+["Midround Heretic"]
+weight = 10
+min_pop = 15
+
 ["Midround Traitor"]
 weight = 10
 min_pop = 3
@@ -470,7 +474,7 @@ repeatable_weight_decrease = 2
 repeatable = 1
 minimum_required_age = 0
 
-["Midround Mass Traitors"]
+["Mass Traitors"]
 weight.1 = 0
 weight.2 = 3
 weight.3 = 8

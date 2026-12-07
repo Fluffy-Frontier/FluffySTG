@@ -45,6 +45,8 @@
 	if(!isnull(prefs))
 		prefs.safe_transfer_prefs_to(avatar)
 	ADD_TRAIT(avatar, TRAIT_CANNOT_CRYSTALIZE, "Bitrunning") // Stops the funny ethereal bug
+	if(isprotean(avatar)) // Protean mechanics (TRAIT_NODEATH, suit retreat) are incompatible with bitrunning ejection
+		avatar.set_species(/datum/species/human)
 	// NOVA EDIT ADDITION END
 	var/outfit_path = generated_domain.forced_outfit || netsuit
 	var/datum/outfit/to_wear = new outfit_path()
@@ -69,7 +71,7 @@
 		hat.set_armor(/datum/armor/none)
 
 	if(!generated_domain.forced_outfit)
-		for(var/obj/thing in avatar.held_items)
+		for(var/obj/item/thing as anything in avatar.get_held_items())
 			qdel(thing)
 
 	var/obj/item/storage/backpack/bag = avatar.back

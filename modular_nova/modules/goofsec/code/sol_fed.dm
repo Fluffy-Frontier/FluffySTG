@@ -803,7 +803,6 @@ GLOBAL_LIST_INIT(call911_do_and_do_not, list(
 	backpack_contents = list(
 		/obj/item/storage/box/survival,
 		/obj/item/knife,
-		/obj/item/storage/box/ingredients/italian,
 		/obj/item/solfed_reporter/pizza_managers,
 	)
 	r_hand = /obj/item/pizzabox/meat
@@ -866,6 +865,11 @@ GLOBAL_LIST_INIT(call911_do_and_do_not, list(
 			qdel(user)
 	else
 		user.balloon_alert(user, "beam-out cancelled")
+
+#undef SOLFED_AMT
+#undef SOLFED_VOTES
+#undef SOLFED_DECLARED
+#undef SOLFED_FINE_AMOUNT
 
 #undef EMERGENCY_RESPONSE_POLICE
 #undef EMERGENCY_RESPONSE_ATMOS

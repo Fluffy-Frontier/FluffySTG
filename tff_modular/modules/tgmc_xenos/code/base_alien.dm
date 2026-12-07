@@ -104,7 +104,7 @@
 
 /mob/living/carbon/alien/adult/tgmc/set_resting(new_resting, silent = TRUE, instant = FALSE)
 	if(fortify)
-		balloon_alert(src, "Cannot while fortified")
+		balloon_alert(src, "cannot while fortified")
 		return FALSE
 	return ..()
 
@@ -119,8 +119,6 @@
 /datum/movespeed_modifier/tgmc_alien_sleeping
 	multiplicative_slowdown = 8
 
-/mob/living/carbon/alien/adult/tgmc/getarmor(def_zone, type)
-	return get_armor_rating(type)
 
 /datum/armor/tgmc_xeno
 	acid = 100

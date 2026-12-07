@@ -14,7 +14,7 @@
 
 /datum/techweb/interdyne/New()
 	. = ..()
-	research_node_id(TECHWEB_NODE_OLDSTATION_SURGERY, TRUE, TRUE, FALSE)
+	research_node(/datum/techweb_node/oldstation_surgery, TRUE, TRUE, FALSE)
 
 // создаём сервер под сеть
 /obj/item/circuitboard/machine/rdserver/interdyne
@@ -158,7 +158,7 @@
 
 /datum/techweb/ds2/New()
 	. = ..()
-	research_node_id(TECHWEB_NODE_OLDSTATION_SURGERY, TRUE, TRUE, FALSE)
+	research_node(/datum/techweb_node/oldstation_surgery, TRUE, TRUE, FALSE)
 
 // создаём сервер под сеть
 /obj/item/circuitboard/machine/rdserver/ds2
@@ -287,4 +287,4 @@
 
 ////// suit storage unit //////
 /obj/machinery/suit_storage_unit/syndicate/elite_admiral
-    mod_type = /obj/item/mod/control/pre_equipped/traitor_elite
+	mod_type = /obj/item/mod/control/pre_equipped/traitor_elite
