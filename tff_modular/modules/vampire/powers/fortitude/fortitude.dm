@@ -87,11 +87,14 @@
 	if(grab)
 		ADD_TRAIT(owner, TRAIT_GRABRESISTANCE, REF(src))
 
+	var/burn_res = resistance + 0.2
+	var/stamina_res = resistance * 1.5
+
 	var/mob/living/carbon/human/user = owner
 	RegisterSignal(user, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_take_damage))
-	user.physiology.brute_mod *= resistance
-	user.physiology.stamina_mod *= resistance * 2 // Stamina resistance is half as effective because they have it inherently.
-	user.physiology.burn_mod *= resistance + 0.2 // they get burn resistance, but way less
+	MODIFY_PHYSIOLOGY(user, STAMINA, stamina_res)
+	MODIFY_PHYSIOLOGY(user, BRUTE, resistance)
+	MODIFY_PHYSIOLOGY(user, BURN, burn_res)
 
 /datum/action/cooldown/vampire/fortitude/proc/on_take_damage(datum/source, damage_amount, damage_type, ...)
 	SIGNAL_HANDLER
@@ -111,11 +114,14 @@
 	if(!ishuman(owner))
 		return
 
+	var/burn_res = resistance + 0.2
+	var/stamina_res = resistance * 1.5
+
 	var/mob/living/carbon/human/vampire_user = owner
 	UnregisterSignal(vampire_user, COMSIG_MOB_APPLY_DAMAGE)
-	vampire_user.physiology.brute_mod /= resistance
-	vampire_user.physiology.burn_mod /= resistance + 0.2
-	vampire_user.physiology.stamina_mod /= resistance * 2
+	MODIFY_PHYSIOLOGY(vampire_user, STAMINA, 1 / stamina_res)
+	MODIFY_PHYSIOLOGY(vampire_user, BRUTE, 1 / resistance)
+	MODIFY_PHYSIOLOGY(vampire_user, BURN, 1 / burn_res)
 
 	// Remove Traits & Effects
 	REMOVE_TRAITS_IN(owner, REF(src))

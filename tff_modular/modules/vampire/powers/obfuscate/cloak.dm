@@ -50,7 +50,7 @@
 	if(!.)
 		return FALSE
 
-	if(owner.stat != CONSCIOUS)
+	if(IS_UNCONSCIOUS(owner))
 		to_chat(owner, span_warning("Your cloak failed because you fell unconcious!"))
 		return FALSE
 	return TRUE

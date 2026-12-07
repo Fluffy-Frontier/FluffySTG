@@ -386,7 +386,7 @@
 		return FALSE
 	if(isanimal_or_basicmob(watcher))
 		return FALSE
-	if(watcher.stat != CONSCIOUS || HAS_TRAIT(watcher, TRAIT_RESTRAINED))
+	if(IS_UNCONSCIOUS_OR_CRIT(watcher) || HAS_TRAIT(watcher, TRAIT_RESTRAINED))
 		return FALSE
 	if(is_jaunting(watcher) || HAS_TRAIT(watcher, TRAIT_MOVE_VENTCRAWLING))
 		return FALSE

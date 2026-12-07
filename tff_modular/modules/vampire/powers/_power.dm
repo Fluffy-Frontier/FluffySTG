@@ -144,7 +144,7 @@
 		to_chat(carbon_owner, span_warning("You have a stake in your chest! Your powers are useless."))
 		return FALSE
 	// Conscious? -- We use our own (AB_CHECK_CONSCIOUS) here so we can control it more, like the error message.
-	if((vampire_check_flags & BP_CANT_USE_WHILE_UNCONSCIOUS) && carbon_owner.stat != CONSCIOUS)
+	if((vampire_check_flags & BP_CANT_USE_WHILE_UNCONSCIOUS) && IS_UNCONSCIOUS(carbon_owner))
 		to_chat(carbon_owner, span_warning("You can't do this while you are unconcious!"))
 		return FALSE
 	// Incapacitated?
@@ -199,7 +199,7 @@
 		return FALSE
 
 	// IF USER IS UNCONSCIOUS
-	if((vampire_power_flags & BP_AM_COSTLESS_UNCONSCIOUS) && owner.stat != CONSCIOUS)
+	if((vampire_power_flags & BP_AM_COSTLESS_UNCONSCIOUS) && IS_UNCONSCIOUS(owner))
 		return TRUE
 	else
 		if(vampiredatum_power)

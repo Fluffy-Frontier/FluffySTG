@@ -42,7 +42,7 @@
 		living_vampire.balloon_alert(living_vampire, "enslaved to someone else.")
 		return FALSE
 
-	if(!ignore_concious_check && conversion_target.stat > UNCONSCIOUS)
+	if(!ignore_concious_check && IS_UNCONSCIOUS(living_vampire))
 		living_vampire.balloon_alert(living_vampire, "must be awake.")
 		return FALSE
 

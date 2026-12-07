@@ -79,7 +79,7 @@
 
 	var/datum/antagonist/vampire/vampire_datum = IS_VAMPIRE(target)
 	if(vampire_datum)
-		if(HAS_TRAIT(target, TRAIT_TORPOR) || target.stat >= UNCONSCIOUS)
+		if(HAS_TRAIT(target, TRAIT_TORPOR) || IS_UNCONSCIOUS(target))
 			vampire_datum.final_death()
 		else
 			to_chat(target, span_userdanger("You have been staked! Your powers are useless while it's in your chest!"))

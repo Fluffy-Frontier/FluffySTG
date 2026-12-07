@@ -455,7 +455,7 @@
 					to_chat(feed_target, span_announce("You feel dizzy, but it will probably pass by itself!"), type = MESSAGE_TYPE_INFO)
 
 			if(!completing_thirster)
-				if(feed_target.stat == DEAD)
+				if(IS_DEAD_OR_FAKING(feed_target))
 					living_owner.add_mood_event("drankkilled", /datum/mood_event/drankkilled)
 					humanity_deducted = TRUE
 

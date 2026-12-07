@@ -152,8 +152,6 @@
 		TRAIT_STABLELIVER,
 		TRAIT_TOXIMMUNE,
 		TRAIT_VIRUSIMMUNE,
-		// they eject zombie tumors and xeno larvae during eepy time anyways
-		TRAIT_NO_ZOMBIFY, // they're already undead lol
 		TRAIT_XENO_IMMUNE, // something something facehuggers only latch onto living things
 	)
 
@@ -215,9 +213,9 @@
 
 	if(ishuman(current_mob))
 		var/mob/living/carbon/human/current_human = current_mob
-		current_human.physiology?.stamina_mod *= VAMPIRE_INHERENT_STAMINA_RESIST
-		current_human.physiology?.brute_mod *= VAMPIRE_INHERENT_DAMAGE_RESIST
-		current_human.physiology?.burn_mod *= VAMPIRE_INHERENT_DAMAGE_RESIST
+		MODIFY_PHYSIOLOGY(current_human, STAMINA, VAMPIRE_INHERENT_STAMINA_RESIST)
+		MODIFY_PHYSIOLOGY(current_human, BRUTE, VAMPIRE_INHERENT_DAMAGE_RESIST)
+		MODIFY_PHYSIOLOGY(current_human, BURN, VAMPIRE_INHERENT_DAMAGE_RESIST)
 
 	current_mob.dna?.remove_all_mutations()
 	current_mob.add_traits(vampire_traits + always_traits, TRAIT_VAMPIRE)
@@ -259,9 +257,9 @@
 
 	if(ishuman(current_mob))
 		var/mob/living/carbon/human/current_human = current_mob
-		current_human.physiology?.stamina_mod /= VAMPIRE_INHERENT_STAMINA_RESIST
-		current_human.physiology?.brute_mod /= VAMPIRE_INHERENT_DAMAGE_RESIST
-		current_human.physiology?.burn_mod /= VAMPIRE_INHERENT_DAMAGE_RESIST
+		MODIFY_PHYSIOLOGY(current_human, STAMINA, 1 / VAMPIRE_INHERENT_STAMINA_RESIST)
+		MODIFY_PHYSIOLOGY(current_human, BRUTE, 1 / VAMPIRE_INHERENT_DAMAGE_RESIST)
+		MODIFY_PHYSIOLOGY(current_human, BURN, 1 / VAMPIRE_INHERENT_DAMAGE_RESIST)
 
 	if(!QDELETED(current_mob))
 		my_clan?.remove_effects(current_mob)
@@ -685,7 +683,7 @@
 		if(only_living && !considered_alive(vassal.owner))
 			continue
 		if(!HAS_TRAIT(vassal_body, TRAIT_MIND_TEMPORARILY_GONE))
-			if(vassal_body.stat == DEAD)
+			if(IS_DEAD_OR_FAKING(vassal_body))
 				if(HAS_TRAIT(vassal_body, TRAIT_DEFIB_BLACKLISTED))
 					continue
 				if(!vassal_body.key)
@@ -703,7 +701,7 @@
 		if(only_living && !considered_alive(fledgling.owner))
 			continue
 		if(!HAS_TRAIT(fledgling_body, TRAIT_MIND_TEMPORARILY_GONE))
-			if(fledgling_body.stat == DEAD)
+			if(IS_DEAD_OR_FAKING(fledgling_body))
 				if(HAS_TRAIT(fledgling_body, TRAIT_DEFIB_BLACKLISTED))
 					continue
 				if(!fledgling_body.key)

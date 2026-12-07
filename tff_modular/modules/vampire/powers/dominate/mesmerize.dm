@@ -98,7 +98,7 @@
 		return FALSE
 
 	// Is our target alive or unconcious?
-	if(living_target.stat != CONSCIOUS)
+	if(IS_UNCONSCIOUS(living_target))
 		owner.balloon_alert(owner, "[living_target] is not [(living_target.stat == DEAD || HAS_TRAIT(living_target, TRAIT_FAKEDEATH)) ? "alive" : "conscious"].")
 		return FALSE
 

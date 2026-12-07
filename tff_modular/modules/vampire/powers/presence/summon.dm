@@ -53,7 +53,7 @@
 		owner.balloon_alert(owner, "[carbon_target] is immune.")
 		return FALSE
 
-	if(carbon_target.stat != CONSCIOUS)
+	if(IS_UNCONSCIOUS(carbon_target))
 		owner.balloon_alert(owner, "[carbon_target] is not [(carbon_target.stat == DEAD || HAS_TRAIT(carbon_target, TRAIT_FAKEDEATH)) ? "alive" : "conscious"].")
 		return FALSE
 

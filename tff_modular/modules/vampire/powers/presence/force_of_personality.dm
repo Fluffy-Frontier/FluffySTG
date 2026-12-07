@@ -34,7 +34,7 @@
 		return FALSE
 	if(HAS_SILICON_ACCESS(victim))
 		return FALSE
-	if(victim.stat != CONSCIOUS)
+	if(IS_UNCONSCIOUS(victim))
 		return FALSE
 	if(!iscarbon(victim))
 		return FALSE

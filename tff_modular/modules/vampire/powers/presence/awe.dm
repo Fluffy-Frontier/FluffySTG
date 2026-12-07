@@ -44,7 +44,7 @@
 		return FALSE
 	if(HAS_SILICON_ACCESS(victim))
 		return FALSE
-	if(victim.stat != CONSCIOUS)
+	if(IS_UNCONSCIOUS(victim))
 		return FALSE
 	if(victim.is_blind() || victim.is_nearsighted_currently())
 		return FALSE
@@ -73,12 +73,12 @@
 /datum/status_effect/awed/on_apply()
 	if(!iscarbon(owner))
 		return FALSE
-	ADD_TRAIT(owner, TRAIT_SOFTSPOKEN, TRAIT_STATUS_EFFECT(id))
+	ADD_TRAIT(owner, TRAIT_FORCE_WHISPER, TRAIT_STATUS_EFFECT(id))
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/status_effect/awed)
 	return TRUE
 
 /datum/status_effect/awed/on_remove()
-	REMOVE_TRAIT(owner, TRAIT_SOFTSPOKEN, TRAIT_STATUS_EFFECT(id))
+	REMOVE_TRAIT(owner, TRAIT_FORCE_WHISPER, TRAIT_STATUS_EFFECT(id))
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/status_effect/awed)
 
 /datum/status_effect/awed/tick(seconds_between_ticks)

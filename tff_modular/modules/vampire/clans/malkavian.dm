@@ -43,10 +43,10 @@
 /datum/vampire_clan/malkavian/handle_clan_life()
 	. = ..()
 	var/mob/living/living_vampire = vampiredatum.owner.current
-	if(!COOLDOWN_FINISHED(src, revelation_cooldown) || HAS_TRAIT(living_vampire, TRAIT_MASQUERADE) || living_vampire.stat != CONSCIOUS)
+	if(!COOLDOWN_FINISHED(src, revelation_cooldown) || HAS_TRAIT(living_vampire, TRAIT_MASQUERADE) || IS_UNCONSCIOUS(living_vampire))
 		return
 
-	if(prob(15))
+	if(prob(5))
 		var/message = pick(strings("fluffy/malkavian_revelations.json", "revelations", "strings"))
 		INVOKE_ASYNC(living_vampire, TYPE_PROC_REF(/atom/movable, say), message, , , , , , "Malkavian Revelation")
 		COOLDOWN_START(src, revelation_cooldown, rand(REVELATION_MIN_COOLDOWN, REVELATION_MAX_COOLDOWN))

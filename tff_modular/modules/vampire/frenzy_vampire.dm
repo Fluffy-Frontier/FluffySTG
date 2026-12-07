@@ -67,7 +67,7 @@
 	// Stamina modifier
 	if (ishuman(carbon_owner))
 		var/mob/living/carbon/human/human_owner = carbon_owner
-		human_owner.physiology?.stamina_mod *= 0.4
+		MODIFY_PHYSIOLOGY(human_owner, STAMINA, 0.4)
 
 	// Traits
 	carbon_owner.add_traits(frenzy_traits, TRAIT_STATUS_EFFECT(id))
@@ -92,7 +92,7 @@
 	// Stamina modifier
 	if (ishuman(carbon_owner))
 		var/mob/living/carbon/human/human_owner = carbon_owner
-		human_owner.physiology?.stamina_mod /= 0.4
+		MODIFY_PHYSIOLOGY(human_owner, STAMINA, 1 / 0.4)
 
 	// Traits
 	carbon_owner.remove_traits(frenzy_traits, TRAIT_STATUS_EFFECT(id))
