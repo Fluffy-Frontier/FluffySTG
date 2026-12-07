@@ -166,12 +166,12 @@
 	//////////////////////////
 	//We start here properly//
 	//////////////////////////
+	if(!living_owner.pulling)
+		return
 
 	currently_feeding = FALSE
 	masquerade_breached = FALSE
-	if(!living_owner.pulling)
-		return
-	if(living_owner.pulling == feed_target && !living_owner.grab_state >= GRAB_AGGRESSIVE)
+	if(living_owner.pulling == feed_target && living_owner.grab_state == GRAB_PASSIVE)
 
 		// Don't allow normal feed on vamps. It's too easy and feels unfair.
 		if(IS_VAMPIRE(feed_target))
@@ -280,6 +280,8 @@
 
 		currently_feeding = TRUE
 		silent_feed = FALSE
+	else
+		return FALSE
 
 	// Garlic in 'em
 	var/mob/living/smacked = feed_target
