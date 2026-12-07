@@ -807,7 +807,7 @@
 	vampire_level_unspent = 1 // Very bad start
 	free_levels_remaining = 0
 	humanity = 7 // always 7 because it's fledgling... Yk
-	var/datum/antagonist/master
+	var/datum/antagonist/vampire/master
 
 /datum/antagonist/vampire/fledgling/forge_objectives()
 	// Vassal Objective

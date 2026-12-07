@@ -41,3 +41,17 @@
 	if(my_clan.antag_hud_icon) // regenerate their HUD if this clan has different icon
 		add_team_hud(owner.current)
 	SEND_SIGNAL(owner, COMSIG_VAMPIRE_CLAN_CHOSEN, src, my_clan)
+
+/datum/antagonist/vampire/fledgling/assign_clan_and_bane()
+	if(my_clan || HAS_TRAIT(owner.current, TRAIT_FRENZY))
+		return
+
+	if(QDELETED(src) || QDELETED(owner.current))
+		return FALSE
+
+	var/datum/vampire_clan/forced_clan = master.my_clan
+	my_clan = new forced_clan(src)
+	my_clan.on_apply()
+	if(my_clan.antag_hud_icon) // regenerate their HUD if this clan has different icon
+		add_team_hud(owner.current)
+	SEND_SIGNAL(owner, COMSIG_VAMPIRE_CLAN_CHOSEN, src, my_clan)
