@@ -137,14 +137,14 @@
 		modified_delay *= 1.5
 
 	// instant on your own vassals
-	var/datum/antagonist/vassal/victim_vassal = IS_VASSAL(living_target)
-	if(victim_vassal && (victim_vassal in vampiredatum_power.vassals))
+	var/datum/antagonist/vampire/fledgling/victim_vassal = IS_FLEDGLING(living_target)
+	if(victim_vassal && (victim_vassal in vampiredatum_power.fledglings))
 		modified_delay = 0
 
 	if(modified_delay > 0)
 		living_target.balloon_alert(living_target, "your thoughts begin to blur!")
 		living_target.add_client_colour(/datum/client_colour/glass_colour/pink, CLIENT_COLOR_SOURCE_VAMPIRE)
-	if(!do_after(owner, modified_delay, living_target, IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM, extra_checks = CALLBACK(src, PROC_REF(continue_active)), hidden = TRUE))
+	if(!do_after(owner, modified_delay, living_target, IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM, extra_checks = CALLBACK(src, PROC_REF(continue_active)), show_progress = TRUE))
 		living_target.balloon_alert(living_target, "your thoughts come back into focus.")
 		living_target.remove_client_colour(CLIENT_COLOR_SOURCE_VAMPIRE)
 		deactivate_power()

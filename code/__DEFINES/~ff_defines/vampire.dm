@@ -97,7 +97,7 @@
 
 /// Stats Defines
 /// Default amount of damage the vampire's punch/kick damage increases with each level.
-#define VAMPIRE_UNARMED_DMG_INCREASE_ON_RANKUP 1
+#define VAMPIRE_UNARMED_DMG_INCREASE_ON_RANKUP 0.5
 /// How many starting levels do we want each one to have?
 #define VAMPIRE_STARTING_LEVELS 3
 /// How many free levels the vampire gets gradually.
@@ -209,8 +209,8 @@
 
 /// Checks if the given mob is a vampire
 #define IS_VAMPIRE(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/vampire))
-/// Checks if the given mob is a vassal
-#define IS_VASSAL(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/vassal))
+/// Checks if the given mob is a fledgling (vampire vassal)
+#define IS_FLEDGLING(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/vampire/fledgling))
 /// Checks if the given mob is a curator
 #define IS_CURATOR(mob) istype(mob?.mind?.assigned_role, /datum/job/curator)
 /// Checks if the given mos is a chaplain

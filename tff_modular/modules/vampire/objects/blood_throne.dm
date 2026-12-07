@@ -99,7 +99,7 @@
 		var/mob/receiver_mob = receiver.owner.current
 		to_chat(receiver_mob, rendered, type = MESSAGE_TYPE_RADIO, avoid_highlighting = receiver_mob == user)
 
-	for(var/datum/antagonist/vassal/vassal as anything in vampire_datum.vassals)
+	for(var/datum/antagonist/vampire/fledgling/vassal as anything in vampire_datum.fledglings)
 		if(!vassal.owner.current)
 			continue
 		var/mob/receiver_mob = vassal.owner.current

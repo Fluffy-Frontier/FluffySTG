@@ -178,10 +178,6 @@
 			owner.balloon_alert(owner, "too powerful, knock them out and combat feed on them!")
 			deactivate_power()
 			return
-
-		if(!IS_VASSAL(feed_target)) // Vassals don't need all this shit.
-			owner.balloon_alert(owner, "mesmerizing [feed_target]...")
-
 			// Initial ""mesmerize""
 			if(!do_after(owner, 2 SECONDS, feed_target, show_progress = TRUE))
 				owner.balloon_alert(owner, "interrupted!")
@@ -191,8 +187,6 @@
 		// Succesful. Start feeding process by getting feed time.
 		var/feed_time = (HAS_TRAIT(owner, TRAIT_FRENZY) ? FEED_FRENZY_TIME : clamp(round(FEED_DEFAULT_TIME / (1.25 * (level_current || 1))), 1, FEED_DEFAULT_TIME)) / 2
 
-		if(!IS_VASSAL(feed_target))
-			feed_time /= 4
 		feed_target.grabbedby(owner, FALSE)
 		feed_target.playsound_local(null, 'tff_modular/modules/vampire/sound/mesmerize.ogg', 100, FALSE, pressure_affected = FALSE)
 		feed_target.Stun(feed_time, TRUE)
@@ -445,7 +439,7 @@
 
 			if(feed_target.stat != DEAD && silent_feed)
 				to_chat(owner, span_notice("<i>[feed_target.p_They()] look[feed_target.p_s()] dazed, and will not remember this.</i>"), type = MESSAGE_TYPE_INFO)
-				if(!IS_VASSAL(feed_target))
+				if(!IS_VAMPIRE(feed_target))
 					to_chat(feed_target, span_awe(span_reallybig("You wake from your trance. Everything is so... hazy... You don't remember the last few moments...")), type = MESSAGE_TYPE_INFO)
 					to_chat(feed_target, span_warning(" * You do not remember that you have been fed on, the identity of the person who just fed on you, or the fact that they are a vampire."), type = MESSAGE_TYPE_INFO)
 					to_chat(feed_target, span_notice(" * If you already knew this person was a vampire from before your current encounter with them, however, you retain memory of that."), type = MESSAGE_TYPE_INFO)

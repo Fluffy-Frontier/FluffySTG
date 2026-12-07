@@ -289,7 +289,6 @@
 	))
 
 	final_death = TRUE
-	free_all_vassals()
 
 	if(!skip_destruction)
 		if(iscarbon(body))

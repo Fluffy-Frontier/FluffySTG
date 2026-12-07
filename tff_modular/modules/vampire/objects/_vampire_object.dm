@@ -25,7 +25,7 @@
 			. += span_cult("It is unsecured. Click on [src] while in your lair to secure it in place to get its full potential")
 			return
 		. += span_cult(vampire_desc)
-	if(IS_VASSAL(user) && vassal_desc)
+	if(IS_FLEDGLING(user) && vassal_desc)
 		. += span_cult(vassal_desc)
 	if(IS_CURATOR(user) && curator_desc)
 		. += span_cult(curator_desc)

@@ -83,11 +83,7 @@
 		owner.balloon_alert(owner, "not [(living_target.stat == DEAD || HAS_TRAIT(living_target, TRAIT_FAKEDEATH)) ? "alive" : "conscious"]")
 		return FALSE
 
-	if(IS_VASSAL(living_target) && !(IS_VASSAL(living_target) in vampiredatum_power.vassals)) // Only our own vassal may be promoted.
-		owner.balloon_alert(owner, "not your vassal")
-		return FALSE
-
-	if(!IS_VAMPIRE(living_target) && !IS_VASSAL(living_target))
+	if(!IS_VAMPIRE(living_target))
 		owner.balloon_alert(owner, "not vassal or vampire")
 		return FALSE
 
@@ -98,17 +94,13 @@
 	if(target_ref || promoting) // Already offering
 		owner.balloon_alert(owner, "already offering!")
 		return FALSE
-
-	if(IS_VASSAL(living_target) && (IS_VASSAL(living_target) in vampiredatum_power.vassals) && length(vampiredatum_power.fledglings))
-		owner.balloon_alert(owner, "cannot create one more vampire!")
-		return FALSE
 	return TRUE
 
 /datum/action/cooldown/vampire/targeted/scourgify/fire_targeted_power(atom/target_atom, list/modifiers)
 	. = ..()
 	var/mob/living/living_target = target_atom
 
-	var/datum/antagonist/vassal/vassal = IS_VASSAL(living_target)
+	var/datum/antagonist/vampire/fledgling/vassal = IS_FLEDGLING(living_target)
 
 	promoting = TRUE
 
@@ -122,7 +114,6 @@
 			return
 
 		vassal.silent = TRUE
-		living_target.mind.remove_antag_datum(/datum/antagonist/vassal)
 
 		// Make, then give the datum
 		var/datum/antagonist/vampire/fledgling/scourgedatum = new(living_target.mind)

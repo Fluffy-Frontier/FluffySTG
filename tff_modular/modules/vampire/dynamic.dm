@@ -3,7 +3,7 @@
 	config_tag = "Vampire"
 	pref_flag = ROLE_VAMPIRE
 	preview_antag_datum = /datum/antagonist/vampire
-	weight = 6
+	weight = 3
 	max_antag_cap = 1
 	min_pop = 20
 
@@ -23,7 +23,7 @@
 	pref_flag = ROLE_VAMPIRIC_ACCIDENT
 	jobban_flag = ROLE_VAMPIRE
 	midround_type = LIGHT_MIDROUND
-	weight = 6
+	weight = 3
 	repeatable = FALSE
 	max_antag_cap = 1
 	min_pop = 20
@@ -43,7 +43,7 @@
 	preview_antag_datum = /datum/antagonist/vampire
 	pref_flag = ROLE_VAMPIRE_LATEJOIN
 	jobban_flag = ROLE_VAMPIRE
-	weight = 6
+	weight = 3
 	repeatable = FALSE
 	max_antag_cap = 1
 	min_pop = 20

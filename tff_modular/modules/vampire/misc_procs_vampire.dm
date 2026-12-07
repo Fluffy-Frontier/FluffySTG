@@ -402,14 +402,6 @@
 			return .(master, recursion - 1)
 	return TRUE
 
-/**
- * Called when a Vampire reaches Final Death
- * Releases all Vassals.
- */
-/datum/antagonist/vampire/proc/free_all_vassals()
-	for(var/datum/antagonist/vassal/all_vassals in vassals)
-		all_vassals.owner.remove_antag_datum(/datum/antagonist/vassal)
-
 /mob/living/carbon/human/proc/backup_clothing_prefs() as /alist
 	return alist(
 		"underwear" = underwear,

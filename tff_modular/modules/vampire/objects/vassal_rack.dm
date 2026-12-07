@@ -7,14 +7,14 @@
 	density = TRUE
 	can_buckle = TRUE
 	buckle_lying = 180
-	ghost_desc = "This is a vassalization rack, which allows vampires to turn crew members into loyal vassals."
-	vampire_desc = "This is the vassalization rack, which allows you to turn crew members into loyal vassals in your service. This costs blood to do.\n\
+	ghost_desc = "This is a vassalization rack, which allows vampires to turn crew members into loyal vampires."
+	vampire_desc = "This is the vassalization rack, which allows you to turn crew members into loyal vampires in your service. This costs blood to do.\n\
 		Simply click and hold on a victim, and then drag their sprite onto the vassalization rack. Right-click on the vassalization rack to unbuckle them.\n\
-		To convert into a vassal, repeatedly click on the vassalization rack. The time required scales with the tool in your hand."
-	vassal_desc = "This is the vassalization rack, which allows your master to turn crew members into loyal vassals.\n\
+		To convert into a vampire, repeatedly click on the vassalization rack. The time required scales with the tool in your hand."
+	vassal_desc = "This is the vassalization rack, which allows your master to turn crew members into loyal vampires.\n\
 		Aid your master in bringing their victims here and keeping them secure.\n\
 		You can secure victims to the vassalization rack by click-dragging the victim onto the rack while it is secured."
-	curator_desc = "This is the vassalization rack, which monsters use to blood-slave crew members into vassals.\n\
+	curator_desc = "This is the vassalization rack, which monsters use to blood-slave crew members into vampires.\n\
 		They usually ensure that victims are handcuffed to prevent them from running away.\n\
 		Their rituals take time, allowing us to disrupt them."
 
@@ -35,7 +35,7 @@
 		if(remaining_vassals > 0)
 			. += span_info("You are currently capable of creating <b>[remaining_vassals]</b> more vassal[remaining_vassals == 1 ? "" : "s"].")
 		else
-			. += span_warning("You cannot create any more vassals at the moment!")
+			. += span_warning("You cannot create vampires!")
 
 /obj/structure/vampire/vassalrack/atom_deconstruct(disassembled = TRUE)
 	. = ..()
@@ -121,36 +121,8 @@
 		user_unbuckle_mob(buckled_person, user)
 		return TRUE
 
-	if(IS_VASSAL(buckled_person) && IS_VASSAL(buckled_person) in vampiredatum.vassals)
-		var/alert_response = tgui_alert(
-			user = user, \
-			message = "What are you willing to do?",
-			title = "Vassal Management",
-			buttons = list("Raise Vassal Rank", "Refuse"),
-			timeout = 15 SECONDS, \
-			autofocus = TRUE
-		)
-		if(alert_response == "Raise Vassal Rank")
-			check_vassal_leveling(buckled_person, vampiredatum)
-		return TRUE
 	var/obj/item/held_item = user.get_inactive_held_item()
 	try_to_torture(user, buckled_person, held_item)
-
-/obj/structure/vampire/vassalrack/proc/check_vassal_leveling(mob/living/target, datum/antagonist/vampire/master)
-	if(!IS_VASSAL(target))
-		return FALSE
-	if(master.vampire_level_unspent < 1)
-		to_chat(master.owner.current, span_bolddanger("You need at least one unspent rank to spent it on vassal."))
-		return FALSE
-	if(length(master.fledglings))
-		to_chat(master.owner.current, span_bolddanger("You cant create one more vampire."))
-		return FALSE
-	if(master.current_vitae < 300)
-		to_chat(master.owner.current, span_bolddanger("You need more vitae."))
-		return FALSE
-	var/datum/antagonist/vassal/fledgling = IS_VASSAL(target)
-	fledgling.add_vassal_leveling(master)
-	return TRUE
 
 /obj/structure/vampire/vassalrack/attack_hand_secondary(mob/user, list/modifiers)
 	. = ..()
@@ -233,7 +205,6 @@
 		if(vampiredatum.make_vassal(living_target))
 			// We've made a vassal the proper way, do clan stuff
 			vampiredatum.my_clan?.on_vassal_made(living_vampire, living_target)
-			vampiredatum.rank_up(1, ignore_reqs = TRUE)
 			remove_loyalties(living_target)
 
 /obj/structure/vampire/vassalrack/proc/do_torture(mob/living/user, mob/living/carbon/target, obj/item/held_item)

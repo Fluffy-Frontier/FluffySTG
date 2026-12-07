@@ -77,10 +77,8 @@
 	/// Powers currently owned
 	var/list/datum/action/cooldown/vampire/powers = list()
 
-	/// Vassals under my control. Periodically remove the dead ones.
-	var/list/datum/antagonist/vassal/vassals = list()
 	/// How much vassals we can have?
-	var/vassal_limit = 2
+	var/vassal_limit = 999
 	/// Vampires under my control. Periodically remove the dead ones.
 	var/list/datum/antagonist/vampire/fledgling/fledglings = list()
 
@@ -153,6 +151,7 @@
 		TRAIT_TOXIMMUNE,
 		TRAIT_VIRUSIMMUNE,
 		TRAIT_XENO_IMMUNE, // something something facehuggers only latch onto living things
+		TRAIT_NO_OXYLOSS_PASSOUT,
 	)
 
 	/// Humanity gain tracking, when adding more, remember to add the type define
@@ -463,20 +462,6 @@
 				objectives_complete = FALSE
 				break
 
-	// Now list their vassals
-	if(length(vassals))
-		report += span_header("<br>Their vassals were...")
-		for(var/datum/antagonist/vassal/vassal in vassals)
-			if(!vassal.owner)
-				continue
-
-			var/list/vassal_report = list()
-			vassal_report += "<b>[vassal.owner.name]</b>"
-
-			if(vassal.owner.assigned_role)
-				vassal_report += " the [vassal.owner.assigned_role.title]"
-			report += vassal_report.Join()
-
 	if(length(fledglings))
 		report += span_header("<br>Their fledglings were...")
 		for(var/datum/antagonist/vampire/fledgling in fledglings)
@@ -628,7 +613,7 @@
 
 	var/list/mob/living/mob_list = list()
 	for(var/datum/antagonist/antag as anything in GLOB.antagonists)
-		if(!istype(antag, /datum/antagonist/vampire) && !istype(antag, /datum/antagonist/vassal))
+		if(!istype(antag, /datum/antagonist/vampire))
 			continue
 		var/mob/living/current = antag.owner?.current
 		if(!QDELETED(current))
@@ -649,11 +634,6 @@
  */
 /datum/antagonist/vampire/forge_objectives()
 	var/datum/objective/vampire/extra_objective
-
-	if(prob(80))
-		extra_objective = new /datum/objective/vampire/ego/vassals
-	else
-		extra_objective = new /datum/objective/vampire/ego/department_vassal
 
 	extra_objective.owner = owner
 	objectives += extra_objective
@@ -676,24 +656,6 @@
 /// Use this instead of `length(vassals)`, as it won't count round removed vassals and such.
 /datum/antagonist/vampire/proc/count_vassals(only_living = FALSE)
 	. = 0
-	for(var/datum/antagonist/vassal/vassal as anything in vassals)
-		var/mob/living/vassal_body = vassal.owner.current
-		if(QDELETED(vassal_body))
-			continue
-		if(only_living && !considered_alive(vassal.owner))
-			continue
-		if(!HAS_TRAIT(vassal_body, TRAIT_MIND_TEMPORARILY_GONE))
-			if(IS_DEAD_OR_FAKING(vassal_body))
-				if(HAS_TRAIT(vassal_body, TRAIT_DEFIB_BLACKLISTED))
-					continue
-				if(!vassal_body.key)
-					var/mob/dead/observer/vassal_ghost = vassal_body.get_ghost(TRUE, TRUE)
-					if(isnull(vassal_ghost) || (istype(vassal_ghost) && !vassal_ghost.can_reenter_corpse)) // soulcatcher shitcode workaround
-						continue
-			else if(!vassal_body.key)
-				continue
-		.++
-
 	for(var/datum/antagonist/vampire/fledgling/fledgling as anything in fledglings)
 		var/mob/living/fledgling_body = fledgling.owner.current
 		if(QDELETED(fledgling_body))
@@ -721,11 +683,6 @@
 		text = "<img class='icon' src='\ref['tff_modular/modules/vampire/icons/vampiric.dmi']?state=scourge'> "
 	else
 		text = "<img class='icon' src='\ref['tff_modular/modules/vampire/icons/vampiric.dmi']?state=vampire'> "
-
-	if(IS_VASSAL(examiner) in vassals)
-		text += span_cult("<EM>This is, [return_full_name()] your Master!</EM>")
-		examine_text += text
-		return
 
 	if(IS_VAMPIRE(examiner) in fledglings)
 		text += span_cult("<EM>This is, [return_full_name()] your Master!</EM>")
@@ -850,6 +807,7 @@
 	vampire_level_unspent = 1 // Very bad start
 	free_levels_remaining = 0
 	humanity = 7 // always 7 because it's fledgling... Yk
+	var/datum/antagonist/master
 
 /datum/antagonist/vampire/fledgling/forge_objectives()
 	// Vassal Objective
