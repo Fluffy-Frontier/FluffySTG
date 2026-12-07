@@ -24,7 +24,7 @@
 	jobban_flag = ROLE_VAMPIRE
 	midround_type = LIGHT_MIDROUND
 	weight = 6
-	repeatable = TRUE
+	repeatable = FALSE
 	max_antag_cap = 1
 	min_pop = 20
 
