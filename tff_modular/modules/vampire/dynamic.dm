@@ -4,8 +4,8 @@
 	pref_flag = ROLE_VAMPIRE
 	preview_antag_datum = /datum/antagonist/vampire
 	weight = 6
-	max_antag_cap = list("denominator" = 10)
-	min_pop = 15
+	max_antag_cap = 1
+	min_pop = 20
 
 /datum/dynamic_ruleset/roundstart/vampire/is_valid_candidate(mob/candidate, client/candidate_client)
 	if(is_species(candidate, BLOODSUCKER_RESTRICTED_SPECIES))
@@ -25,8 +25,8 @@
 	midround_type = LIGHT_MIDROUND
 	weight = 6
 	repeatable = TRUE
-	max_antag_cap = list("denominator" = 10)
-	min_pop = 15
+	max_antag_cap = 1
+	min_pop = 20
 
 /datum/dynamic_ruleset/midround/from_living/vampire/is_valid_candidate(mob/candidate, client/candidate_client)
 	if(is_species(candidate, BLOODSUCKER_RESTRICTED_SPECIES))
@@ -43,9 +43,10 @@
 	preview_antag_datum = /datum/antagonist/vampire
 	pref_flag = ROLE_VAMPIRE_LATEJOIN
 	jobban_flag = ROLE_VAMPIRE
-	weight = 10
-	repeatable = TRUE
-	min_pop = 15
+	weight = 6
+	repeatable = FALSE
+	max_antag_cap = 1
+	min_pop = 20
 
 /datum/dynamic_ruleset/latejoin/vampire/is_valid_candidate(mob/candidate, client/candidate_client)
 	if(is_species(candidate, BLOODSUCKER_RESTRICTED_SPECIES))

@@ -183,7 +183,7 @@
 			owner.balloon_alert(owner, "mesmerizing [feed_target]...")
 
 			// Initial ""mesmerize""
-			if(!do_after(owner, 2 SECONDS, feed_target, hidden = TRUE))
+			if(!do_after(owner, 2 SECONDS, feed_target, show_progress = TRUE))
 				owner.balloon_alert(owner, "interrupted!")
 				deactivate_power()
 				return
@@ -203,7 +203,7 @@
 		owner.balloon_alert(owner, "subdued! starting feed...")
 
 		// Do the pre-feed.
-		if(!do_after(owner, feed_time, feed_target, NONE, TRUE, hidden = TRUE))
+		if(!do_after(owner, feed_time, feed_target, NONE, TRUE, show_progress = TRUE))
 			owner.balloon_alert(owner, "interrupted!")
 			deactivate_power()
 			return
