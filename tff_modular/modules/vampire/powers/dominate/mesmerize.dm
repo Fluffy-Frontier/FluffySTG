@@ -137,7 +137,7 @@
 	else
 		owner.balloon_alert(owner, "attempting to hypnotize [living_target]...")
 
-	if(!do_after(owner, modified_delay, living_target, IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(continue_active)), hidden = TRUE))
+	if(!do_after(owner, modified_delay, living_target, IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(continue_active)), show_progress = TRUE))
 		deactivate_power()
 		return
 

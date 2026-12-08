@@ -4,7 +4,7 @@
 
 	var/to_feed = reagents.total_volume
 	if(victim != attacker)
-		if(!do_after(attacker, 5 SECONDS, victim, hidden = TRUE))
+		if(!do_after(attacker, 5 SECONDS, victim, show_progress = TRUE))
 			return
 		attacker.visible_message(
 			span_notice("[attacker] forces [victim] to drink from \the [src]."),
@@ -19,7 +19,7 @@
 		span_notice("You put \the [src] up to your mouth.")
 	)
 
-	if(!do_after(victim, 5 SECONDS, victim, timed_action_flags = IGNORE_USER_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(can_drink), victim, attacker), hidden = TRUE))
+	if(!do_after(victim, 5 SECONDS, victim, timed_action_flags = IGNORE_USER_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(can_drink), victim, attacker), show_progress = TRUE))
 		return
 
 	victim.visible_message(
