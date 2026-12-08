@@ -85,6 +85,8 @@
 /obj/item/lasombra_light_eater
 	name = "abyss"
 	item_flags = ABSTRACT | DROPDEL
+	icon = 'icons/obj/weapons/nightmare_items.dmi'
+	icon_state = "light_eater"
 
 /obj/item/lasombra_light_eater/Initialize(mapload)
 	. = ..()
