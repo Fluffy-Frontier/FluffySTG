@@ -90,7 +90,7 @@
 /datum/status_effect/abyssal_grasp
 	id = "abyssal_grasp"
 	status_type = STATUS_EFFECT_REFRESH
-	duration = 3.5 SECONDS
+	duration = 4 SECONDS
 	tick_interval = 0.2 SECONDS
 	alert_type = null
 	var/datum/weakref/caster_ref
