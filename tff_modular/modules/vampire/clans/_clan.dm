@@ -25,9 +25,6 @@
 	/// How we will drink blood using Feed.
 	var/blood_drink_type = VAMPIRE_DRINK_NORMAL
 
-	// Societee
-	var/is_sabbat = FALSE // In case we want a bad guy clan that doesn't care about the masquerade.
-
 	/// Unique antag HUD icon of this clan, if any.
 	var/antag_hud_icon
 

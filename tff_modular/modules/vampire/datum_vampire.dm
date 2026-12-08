@@ -308,14 +308,12 @@
 	. = ..()
 	ADD_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
 
-	RegisterSignal(src, COMSIG_VAMPIRE_TRACK_HUMANITY_GAIN, PROC_REF(on_track_humanity_gain_signal))
+	owner.teach_crafting_recipe(/datum/crafting_recipe/vassalrack)
+	owner.teach_crafting_recipe(/datum/crafting_recipe/candelabrum)
+	owner.teach_crafting_recipe(/datum/crafting_recipe/bloodthrone)
+	owner.teach_crafting_recipe(/datum/crafting_recipe/meatcoffin)
 
-	owner.teach_crafting_recipe(list(
-		/datum/crafting_recipe/vassalrack,
-		/datum/crafting_recipe/candelabrum,
-		/datum/crafting_recipe/bloodthrone,
-		/datum/crafting_recipe/meatcoffin,
-	))
+	RegisterSignal(src, COMSIG_VAMPIRE_TRACK_HUMANITY_GAIN, PROC_REF(on_track_humanity_gain_signal))
 
 	// Set name and reputation
 	select_first_name()
@@ -344,12 +342,10 @@
 /datum/antagonist/vampire/on_removal()
 	REMOVE_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
 
-	owner.forget_crafting_recipe(list(
-		/datum/crafting_recipe/vassalrack,
-		/datum/crafting_recipe/candelabrum,
-		/datum/crafting_recipe/bloodthrone,
-		/datum/crafting_recipe/meatcoffin,
-	))
+	owner.forget_crafting_recipe(/datum/crafting_recipe/vassalrack)
+	owner.forget_crafting_recipe(/datum/crafting_recipe/candelabrum)
+	owner.forget_crafting_recipe(/datum/crafting_recipe/bloodthrone)
+	owner.forget_crafting_recipe(/datum/crafting_recipe/meatcoffin)
 
 	clear_powers_and_stats()
 	GLOB.all_vampires -= src

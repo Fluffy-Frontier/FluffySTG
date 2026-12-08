@@ -1,13 +1,9 @@
 /datum/antagonist/vampire/proc/princify()
-	rank_up(8, TRUE) // Rank up a lot.
-	to_chat(owner.current, span_cult_bold("As a true prince, you find some of your old power returning to you!"))
+	rank_up(6, TRUE) // Rank up a lot.
 	owner.current.playsound_local(null, 'tff_modular/modules/vampire/sound/prince.ogg', 100, FALSE, pressure_affected = FALSE)
 	prince = TRUE
 	add_team_hud(owner.current)
 
-	var/full_name = return_full_name()
-	for(var/datum/antagonist/vampire/vampire as anything in GLOB.all_vampires)
-		to_chat(vampire.owner.current, span_narsiesmall("[full_name], also known as [owner.name || owner.current.real_name || owner.current.name], has claimed the role of Prince!"))
 	if(CONFIG_GET(flag/allow_vampire_scourge))
 		grant_power(new /datum/action/cooldown/vampire/targeted/scourgify)
 
@@ -26,7 +22,6 @@
 	)
 
 	update_static_data_for_all_viewers()
-	tgui_alert(owner.current, "Congratulations, you have been chosen for Princedom.\nPlease note that this entails a certain responsibility. Your job, now, is to keep order, and to enforce the masquerade.", "Welcome, my Prince.", list("I understand"), 30 SECONDS, TRUE)
 
 /**
  * Turns the player into a scourge.
@@ -34,7 +29,7 @@
 /datum/antagonist/vampire/proc/scourgify()
 	ASSERT(!prince, "Somehow a prince was going to be turned into a scourge") // Literally how would this happen. Still, just in case.
 
-	rank_up(4, TRUE) // Rank up less.
+	rank_up(2, TRUE) // Rank up less.
 	to_chat(owner.current, span_cult_bold("As a Camarilla scourge, your newfound purpose empowers you!"))
 	owner.current.playsound_local(null, 'tff_modular/modules/vampire/sound/scourge_recruit.ogg', 100, FALSE, pressure_affected = FALSE)
 	scourge = TRUE
@@ -61,11 +56,11 @@
 
 // We could put this in objectives but like, it's just two tiny hardcoded things. It's fine here.
 /datum/objective/vampire/scourge
-	name = "Camarilla Scourge"
-	explanation_text = "Obey your prince! Ensure order! Safeguard the Masquerade!"
+	name = "Scourge"
+	explanation_text = "Obey your prince! Ensure order! Protect the clan!"
 	completed = TRUE
 
 /datum/objective/vampire/prince
-	name = "Camarilla Prince"
-	explanation_text = "Rule your fellow kindred with an iron fist! Ensure the sanctity of the Masquerade, at ALL costs!"
+	name = "Prince"
+	explanation_text = "Rule your fellow kindred with an iron fist! Create a biggest vampire clan!"
 	completed = TRUE

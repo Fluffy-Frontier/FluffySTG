@@ -255,38 +255,35 @@ const VampireGuide = () => {
             // The Basics
             <Box>
               <Box fontSize="18px" textColor="blue" bold>
-                So you&apos;re a big bad vampire. Congrats.
+                И так, ты большой, плохой вампир.
               </Box>
               <Box fontSize="26px" textColor="red" bold>
-                Now keep it to yourself.
+                Теперь, оставь это в себе.
               </Box>
               <Box align="right" fontSize="10px" textColor="grey">
-                - &apos;Smiling&apos; Jack, Los Angeles, circa 2001-2008.
+                - &apos;Улыбающийся&apos; Джек.
               </Box>
               <br />
-              Vampires survive because mortals think they&apos;re myths.
-              That&apos;s the{' '}
-              <Box inline textColor="gold">
-                Masquerade
-              </Box>
-              . The wolf doesn&apos;t want the sheep to know they&apos;re there.
-              Except these sheep have guns.
+              Вампиры живут благодаря тому, что другие практически неспособны
+              определить их натуру.
+              Волки хотят, чтобы овца не знала об их существовании.
+              Особенно, если у овцы есть оружие.
               <Box inline fontSize="14px" textColor="red" bold>
                 {' '}
-                You <i>must</i> stay hidden.
+                Вам <i>рекомендуется</i> оставаться в тени.
               </Box>
               <br />
               <br />
               <Box fontSize="16px" textColor="gold" bold>
-                Blending In
+                Введение
               </Box>
-              You&apos;re dead: no breath, heartbeat, or need for food. That
-              makes you stand out. Avoid doctors, health scans, and especially
-              the{' '}
+              Вы мертвы: не дышите, нет сердцебиения, нет нужды в еде и воде.
+              Это всё выделяет тебя, избегай докторов и подозрений,
+              особенно{' '}
               <Box inline textColor="pink">
-                Curator
+                КУРАТОРА
               </Box>
-              . They know vampires exist and can expose you.
+              . Они знают об вампирах больше, и могут обнаружить вас.
               <Box
                 mt={1}
                 fontSize="13px"
@@ -296,27 +293,31 @@ const VampireGuide = () => {
                   paddingLeft: '8px',
                 }}
               >
-                <b>Tip:</b> You have incredible powers, but using them draws
-                attention. Wise kindred blend in by acting like mortals. Use a
-                gun instead of claws. Walk instead of leaping across rooms.
-                Reserve your powers for when you truly need them.
+                <b>Подсказка:</b> У тебя невероятные способности,
+                но их использование вызывает подозрения.
+                Мудрые вампиры скрываются притворяясь мертвыми. Используй ружье
+                вместо когтей. Ходи вместо прыганья по помещению.
               </Box>
               <br />
               <Box fontSize="16px" textColor="green" bold>
-                First Steps
+                Первые шаги
               </Box>
-              Take a moment to look at your screen. See those icons on the left?
-              That&apos;s your vampire HUD. Each icon gives you important
-              information, so click through them and learn what they show.
+              Осмотри свой экран. Видишь иконки?
+              Это твой вампирский интерфейс.
+              Каждая иконка дает важную информацию.
+              Так что нажми на них шифт-пкм и изучи её.
               <br />
               <br />
-              Your next priority should be finding another kindred. They can
-              help you learn the ropes, and they might point you toward the
-              local{' '}
+              Твой следующий приоритет должен быть в том, чтобы найти еды.
+              Это поможет тебе стать сильнее, а также перейти к новому этапу{' '}
               <Box inline textColor="red">
-                Prince
+                ОБРАЩЕНИЮ
               </Box>
-              .
+              . Обращать ты можешь с помощью своего Vassalization Rack, который
+              ты можешь сделать в крафт меню. Пристегни к нему жертву и пытай её,
+              вливая свою кровь, и она станет одним из твоих верных помощников.
+              Учти, твои слуги не всегда тебе лояльны, так что твоя хватка
+              должна быть крепка и сильна.
               <br />
               <Box
                 mt={1}

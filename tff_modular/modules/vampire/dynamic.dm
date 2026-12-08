@@ -14,7 +14,7 @@
 
 /datum/dynamic_ruleset/roundstart/vampire/assign_role(datum/mind/candidate)
 	var/datum/antagonist/vampire/suck_datum = candidate.add_antag_datum(/datum/antagonist/vampire)
-	suck_datum.rank_up(VAMPIRE_STARTING_LEVELS, TRUE)
+	suck_datum.princify()
 
 /datum/dynamic_ruleset/midround/from_living/vampire
 	name = "Vampiric Accident"
@@ -35,7 +35,7 @@
 
 /datum/dynamic_ruleset/midround/from_living/vampire/assign_role(datum/mind/candidate)
 	var/datum/antagonist/vampire/suck_datum = candidate.add_antag_datum(/datum/antagonist/vampire)
-	suck_datum.rank_up(VAMPIRE_STARTING_LEVELS, TRUE)
+	suck_datum.princify()
 
 /datum/dynamic_ruleset/latejoin/vampire
 	name = "Vampiric Accident"
@@ -55,4 +55,4 @@
 
 /datum/dynamic_ruleset/latejoin/vampire/assign_role(datum/mind/candidate)
 	var/datum/antagonist/vampire/suck_datum = candidate.add_antag_datum(/datum/antagonist/vampire)
-	suck_datum.rank_up(VAMPIRE_STARTING_LEVELS, TRUE)
+	suck_datum.princify()

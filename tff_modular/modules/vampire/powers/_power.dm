@@ -34,7 +34,8 @@
 	var/vitaecost = 0
 	///The cost to MAINTAIN this Power Only used for constant powers
 	var/constant_vitaecost = 0
-
+	/// If TRUE, both costs double while the user stands on a brightly lit tile.
+	var/costs_double_in_light = FALSE
 	///The upgraded version of this Power. 'null' means it's the max level.
 	var/upgraded_power = null
 
@@ -94,12 +95,24 @@
 
 	return TRUE
 
+/// Applies the bright light tax to a cost, if this power has it.
+/datum/action/cooldown/vampire/proc/get_vitaecost()
+	var/base_cost = vitaecost
+	if(!costs_double_in_light)
+		return base_cost
+	var/turf/owner_turf = get_turf(owner)
+	if(owner_turf && !owner_turf.check_lumcount_below(SHADOW_SPECIES_LIGHT_THRESHOLD))
+		return base_cost * 2
+	return base_cost
+
 /datum/action/cooldown/vampire/proc/update_desc()
 	desc = initial(desc)
 	if(vitaecost > 0)
 		desc += "<br><br><b>COST:</b> [vitaecost] Blood"
 	if(constant_vitaecost > 0)
 		desc += "<br><br><b>CONSTANT COST:</b><i> [constant_vitaecost] Blood.</i>"
+	if(costs_double_in_light)
+		desc += "<br><br><b>LIGHT:</b> <i>Costs double while you stand in bright light.</i>"
 	if(vampire_power_flags & BP_AM_SINGLEUSE)
 		desc += "<br><br><b>SINGLE USE:</br><i> Can only be used once per night.</i>"
 
@@ -107,19 +120,11 @@
 	if(QDELETED(owner))
 		return FALSE
 
-	// Check if we have enough blood for non-vampires
-	if(!vampiredatum_power)
-		var/mob/living/living_owner = owner
-		if(!HAS_TRAIT(living_owner, TRAIT_NOBLOOD) && living_owner.blood_volume < vitaecost)
-			living_owner.balloon_alert(living_owner, "not enough blood.")
-			return FALSE
-
-		return TRUE
-
 	// Have enough blood? Vampires in a Frenzy don't need to pay them
 	if(HAS_TRAIT(owner, TRAIT_FRENZY))
 		return TRUE
-	if(vampiredatum_power.current_vitae < vitaecost)
+
+	if(vampiredatum_power.current_vitae < get_vitaecost())
 		owner.balloon_alert(owner, "not enough blood.")
 		return FALSE
 
@@ -158,16 +163,9 @@
 	return TRUE
 
 /datum/action/cooldown/vampire/proc/pay_cost()
-	// Vassals get powers too!
-	if(!vampiredatum_power)
-		var/mob/living/living_owner = owner
-		if(!HAS_TRAIT(living_owner, TRAIT_NOBLOOD))
-			living_owner.blood_volume -= vitaecost
-		return
-
 	// Vampires in a Frenzy don't have enough Blood to pay it, so just don't.
 	if(!HAS_TRAIT(owner, TRAIT_FRENZY))
-		vampiredatum_power.current_vitae -= vitaecost
+		vampiredatum_power.current_vitae -= get_vitaecost()
 		vampiredatum_power.update_hud()
 
 /datum/action/cooldown/vampire/proc/activate_power()

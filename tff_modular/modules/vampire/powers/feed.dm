@@ -51,6 +51,8 @@
 	// Already feeding
 	if(target_ref)
 		return FALSE
+	if(!owner.pulling)
+		return FALSE
 	// Mouth covered
 	var/mob/living/carbon/user = owner
 	if(user?.is_mouth_covered() && !isplasmaman(user))

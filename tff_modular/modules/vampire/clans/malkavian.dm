@@ -9,7 +9,6 @@
 	join_icon_state = "malkavian"
 	joinable_clan = TRUE
 	default_humanity = 8
-
 	COOLDOWN_DECLARE(revelation_cooldown)
 
 /datum/vampire_clan/malkavian/New(datum/antagonist/vampire/owner_datum)
@@ -17,8 +16,8 @@
 	vampiredatum.owned_disciplines += new /datum/discipline/auspex(vampiredatum)
 	vampiredatum.owned_disciplines += new /datum/discipline/obfuscate(vampiredatum)
 	vampiredatum.owned_disciplines += new /datum/discipline/dominate(vampiredatum)
-	vampiredatum.owned_disciplines += new /datum/discipline/fortitude(vampiredatum)
 	vampiredatum.owned_disciplines += new /datum/discipline/presence(vampiredatum)
+	vampiredatum.owned_disciplines += new /datum/discipline/dementation(vampiredatum)
 	vampiredatum.owner.current.playsound_local(get_turf(vampiredatum.owner.current), 'sound/music/antag/creepalert.ogg', 80, FALSE, pressure_affected = FALSE, use_reverb = FALSE)
 	to_chat(vampiredatum.owner.current, span_hypnophrase("Welcome, childe of Malkav..."))
 
