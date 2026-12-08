@@ -16,7 +16,6 @@
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_XENO_HIVENODE
 	w_class = WEIGHT_CLASS_TINY
-	organ_traits = list(TRAIT_XENO_IMMUNE)
 	actions_types = list(/datum/action/cooldown/alien/whisper)
 
 #define MODE_ALIEN_HYBRID "alientalk_h"
