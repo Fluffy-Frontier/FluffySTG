@@ -49,8 +49,13 @@
 	// Set the master, then give the datum.
 	var/datum/antagonist/vampire/fledgling/vassaldatum = new(conversion_target.mind)
 	vassaldatum.master = src
+	var/datum/vampire_clan/forced_clan = vassaldatum.master.my_clan
 	conversion_target.mind.add_antag_datum(vassaldatum)
-
+	vassaldatum.my_clan = new forced_clan(vassaldatum)
+	vassaldatum.my_clan.on_apply()
+	if(vassaldatum.my_clan.antag_hud_icon) // regenerate their HUD if this clan has different icon
+		add_team_hud(conversion_target)
+	SEND_SIGNAL(conversion_target, COMSIG_VAMPIRE_CLAN_CHOSEN, vassaldatum, vassaldatum.my_clan)
 	message_admins("[ADMIN_LOOKUPFLW(conversion_target)] has become a fledgling-vassal, and is enslaved to [ADMIN_LOOKUPFLW(owner.current)].")
 	log_admin("[key_name(conversion_target)] has become a fledgling-vassal, and is enslaved to [key_name(owner.current)].")
 
