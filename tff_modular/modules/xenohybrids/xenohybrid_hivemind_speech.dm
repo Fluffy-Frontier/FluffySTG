@@ -70,3 +70,6 @@
 	var/obj/item/organ/alien/hivenode_hybrid/N = get_organ_by_type(/obj/item/organ/alien/hivenode_hybrid)
 	if(N) //Mob has alien hive node and is not under the dead queen special effect.
 		return TRUE
+
+#undef MODE_ALIEN_HYBRID
+#undef MODE_KEY_ALIEN_HYBRID
