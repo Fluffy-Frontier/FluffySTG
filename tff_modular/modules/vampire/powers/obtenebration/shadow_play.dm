@@ -34,7 +34,7 @@
 	. = ..()
 	var/mob/living/user = owner
 	darkness = new(user)
-	darkness.set_light(l_outer_range = darkness_range, l_on = TRUE)
+	darkness.set_light(l_range = darkness_range, l_on = TRUE)
 	// complex lights only follow their own holder moving, not whoever carries the holder.
 	// tenebrous form moves the shadow dummy instead of us, so the dark stays where we sank, which is what we want
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(on_owner_moved))
