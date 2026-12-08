@@ -60,9 +60,6 @@
 	. = ..()
 	if(!. || IS_UNCONSCIOUS(owner))
 		return
-	var/turf/our_turf = get_turf(owner)
-	var/min_darkness = our_turf.get_lumcount()
-	var/is_dark = min_darkness <= 0.2
 	for(var/mob/living/carbon/witness in viewers(dread_range, owner))
 		if(!vampiredatum_power.is_masq_watcher(witness))
 			continue
