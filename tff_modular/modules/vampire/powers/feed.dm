@@ -181,10 +181,10 @@
 			deactivate_power()
 			return
 			// Initial ""mesmerize""
-			if(!do_after(owner, 2 SECONDS, feed_target, show_progress = TRUE))
-				owner.balloon_alert(owner, "interrupted!")
-				deactivate_power()
-				return
+		if(!do_after(owner, 2 SECONDS, feed_target, show_progress = TRUE))
+			owner.balloon_alert(owner, "interrupted!")
+			deactivate_power()
+			return
 
 		// Succesful. Start feeding process by getting feed time.
 		var/feed_time = (HAS_TRAIT(owner, TRAIT_FRENZY) ? FEED_FRENZY_TIME : clamp(round(FEED_DEFAULT_TIME / (1.25 * (level_current || 1))), 1, FEED_DEFAULT_TIME)) / 2
