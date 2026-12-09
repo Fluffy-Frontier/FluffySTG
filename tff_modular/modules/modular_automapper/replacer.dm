@@ -1,4 +1,7 @@
 /datum/controller/subsystem/area_spawn/Initialize()
+#ifdef NAVMAP_BAKE_GENERATION
+	return ..()
+#endif
 	for(var/iterating_type in subtypesof(/datum/area_replace_obj))
 		var/datum/area_replace_obj/iterating_area_replace_obj = new iterating_type
 		iterating_area_replace_obj.try_spawn()

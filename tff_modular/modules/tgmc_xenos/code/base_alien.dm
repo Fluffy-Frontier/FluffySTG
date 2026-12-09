@@ -36,10 +36,9 @@
 	var/alt_inhands_file = 'tff_modular/modules/tgmc_xenos/icons/big_xenos.dmi'
 	/// Setting this will give a xeno generic_evolve set to evolve them into this type
 	var/next_evolution
-	/// Keeps track of if a xeno has evolved recently, if so then we prevent them from evolving until that time is up
-	var/has_evolved_recently = FALSE
 	/// How long xenos should be unable to evolve after recently evolving
-	var/evolution_cooldown_time = 90 SECONDS
+	var/evolution_time = 90 SECONDS
+	var/birth_time
 	/// Determines if a xeno is unable to use abilities
 	var/unable_to_use_abilities = FALSE
 	/// Все дополнительные органы, что должны находиться в телах ксеносов
@@ -63,6 +62,7 @@
 /mob/living/carbon/alien/adult/tgmc/Initialize(mapload)
 	. = ..()
 	real_name = "alien [caste]"
+	birth_time = world.time
 
 	update_offsets() // Необходимо, чтобы base_pixel_w применился
 	set_armor(armor_type)
@@ -153,6 +153,33 @@
 	var/obj/particle_holder = .
 	particle_holder.pixel_x = fire_offset_x
 	particle_holder.pixel_y = fire_offset_y
+
+/mob/living/carbon/alien/adult/tgmc/update_held_items()
+	. = ..()
+	remove_overlay(HANDS_LAYER)
+	var/list/hands = list()
+	var/obj/item/l_hand = get_item_for_held_index(1)
+	if(l_hand)
+		var/itm_state = l_hand.inhand_icon_state
+		if(!itm_state)
+			itm_state = l_hand.icon_state
+		var/mutable_appearance/l_hand_item = mutable_appearance(alt_inhands_file, "[itm_state][caste]_l", -HANDS_LAYER)
+		if(l_hand.blocks_emissive != EMISSIVE_BLOCK_NONE)
+			l_hand_item.overlays += emissive_blocker(l_hand_item.icon, l_hand_item.icon_state, src, alpha = l_hand_item.alpha)
+		hands += l_hand_item
+
+	var/obj/item/r_hand = get_item_for_held_index(2)
+	if(r_hand)
+		var/itm_state = r_hand.inhand_icon_state
+		if(!itm_state)
+			itm_state = r_hand.icon_state
+		var/mutable_appearance/r_hand_item = mutable_appearance(alt_inhands_file, "[itm_state][caste]_r", -HANDS_LAYER)
+		if(r_hand.blocks_emissive != EMISSIVE_BLOCK_NONE)
+			r_hand_item.overlays += emissive_blocker(r_hand_item.icon, r_hand_item.icon_state, src, alpha = r_hand_item.alpha)
+		hands += r_hand_item
+
+	overlays_standing[HANDS_LAYER] = hands
+	apply_overlay(HANDS_LAYER)
 
 /mob/living/carbon/alien/adult/tgmc/prepare_data_huds()
 	. = ..()

@@ -61,6 +61,7 @@
 	plasma_rate = 7.5
 
 /obj/item/organ/alien/plasmavessel/tgmc/large/queen
+	max_plasma = 750
 	plasma_rate = 10
 
 /obj/item/organ/alien/plasmavessel/tgmc/small
@@ -90,10 +91,7 @@
 
 // Ставилка резины
 /obj/item/organ/alien/resinspinner/tgmc
-	actions_types = list(/datum/action/cooldown/alien/make_structure/resin/tgmc)
-
-/datum/action/cooldown/alien/make_structure/resin/tgmc
-	build_duration = 1.5 SECONDS
+	actions_types = list(/datum/action/cooldown/alien/make_structure/tgmc_resin)
 
 
 // Плевалка нейротоксина сентинела
