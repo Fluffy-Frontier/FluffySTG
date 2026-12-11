@@ -89,7 +89,7 @@
 	if(IS_FINITE(set_duration))
 		duration = set_duration
 		if(HAS_MIND_TRAIT(new_owner, TRAIT_MINDSHIELD))
-			duration *= 2
+			duration /= 2
 	return ..()
 
 /datum/status_effect/entranced/on_apply()
