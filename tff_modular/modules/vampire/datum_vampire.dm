@@ -797,3 +797,16 @@
 	var/datum/objective/survive/vampire/survive_objective = new
 	survive_objective.owner = owner
 	objectives += survive_objective
+
+/datum/opposing_force_equipment/uplink/vampire
+	item_type = /obj/item/antag_granter/vampire
+	name = "Vampire archive of kindred"
+	description = "A red book with strange runes on it... It may be used to become VAMPIRE!"
+	admin_note = "Vampire (shitspawn-only antag) antag granter."
+
+/obj/item/antag_granter/vampire
+	name = "Strange archive of the kindred"
+	icon = 'tff_modular/modules/vampire/icons/vamp_obj.dmi'
+	icon_state = "kindred_book"
+	desc = null
+	antag_datum = /datum/antagonist/vampire
