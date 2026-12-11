@@ -18,6 +18,8 @@
 /datum/antagonist/vampire/proc/can_make_vassal(mob/living/carbon/human/conversion_target)
 	var/mob/living/living_vampire = owner.current
 
+	if(is_species(conversion_target, BLOODSUCKER_RESTRICTED_SPECIES))
+		return FALSE
 	if(conversion_target.blood_volume > BLOOD_VOLUME_BAD)
 		return FALSE
 
