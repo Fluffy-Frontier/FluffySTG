@@ -1,3 +1,4 @@
+/*
 /datum/dynamic_ruleset/roundstart/vampire
 	name = "Vampire"
 	config_tag = "Vampire"
@@ -56,3 +57,4 @@
 /datum/dynamic_ruleset/latejoin/vampire/assign_role(datum/mind/candidate)
 	var/datum/antagonist/vampire/suck_datum = candidate.add_antag_datum(/datum/antagonist/vampire)
 	suck_datum.princify()
+*/
