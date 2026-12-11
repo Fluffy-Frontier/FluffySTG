@@ -631,34 +631,6 @@
 		antag_hud.show_to(target)
 		hud.show_to(antag_hud.target)
 
-
-/**
- * Every vampire has 3 starting objective categories:
- * Ego: Grow more powerful / strengthen your position / etc
- * Hedonism: Indulge in bad things that feel all too right.
- * Survival: Survive. Obviously.
- */
-/datum/antagonist/vampire/forge_objectives()
-	var/datum/objective/vampire/extra_objective
-
-	extra_objective.owner = owner
-	objectives += extra_objective
-
-	//pick Hedonism objective
-	switch(rand(1, 2))
-		if(1)
-			extra_objective = new /datum/objective/vampire/hedonism/gourmand
-		if(2)
-			extra_objective = new /datum/objective/vampire/hedonism/thirster
-
-	extra_objective.owner = owner
-	objectives += extra_objective
-
-	// Survive Objective
-	var/datum/objective/survive/vampire/survive_objective = new
-	survive_objective.owner = owner
-	objectives += survive_objective
-
 /// Use this instead of `length(vassals)`, as it won't count round removed vassals and such.
 /datum/antagonist/vampire/proc/count_vassals(only_living = FALSE)
 	. = 0
