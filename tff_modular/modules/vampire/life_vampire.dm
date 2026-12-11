@@ -208,7 +208,7 @@
 	if(source.stat != DEAD) // weirdness shield
 		return
 
-	COOLDOWN_START(src, revive_cooldown, 30 SECONDS) // ensure we take at minimum 25 seconds to revive.
+	COOLDOWN_START(src, revive_cooldown, 60 SECONDS) // ensure we take at minimum 25 seconds to revive.
 	INVOKE_ASYNC(src, PROC_REF(handle_death))
 
 /datum/antagonist/vampire/proc/handle_death()
