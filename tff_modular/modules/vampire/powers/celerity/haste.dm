@@ -13,7 +13,7 @@
 	vampire_power_flags = BP_AM_TOGGLE
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_IN_FRENZY | BP_CANT_USE_WHILE_STAKED | BP_CANT_USE_WHILE_INCAPACITATED | BP_CANT_USE_WHILE_UNCONSCIOUS
 	vitaecost = 15
-	cooldown_time = 7 SECONDS
+	cooldown_time = 10 SECONDS
 	target_range = 15
 	power_activates_immediately = TRUE
 	///List of all people hit by our power, so we don't hit them again.
@@ -21,22 +21,22 @@
 
 /datum/action/cooldown/vampire/targeted/haste/two
 	vitaecost = 30
-	cooldown_time = 6 SECONDS
+	cooldown_time = 10 SECONDS
 	level_current = 2
 
 /datum/action/cooldown/vampire/targeted/haste/three
 	vitaecost = 30
-	cooldown_time = 5 SECONDS
+	cooldown_time = 10 SECONDS
 	level_current = 3
 
 /datum/action/cooldown/vampire/targeted/haste/four
 	vitaecost = 30
-	cooldown_time = 5 SECONDS
+	cooldown_time = 9 SECONDS
 	level_current = 4
 
 /datum/action/cooldown/vampire/targeted/haste/five
 	vitaecost = 25
-	cooldown_time = 4.5 SECONDS
+	cooldown_time = 8 SECONDS
 	level_current = 5
 
 /datum/action/cooldown/vampire/targeted/haste/can_use()
@@ -109,6 +109,5 @@
 			continue
 		hit += hit_living
 		playsound(hit_living, 'sound/items/weapons/tap.ogg', 15, TRUE, -1)
-		hit_living.adjust_stamina_loss(10 + level_current * 7)
 		hit_living.Knockdown(10 + level_current * 8)
 		hit_living.spin(1 SECONDS, 1)
