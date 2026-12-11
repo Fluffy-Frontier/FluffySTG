@@ -45,18 +45,18 @@
 	var/grab = FALSE
 
 /datum/action/cooldown/vampire/fortitude/two
-	resistance = 0.8
+	resistance = 0.9
 	pierce = TRUE
 	push = TRUE
 
 /datum/action/cooldown/vampire/fortitude/three
-	resistance = 0.7
+	resistance = 0.8
 	pierce = TRUE
 	push = TRUE
 	dismember = TRUE
 
 /datum/action/cooldown/vampire/fortitude/four
-	resistance = 0.6
+	resistance = 0.7
 	pierce = TRUE
 	push = TRUE
 	dismember = TRUE

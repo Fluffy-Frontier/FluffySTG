@@ -4,7 +4,6 @@
 	antagpanel_category = "Vampire"
 	show_in_roundend = ROLE_VAMPIRE
 	ui_name = "AntagInfoVampire"
-	hijack_speed = 0.5
 	stinger_sound = 'tff_modular/modules/vampire/sound/lunge_warn.ogg'
 	hud_icon = 'tff_modular/modules/vampire/icons/antag_hud.dmi'
 	antag_hud_name = "vampire"
@@ -312,8 +311,10 @@
 /datum/antagonist/vampire/on_gain()
 	. = ..()
 	ADD_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
+	/*
 	if(!IS_FLEDGLING(owner.current))
 		owner.teach_crafting_recipe(/datum/crafting_recipe/ritualrack)
+	*/
 	owner.teach_crafting_recipe(/datum/crafting_recipe/candelabrum)
 	owner.teach_crafting_recipe(/datum/crafting_recipe/bloodthrone)
 	owner.teach_crafting_recipe(/datum/crafting_recipe/meatcoffin)
@@ -346,9 +347,10 @@
 
 /datum/antagonist/vampire/on_removal()
 	REMOVE_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
-
+	/*
 	if(!IS_FLEDGLING(owner.current))
 		owner.forget_crafting_recipe(/datum/crafting_recipe/ritualrack)
+	*/
 	owner.forget_crafting_recipe(/datum/crafting_recipe/candelabrum)
 	owner.forget_crafting_recipe(/datum/crafting_recipe/bloodthrone)
 	owner.forget_crafting_recipe(/datum/crafting_recipe/meatcoffin)

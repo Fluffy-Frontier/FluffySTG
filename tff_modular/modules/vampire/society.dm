@@ -1,5 +1,4 @@
 /datum/antagonist/vampire/proc/princify()
-	rank_up(6, TRUE) // Rank up a lot.
 	owner.current.playsound_local(null, 'tff_modular/modules/vampire/sound/prince.ogg', 100, FALSE, pressure_affected = FALSE)
 	prince = TRUE
 	add_team_hud(owner.current)
@@ -29,7 +28,6 @@
 /datum/antagonist/vampire/proc/scourgify()
 	ASSERT(!prince, "Somehow a prince was going to be turned into a scourge") // Literally how would this happen. Still, just in case.
 
-	rank_up(2, TRUE) // Rank up less.
 	to_chat(owner.current, span_cult_bold("As a Camarilla scourge, your newfound purpose empowers you!"))
 	owner.current.playsound_local(null, 'tff_modular/modules/vampire/sound/scourge_recruit.ogg', 100, FALSE, pressure_affected = FALSE)
 	scourge = TRUE

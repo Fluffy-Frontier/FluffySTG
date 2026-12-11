@@ -356,7 +356,7 @@
 		// Adjust blood
 		var/feed_strength_mult = 0.3
 		if(HAS_TRAIT(user, TRAIT_FRENZY))
-			feed_strength_mult = 2
+			feed_strength_mult = 1.3
 		else if(!silent_feed)
 			feed_strength_mult = 1.2
 

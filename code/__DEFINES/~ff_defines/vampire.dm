@@ -73,10 +73,6 @@
 // Blood-level defines
 /// Determines Vampire regeneration rate
 #define BS_BLOOD_VOLUME_MAX_REGEN 700
-/// Cost to torture someone halfway, in blood. Called twice for full cost
-#define TORTURE_BLOOD_HALF_COST 8
-/// Cost to convert someone after successful torture, in blood
-#define TORTURE_CONVERSION_COST 50
 /// Once blood is this low, will enter a Frenzy
 #define FRENZY_THRESHOLD_ENTER 125
 /// Once blood is this high, will exit the Frenzy. Intentionally high, we want to kill the person we feed off of
@@ -86,7 +82,7 @@
 /// The number that incoming levels are divided by when comitting the Amaranth. Example: 2 would divide the victims level by 2, and give that to the diablerist
 #define DIABLERIE_DIVISOR 1.5
 /// Amount of vitae drunk from another player required to level up.
-#define VITAE_GOAL_STANDARD 200
+#define VITAE_GOAL_STANDARD 300
 /// When do we warn them about their low blood?
 #define VAMPIRE_LOW_BLOOD_WARNING 300
 
@@ -99,13 +95,13 @@
 /// Default amount of damage the vampire's punch/kick damage increases with each level.
 #define VAMPIRE_UNARMED_DMG_INCREASE_ON_RANKUP 0.5
 /// How many starting levels do we want each one to have?
-#define VAMPIRE_STARTING_LEVELS 3
+#define VAMPIRE_STARTING_LEVELS 2
 /// How many free levels the vampire gets gradually.
-#define VAMPIRE_FREE_LEVELS 3
+#define VAMPIRE_FREE_LEVELS 2
 /// Vampire's default stamina resist.
-#define VAMPIRE_INHERENT_STAMINA_RESIST 0.5
+#define VAMPIRE_INHERENT_STAMINA_RESIST 0.75
 /// Vampire's default brute resist.
-#define VAMPIRE_INHERENT_DAMAGE_RESIST 0.75
+#define VAMPIRE_INHERENT_DAMAGE_RESIST 0.9
 /// Humanity defines
 /// Default Humanity
 #define VAMPIRE_DEFAULT_HUMANITY 7
