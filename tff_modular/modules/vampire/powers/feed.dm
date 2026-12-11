@@ -504,7 +504,7 @@
 
 	// If we are already at fatal, we speed up more.
 	if(feed_fatal)
-		feed_amount *= 1.5
+		feed_amount *= 1.2
 
 	var/blood_to_take = min(feed_amount * mult, target.blood_volume)
 

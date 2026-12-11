@@ -17,8 +17,8 @@
 		Once the user teleports to their coffin, in their place will be a Rat or Bat."
 	vampire_power_flags = BP_AM_STATIC_COOLDOWN
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_WHILE_STAKED | BP_CANT_USE_WHILE_INCAPACITATED | BP_CANT_USE_WHILE_UNCONSCIOUS | BP_CANT_USE_IN_FRENZY
-	vitaecost = 100
-	cooldown_time = 5 MINUTES
+	vitaecost = 200
+	cooldown_time = 20 MINUTES
 	///What stage of the teleportation are we in
 	var/teleporting_stage = GOHOME_START
 	/// The types of mobs that will drop post-teleportation.

@@ -260,15 +260,15 @@
 
 	// The more blood, the better the regeneration
 	if(current_vitae < BLOOD_VOLUME_BAD)
-		additional_regen = 0.05
+		additional_regen = 0.02
 	else if(current_vitae < BLOOD_VOLUME_OKAY)
-		additional_regen = 0.1
+		additional_regen = 0.05
 	else if(current_vitae < BLOOD_VOLUME_NORMAL)
-		additional_regen = 0.15
+		additional_regen = 0.1
 	else if(current_vitae < BS_BLOOD_VOLUME_MAX_REGEN)
-		additional_regen = 0.2
+		additional_regen = 0.15
 	else
-		additional_regen = 0.5
+		additional_regen = 0.2
 
 	return HANDLE_BLOOD_NO_NUTRITION_DRAIN | HANDLE_BLOOD_NO_OXYLOSS
 

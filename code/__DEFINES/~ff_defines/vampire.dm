@@ -97,7 +97,7 @@
 /// How many starting levels do we want each one to have?
 #define VAMPIRE_STARTING_LEVELS 2
 /// How many free levels the vampire gets gradually.
-#define VAMPIRE_FREE_LEVELS 2
+#define VAMPIRE_FREE_LEVELS 1
 /// Vampire's default stamina resist.
 #define VAMPIRE_INHERENT_STAMINA_RESIST 0.75
 /// Vampire's default brute resist.
