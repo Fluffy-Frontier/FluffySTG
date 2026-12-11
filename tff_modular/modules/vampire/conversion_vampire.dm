@@ -50,7 +50,7 @@
 	var/datum/antagonist/vampire/fledgling/vassaldatum = new(conversion_target.mind)
 	conversion_target.mind.add_antag_datum(vassaldatum)
 	vassaldatum.master = src
-	var/datum/vampire_clan/forced_clan = vassaldatum.master.my_clan
+	var/datum/vampire_clan/forced_clan = my_clan.type
 	vassaldatum.my_clan = new forced_clan(vassaldatum)
 	vassaldatum.my_clan.on_apply()
 	if(vassaldatum.my_clan.antag_hud_icon) // regenerate their HUD if this clan has different icon
