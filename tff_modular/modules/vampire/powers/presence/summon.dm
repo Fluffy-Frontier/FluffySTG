@@ -14,17 +14,17 @@
 	vampire_power_flags = NONE
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_IN_FRENZY | BP_CANT_USE_WHILE_STAKED | BP_CANT_USE_WHILE_INCAPACITATED | BP_CANT_USE_WHILE_UNCONSCIOUS
 	vitaecost = 60
-	cooldown_time = 30 SECONDS
+	cooldown_time = 60 SECONDS
 	target_range = 10
 	prefire_message = "Who will you summon to your presence?"
 	ranged_mousepointer = 'tff_modular/modules/vampire/icons/vampire_summon.dmi'
 
 	/// Maximum duration of the summon effect
-	var/summon_duration = 10 SECONDS
+	var/summon_duration = 7 SECONDS
 
 /datum/action/cooldown/vampire/targeted/summon/two
-	vitaecost = 30
-	cooldown_time = 20 SECONDS
+	vitaecost = 70
+	cooldown_time = 50 SECONDS
 
 /datum/action/cooldown/vampire/targeted/summon/check_valid_target(atom/target_atom)
 	. = ..()
@@ -83,7 +83,7 @@
 /datum/status_effect/summoned
 	id = "summoned"
 	status_type = STATUS_EFFECT_UNIQUE
-	duration = 30 SECONDS
+	duration = 7 SECONDS
 	tick_interval = 0.5 SECONDS
 	processing_speed = STATUS_EFFECT_PRIORITY
 	alert_type = /atom/movable/screen/alert/status_effect/summoned

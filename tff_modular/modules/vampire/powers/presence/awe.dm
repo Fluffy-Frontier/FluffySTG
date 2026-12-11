@@ -14,15 +14,13 @@
 	constant_vitaecost = 2
 	cooldown_time = 10 SECONDS
 	/// The range of the aura in tiles
-	var/aura = 5
+	var/aura = 4
 
 /datum/action/cooldown/vampire/awe/two
-	constant_vitaecost = 1
-	aura = 6
+	constant_vitaecost = 1.5
 
 /datum/action/cooldown/vampire/awe/three
-	constant_vitaecost = 0.8
-	aura = 7
+	constant_vitaecost = 1
 
 /datum/action/cooldown/vampire/awe/activate_power()
 	. = ..()
