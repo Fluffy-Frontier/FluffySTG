@@ -22,7 +22,7 @@
 	var/ignore_shielding = FALSE
 
 /datum/action/cooldown/vampire/targeted/entrance/two
-	ignore_shielding = TRUE
+	ignore_shielding = FALSE
 
 /datum/action/cooldown/vampire/targeted/entrance/three
 	ignore_shielding = TRUE
@@ -70,7 +70,7 @@
 	. = ..()
 	var/mob/living/carbon/carbon_target = target_atom
 
-	carbon_target.apply_status_effect(/datum/status_effect/entranced, 20 SECONDS)
+	carbon_target.apply_status_effect(/datum/status_effect/entranced, 10 SECONDS)
 
 	owner.balloon_alert(owner, "entranced [carbon_target]")
 	to_chat(carbon_target, span_awe("Your mind goes blank..."), type = MESSAGE_TYPE_WARNING)
@@ -89,23 +89,25 @@
 	if(IS_FINITE(set_duration))
 		duration = set_duration
 		if(HAS_MIND_TRAIT(new_owner, TRAIT_MINDSHIELD))
-			duration /= 2
+			duration *= 2
 	return ..()
 
 /datum/status_effect/entranced/on_apply()
 	if(!iscarbon(owner))
 		return FALSE
-	owner.add_traits(list(TRAIT_MUTE, TRAIT_HANDS_BLOCKED, TRAIT_GRABWEAKNESS), TRAIT_STATUS_EFFECT(id))
+	owner.add_traits(list(TRAIT_MUTE, TRAIT_GRABWEAKNESS), TRAIT_STATUS_EFFECT(id))
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/status_effect/entranced)
 	owner.set_jitter_if_lower(duration)
 	owner.add_client_colour(/datum/client_colour/glass_colour/pink, CLIENT_COLOR_SOURCE_VAMPIRE)
 	owner.AddElement(/datum/element/relay_attackers)
 	RegisterSignal(owner, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_attacked))
+	RegisterSignal(owner, COMSIG_LIVING_GET_PULLED, PROC_REF(on_grabbed))
 	return TRUE
 
 /datum/status_effect/entranced/on_remove()
 	UnregisterSignal(owner, COMSIG_ATOM_WAS_ATTACKED)
-	owner.remove_traits(list(TRAIT_MUTE, TRAIT_HANDS_BLOCKED, TRAIT_GRABWEAKNESS), TRAIT_STATUS_EFFECT(id))
+	UnregisterSignal(owner, COMSIG_LIVING_GET_PULLED)
+	owner.remove_traits(list(TRAIT_MUTE, TRAIT_GRABWEAKNESS), TRAIT_STATUS_EFFECT(id))
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/status_effect/entranced)
 	owner.remove_client_colour(CLIENT_COLOR_SOURCE_VAMPIRE)
 	to_chat(owner, span_awe("Your mind clears and you regain your focus."))
@@ -118,6 +120,11 @@
 	if(attacker != owner && (attack_flags & ATTACKER_DAMAGING_ATTACK))
 		to_chat(owner, span_awe("You quickly come back to your senses as you're hit by [attacker]!"))
 		qdel(src)
+
+/datum/status_effect/entranced/proc/on_grabbed(mob/living/source, mob/living/puller)
+	SIGNAL_HANDLER
+	to_chat(owner, span_awe("You quickly come back to your senses as you're hit by [attacker]!"))
+	qdel(src)
 
 /// Alert for entranced status
 /atom/movable/screen/alert/status_effect/entranced

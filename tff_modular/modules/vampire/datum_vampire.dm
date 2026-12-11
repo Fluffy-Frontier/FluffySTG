@@ -127,7 +127,11 @@
 		/datum/antagonist/wizard_minion,
 		/datum/antagonist/abductor,
 		/datum/antagonist/heretic,
-		/datum/antagonist/nightmare
+		/datum/antagonist/nightmare,
+		/datum/antagonist/ninja,
+		/datum/antagonist/contractor,
+		/datum/antagonist/traitor,
+		/datum/antagonist/spy
 	)
 
 	/// List of traits that the Masquerade ability does not remove.
