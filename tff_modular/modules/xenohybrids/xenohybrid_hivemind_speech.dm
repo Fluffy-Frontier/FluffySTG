@@ -4,12 +4,12 @@
 
 /datum/language_holder/xeno
 	understood_languages = list(
-		/datum/language/common = list(LANGUAGE_ATOM),
-		/datum/language/xenocommon = list(LANGUAGE_ATOM),
+		/datum/language/common = list(LANGUAGE_SPECIES),
+		/datum/language/xenocommon = list(LANGUAGE_SPECIES),
 	)
 	spoken_languages = list(
-		/datum/language/common = list(LANGUAGE_ATOM),
-		/datum/language/xenocommon = list(LANGUAGE_ATOM),
+		/datum/language/common = list(LANGUAGE_SPECIES),
+		/datum/language/xenocommon = list(LANGUAGE_SPECIES),
 	)
 
 /datum/species/xeno
