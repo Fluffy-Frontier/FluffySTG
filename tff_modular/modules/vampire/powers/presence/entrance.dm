@@ -123,7 +123,7 @@
 
 /datum/status_effect/entranced/proc/on_grabbed(mob/living/source, mob/living/puller)
 	SIGNAL_HANDLER
-	to_chat(owner, span_awe("You quickly come back to your senses as you're hit by [puller]!"))
+	to_chat(owner, span_awe("You quickly come back to your senses as you're pulled by [puller]!"))
 	qdel(src)
 
 /// Alert for entranced status
