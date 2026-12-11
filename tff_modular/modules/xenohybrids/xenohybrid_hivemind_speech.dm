@@ -2,13 +2,18 @@
 	. = ..()
 	mutant_organs += /obj/item/organ/alien/hivenode_hybrid
 
-/datum/species/xeno/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
-	. = ..()
-	C.grant_language(/datum/language/xenocommon, source = LANGUAGE_SPECIES)
+/datum/language_holder/xeno
+	understood_languages = list(
+		/datum/language/common = list(LANGUAGE_ATOM),
+		/datum/language/xenocommon = list(LANGUAGE_ATOM),
+	)
+	spoken_languages = list(
+		/datum/language/common = list(LANGUAGE_ATOM),
+		/datum/language/xenocommon = list(LANGUAGE_ATOM),
+	)
 
-/datum/species/xeno/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
-	. = ..()
-	C.remove_language(/datum/language/xenocommon, source = LANGUAGE_SPECIES)
+/datum/species/xeno
+	species_language_holder = /datum/language_holder/xeno
 
 /obj/item/organ/alien/hivenode_hybrid
 	name = "hive node"
