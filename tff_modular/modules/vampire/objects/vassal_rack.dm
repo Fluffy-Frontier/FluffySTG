@@ -56,9 +56,6 @@
 		/datum/discipline/potence::name = /datum/discipline/potence,
 		/datum/discipline/obfuscate::name = /datum/discipline/obfuscate,
 		/datum/discipline/fortitude::name = /datum/discipline/fortitude,
-		/datum/discipline/dementation::name = /datum/discipline/dementation,
-		/datum/discipline/thaumaturgy::name = /datum/discipline/thaumaturgy,
-		/datum/discipline/obtenebration::name = /datum/discipline/obtenebration
 	)
 	var/choice = tgui_input_list(user, "What discipline do you wish to learn?", "Empower", disciplines_to_learn)
 	if(!choice)
