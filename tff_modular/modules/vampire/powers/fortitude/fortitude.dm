@@ -63,7 +63,7 @@
 	stun = TRUE
 
 /datum/action/cooldown/vampire/fortitude/five
-	resistance = 0.6
+	resistance = 0.7
 	pierce = TRUE
 	push = TRUE
 	dismember = TRUE
@@ -83,16 +83,12 @@
 	if(push)
 		ADD_TRAIT(owner, TRAIT_PUSHIMMUNE, REF(src))
 	if(stun)
-		ADD_TRAIT(owner, TRAIT_STUNIMMUNE, REF(src)) // They'll get stun resistance + this, who cares.
-	if(grab)
-		ADD_TRAIT(owner, TRAIT_GRABRESISTANCE, REF(src))
-
-	var/burn_res = resistance + 0.2
-	var/stamina_res = resistance * 1.5
+		ADD_TRAIT(owner, TRAIT_BATON_RESISTANCE, REF(src))
+	var/burn_res = resistance + 0.1
 
 	var/mob/living/carbon/human/user = owner
 	RegisterSignal(user, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_take_damage))
-	MODIFY_PHYSIOLOGY(user, STAMINA, stamina_res)
+	MODIFY_PHYSIOLOGY(user, STAMINA, resistance)
 	MODIFY_PHYSIOLOGY(user, BRUTE, resistance)
 	MODIFY_PHYSIOLOGY(user, BURN, burn_res)
 
@@ -119,7 +115,7 @@
 
 	var/mob/living/carbon/human/vampire_user = owner
 	UnregisterSignal(vampire_user, COMSIG_MOB_APPLY_DAMAGE)
-	MODIFY_PHYSIOLOGY(vampire_user, STAMINA, 1 / stamina_res)
+	MODIFY_PHYSIOLOGY(vampire_user, STAMINA, 1 / resistance)
 	MODIFY_PHYSIOLOGY(vampire_user, BRUTE, 1 / resistance)
 	MODIFY_PHYSIOLOGY(vampire_user, BURN, 1 / burn_res)
 
