@@ -47,18 +47,11 @@
 
 /datum/vampire_clan/New(datum/antagonist/vampire/owner_datum)
 	. = ..()
-	RegisterSignal(SSdcs, COMSIG_VAMPIRE_BROKE_MASQUERADE, PROC_REF(on_vampire_broke_masquerade))
-
 	vampiredatum = owner_datum
 	// Apply clan-specific default humanity; fall back to the global default only if none was set.
 	if(isnull(default_humanity))
 		default_humanity = VAMPIRE_DEFAULT_HUMANITY
 	vampiredatum.adjust_humanity(default_humanity - VAMPIRE_DEFAULT_HUMANITY, TRUE)
-
-	// Masquerade breakers
-	for(var/datum/antagonist/vampire/unmasked in GLOB.masquerade_breakers)
-		if(unmasked.owner.current)
-			on_vampire_broke_masquerade(vampiredatum.owner.current, unmasked)
 
 	vampiredatum.owner.current.playsound_local(get_turf(vampiredatum.owner.current), 'tff_modular/modules/vampire/sound/VampireAlert.ogg', 80, FALSE, pressure_affected = FALSE, use_reverb = FALSE)
 	to_chat(vampiredatum.owner.current, span_narsiesmall("I remember now. I belong with the [name]..."))
@@ -87,7 +80,6 @@
 	if(!QDELETED(vampiredatum?.owner?.current))
 		remove_effects(vampiredatum.owner.current)
 	vampiredatum = null
-	UnregisterSignal(SSdcs, COMSIG_VAMPIRE_BROKE_MASQUERADE)
 	return ..()
 
 /**
@@ -195,8 +187,8 @@
 
 /datum/vampire_clan/proc/finalize_spend_rank()
 	// Level up the vampire
-	vampiredatum.vampire_regen_rate += 0.1
-	vampiredatum.max_vitae += 100
+	vampiredatum.vampire_regen_rate += 0.05
+	vampiredatum.max_vitae += 150
 	// We're almost done - Spend your Rank now.
 	vampiredatum.vampire_level++
 	vampiredatum.vampire_level_unspent--
@@ -215,20 +207,3 @@
 		Your strength, feed rate, regen rate, and maximum blood capacity have all increased! \n\
 		* Your existing powers have all ranked up as well!"))
 	vampiredatum.update_hud()
-
-/datum/vampire_clan/proc/on_vampire_broke_masquerade(datum/source, datum/antagonist/vampire/masquerade_breaker)
-	SIGNAL_HANDLER
-
-	if(masquerade_breaker == vampiredatum)
-		return
-
-	var/breaker_name = masquerade_breaker.owner.name || masquerade_breaker.owner.current.real_name || masquerade_breaker.owner.current.name
-	to_chat(vampiredatum.owner.current, span_userdanger("[breaker_name] has broken the Masquerade! We must destroy them at all costs, for the good of all kindred!\n\
-																							(Hint: You may feed on a vampire that has broken the masquerade to steal their powers.)"))
-	var/datum/objective/assassinate/masquerade_objective = new()
-	masquerade_objective.target = masquerade_breaker.owner
-	masquerade_objective.name = "Masquerade Objective"
-	masquerade_objective.explanation_text = "Ensure [breaker_name], who has broken the Masquerade, succumbs to Final Death."
-	vampiredatum.objectives += masquerade_objective
-	vampiredatum.owner.announce_objectives()
-	vampiredatum.update_static_data_for_all_viewers()
