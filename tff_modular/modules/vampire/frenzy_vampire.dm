@@ -67,7 +67,7 @@
 	// Stamina modifier
 	if (ishuman(carbon_owner))
 		var/mob/living/carbon/human/human_owner = carbon_owner
-		MODIFY_PHYSIOLOGY(human_owner, STAMINA, 0.4)
+		MODIFY_PHYSIOLOGY(human_owner, STAMINA, 0.9)
 
 	// Traits
 	carbon_owner.add_traits(frenzy_traits, TRAIT_STATUS_EFFECT(id))
@@ -92,7 +92,7 @@
 	// Stamina modifier
 	if (ishuman(carbon_owner))
 		var/mob/living/carbon/human/human_owner = carbon_owner
-		MODIFY_PHYSIOLOGY(human_owner, STAMINA, 1 / 0.4)
+		MODIFY_PHYSIOLOGY(human_owner, STAMINA, 1 / 0.9)
 
 	// Traits
 	carbon_owner.remove_traits(frenzy_traits, TRAIT_STATUS_EFFECT(id))
@@ -105,7 +105,7 @@
 	if(carbon_owner.stat == DEAD || HAS_TRAIT(carbon_owner, TRAIT_TORPOR))
 		return FALSE
 	else
-		carbon_owner.adjust_fire_loss(0.75 + (vampiredatum.vampire_level * 0.05))
+		carbon_owner.adjust_fire_loss(1 + (vampiredatum.vampire_level * 0.05))
 		carbon_owner.set_jitter_if_lower(10 SECONDS)
 
 		carbon_owner.uncuff()
