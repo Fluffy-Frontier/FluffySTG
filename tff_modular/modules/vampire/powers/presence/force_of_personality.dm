@@ -8,12 +8,12 @@
 	vampire_power_flags = BP_AM_TOGGLE
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_WHILE_STAKED | BP_CANT_USE_IN_FRENZY
 	vitaecost = 30
-	cooldown_time = 30 SECONDS
+	cooldown_time = 2 MINUTES
 	/// The range of the aura in tiles, this is further than the actual effect just so we can hit them with the status effect before they even get close enough.
-	var/aura_range = 3
+	var/aura_range = 2
 
 /datum/action/cooldown/vampire/force_of_personality/two
-	aura_range = 4
+	cooldown_time = 1.5 MINUTES
 
 /datum/action/cooldown/vampire/force_of_personality/activate_power()
 	. = ..()

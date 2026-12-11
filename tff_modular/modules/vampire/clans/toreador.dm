@@ -13,4 +13,3 @@
 	vampiredatum.owned_disciplines += new /datum/discipline/celerity(vampiredatum)
 	vampiredatum.owned_disciplines += new /datum/discipline/presence(vampiredatum)
 	vampiredatum.owned_disciplines += new /datum/discipline/dominate(vampiredatum)
-	vampiredatum.owned_disciplines += new /datum/discipline/obfuscate(vampiredatum)

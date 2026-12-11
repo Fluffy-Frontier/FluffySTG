@@ -121,7 +121,7 @@
 	. = ..()
 	var/mob/living/carbon/carbon_owner = owner
 	var/obj/item/bodypart/user_active_arm = carbon_owner.get_active_hand()
-	var/hit_strength = user_active_arm.unarmed_damage_high * damage_coefficient + 2
+	var/hit_strength = user_active_arm.unarmed_damage_high * damage_coefficient
 	// Living Targets
 	if(isliving(target_atom))
 		var/mob/living/living_target = target_atom
