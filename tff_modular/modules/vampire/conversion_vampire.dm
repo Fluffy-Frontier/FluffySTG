@@ -41,6 +41,8 @@
 	if(IS_FLEDGLING(conversion_target))
 		return FALSE
 
+	if(IS_DEAD_OR_FAKING(conversion_target))
+		return FALSE
 	return TRUE
 
 /datum/antagonist/vampire/proc/make_vassal(mob/living/conversion_target)
