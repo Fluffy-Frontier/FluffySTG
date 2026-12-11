@@ -51,7 +51,7 @@
 /datum/action/cooldown/vampire/targeted/mesmerize/five
 	vitaecost = 60
 	level_current = 5
-	target_range = 5
+	target_range = 4
 	mesmerize_delay = 5 SECONDS
 
 /datum/action/cooldown/vampire/targeted/mesmerize/can_use()
@@ -144,7 +144,7 @@
 	owner.balloon_alert(owner, "successfully mesmerized [living_target].")
 
 	//Actually mesmerize them now
-	var/power_time = 9 SECONDS + level_current * 1.5 SECONDS
+	var/power_time = 2 SECONDS + level_current * 1.5 SECONDS
 	living_target.apply_status_effect(/datum/status_effect/mesmerized, owner, power_time)
 
 	power_activated_sucessfully() // PAY COST! BEGIN COOLDOWN!
