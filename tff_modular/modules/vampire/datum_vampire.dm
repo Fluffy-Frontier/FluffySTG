@@ -222,7 +222,6 @@
 		var/mob/living/carbon/human/current_human = current_mob
 		MODIFY_PHYSIOLOGY(current_human, STAMINA, VAMPIRE_INHERENT_STAMINA_RESIST)
 		MODIFY_PHYSIOLOGY(current_human, BRUTE, VAMPIRE_INHERENT_DAMAGE_RESIST)
-		MODIFY_PHYSIOLOGY(current_human, BURN, VAMPIRE_INHERENT_DAMAGE_RESIST)
 
 	current_mob.dna?.remove_all_mutations()
 	current_mob.add_traits(vampire_traits + always_traits, TRAIT_VAMPIRE)
@@ -266,7 +265,6 @@
 		var/mob/living/carbon/human/current_human = current_mob
 		MODIFY_PHYSIOLOGY(current_human, STAMINA, 1 / VAMPIRE_INHERENT_STAMINA_RESIST)
 		MODIFY_PHYSIOLOGY(current_human, BRUTE, 1 / VAMPIRE_INHERENT_DAMAGE_RESIST)
-		MODIFY_PHYSIOLOGY(current_human, BURN, 1 / VAMPIRE_INHERENT_DAMAGE_RESIST)
 
 	if(!QDELETED(current_mob))
 		my_clan?.remove_effects(current_mob)
