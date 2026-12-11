@@ -14,14 +14,6 @@
 		They are able to raise the dead as temporary vassals, permanently revive dead vassals, communicate to their vassals from afar, and summon wraiths."
 	joinable_clan = FALSE
 
-/datum/vampire_clan/lasombra
-	name = CLAN_LASOMBRA
-	description = "This Clan seems to adore living in the Shadows, worshipping it's secrets. \n\
-		They take their research and vanity seriously, they are always very proud of themselves after even minor achievements. \n\
-		They appear to be in search of a station with a veil weakness to be able to channel their shadow's abyssal powers. \n\
-		Thanks to this, they have also evolved a dark liquid in their veins, which makes them able to manipulate shadows."
-	joinable_clan = FALSE
-
 /datum/vampire_clan/nosferatu
 	name = CLAN_NOSFERATU
 	description = "The Nosferatu Clan is unable to blend in with the crew, with no abilities such as Masquerade and Veil. \n\

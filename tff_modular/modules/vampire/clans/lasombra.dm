@@ -13,7 +13,6 @@
 	vampiredatum.owned_disciplines += new /datum/discipline/dominate(vampiredatum)
 	vampiredatum.owned_disciplines += new /datum/discipline/obtenebration(vampiredatum)
 	vampiredatum.owned_disciplines += new /datum/discipline/potence(vampiredatum)
-	vampiredatum.owned_disciplines += new /datum/discipline/presence(vampiredatum)
 
 // the regular vampire one gets stripped by blush of life, this one doesn't
 /datum/vampire_clan/lasombra/apply_effects(mob/living/body)

@@ -314,11 +314,9 @@ const VampireGuide = () => {
               <Box inline textColor="red">
                 ОБРАЩЕНИЮ
               </Box>
-              . Обращать ты можешь с помощью своего Vassalization Rack, который
-              ты можешь сделать в крафт меню. Пристегни к нему жертву и пытай её,
-              вливая свою кровь, и она станет одним из твоих верных помощников.
-              Учти, твои слуги не всегда тебе лояльны, так что твоя хватка
-              должна быть крепка и сильна.
+              . Обращать жертв ты можешь с помощью выпивания крови
+              до состояния иссушения, предлагая жертве присоединиться к твоему
+              клану. В случае отказа, жертва мгновенно погибнет.
               <br />
               <Box
                 mt={1}
@@ -829,7 +827,7 @@ const VampireGuide = () => {
                 the area. Once claimed, you can anchor vampiric structures like
                 the{' '}
                 <Box inline textColor="purple">
-                  Vassalization Rack
+                  Ritual Rack
                 </Box>{' '}
                 or{' '}
                 <Box inline textColor="darkred">
@@ -864,30 +862,24 @@ const VampireGuide = () => {
               </Box>
               <br />
               <Box textColor="purple" bold>
-                Vassalization Rack
+                Ritual Rack
               </Box>
               <Box fontSize="13px">
-                The vassalization rack is your tool for converting captured
-                crewmembers into loyal{' '}
+                The vassalization rack is your tool to perform{' '}
                 <Box inline textColor="purple">
-                  vassals
+                  rituals
                 </Box>{' '}
-                who will serve your every command.
+                that will make you stronger.
                 <br />
                 <br />
                 <b>Usage:</b> Secure the rack in your{' '}
                 <Box inline textColor="green">
                   lair
                 </Box>{' '}
-                → restrain your target → drag them onto the rack → click the
-                rack to begin the torture process.
+                → right click on the rack → choose ritual → consume level →
+                become stronger.
                 <br />
                 <br />
-                You can speed up the conversion significantly by using{' '}
-                <Box inline textColor="red">
-                  sharp tools
-                </Box>{' '}
-                on the victim while they are restrained.
               </Box>
               <br />
               <Box fontSize="13px">

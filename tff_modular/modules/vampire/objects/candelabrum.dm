@@ -12,7 +12,6 @@
 	anchored = FALSE
 	ghost_desc = "This is a magical candle which drains the sanity of non-vampires and non-vassals."
 	vampire_desc = "This is a magical candle which drains the sanity of mortals who are not under your command while it is active."
-	vassal_desc = "This is a magical candle which drains the sanity of the fools who haven't yet accepted your master."
 	curator_desc = "This is a blue Candelabrum, which causes insanity to those near it while active."
 	var/lit = FALSE
 

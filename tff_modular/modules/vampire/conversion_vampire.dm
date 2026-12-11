@@ -15,37 +15,35 @@
 /**
  * Checks if the person is allowed to turn into the Vampire's vassal
 **/
-/datum/antagonist/vampire/proc/can_make_vassal(mob/living/conversion_target, ignore_concious_check = FALSE)
+/datum/antagonist/vampire/proc/can_make_vassal(mob/living/carbon/human/conversion_target)
 	var/mob/living/living_vampire = owner.current
 
+	if(conversion_target.blood_volume > BLOOD_VOLUME_BAD)
+		return FALSE
+
+	if(issilicon(conversion_target))
+		return FALSE
+
+	if(IS_FLEDGLING(living_vampire))
+		return FALSE
+
 	if(!my_clan)
-		living_vampire.balloon_alert(living_vampire, "enter a clan first.")
 		return FALSE
 
 #ifndef VAMPIRE_TESTING
 	if(!conversion_target.ckey)
-		living_vampire.balloon_alert(living_vampire, "can't be vassalized.")
 		return FALSE
 #endif
 
 	if(!iscarbon(conversion_target) || !conversion_target.mind || HAS_MIND_TRAIT(conversion_target, TRAIT_UNCONVERTABLE) || is_blacklisted_antag(conversion_target))
-		living_vampire.balloon_alert(living_vampire, "can't be vassalized.")
 		return FALSE
 
 	if(IS_FLEDGLING(conversion_target))
-		living_vampire.balloon_alert(living_vampire, "enslaved to someone else.")
-		return FALSE
-
-	if(!ignore_concious_check && IS_UNCONSCIOUS(living_vampire))
-		living_vampire.balloon_alert(living_vampire, "must be awake.")
 		return FALSE
 
 	return TRUE
 
 /datum/antagonist/vampire/proc/make_vassal(mob/living/conversion_target)
-	if(IS_FLEDGLING(conversion_target))
-		conversion_target.mind.remove_antag_datum(/datum/antagonist/vampire/fledgling)
-
 	// Set the master, then give the datum.
 	var/datum/antagonist/vampire/fledgling/vassaldatum = new(conversion_target.mind)
 	conversion_target.mind.add_antag_datum(vassaldatum)

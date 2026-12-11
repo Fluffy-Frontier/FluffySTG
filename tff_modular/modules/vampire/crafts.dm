@@ -28,9 +28,9 @@
 	category = CAT_WEAPON_MELEE
 	crafting_flags = CRAFT_MUST_BE_LEARNED | CRAFT_SKIP_MATERIALS_PARITY
 
-/datum/crafting_recipe/vassalrack
-	name = "Vassalization Rack"
-	result = /obj/structure/vampire/vassalrack
+/datum/crafting_recipe/ritualrack
+	name = "Ritual Rack"
+	result = /obj/structure/vampire/ritualrack
 	time = 5 SECONDS
 
 	reqs = list(
@@ -78,19 +78,6 @@
 	)
 	time = 15 SECONDS
 	category = CAT_STRUCTURE
-	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY | CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND | CRAFT_MUST_BE_LEARNED
-
-/datum/crafting_recipe/vassalrack
-	name = "Vassalization Rack"
-	result = /obj/structure/vampire/vassalrack
-	time = 5 SECONDS
-
-	reqs = list(
-		/obj/item/stack/sheet/iron = 5,
-		/obj/item/stack/rods = 6,
-	)
-
-	category = CAT_VAMPIRE
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY | CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND | CRAFT_MUST_BE_LEARNED
 
 /datum/crafting_recipe/blackcoffin

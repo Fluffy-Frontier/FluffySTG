@@ -124,6 +124,11 @@
 		/datum/antagonist/changeling,
 		/datum/antagonist/cult,
 		/datum/antagonist/clock_cultist,
+		/datum/antagonist/wizard,
+		/datum/antagonist/wizard_minion,
+		/datum/antagonist/abductor,
+		/datum/antagonist/heretic,
+		/datum/antagonist/nightmare
 	)
 
 	/// List of traits that the Masquerade ability does not remove.
@@ -307,8 +312,8 @@
 /datum/antagonist/vampire/on_gain()
 	. = ..()
 	ADD_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
-
-	owner.teach_crafting_recipe(/datum/crafting_recipe/vassalrack)
+	if(!IS_FLEDGLING(owner.current))
+		owner.teach_crafting_recipe(/datum/crafting_recipe/ritualrack)
 	owner.teach_crafting_recipe(/datum/crafting_recipe/candelabrum)
 	owner.teach_crafting_recipe(/datum/crafting_recipe/bloodthrone)
 	owner.teach_crafting_recipe(/datum/crafting_recipe/meatcoffin)
@@ -336,13 +341,14 @@
 #ifdef VAMPIRE_TESTING
 	var/turf/user_loc = get_turf(owner.current)
 	new /obj/structure/closet/crate/coffin(user_loc)
-	new /obj/structure/vampire/vassalrack(user_loc)
+	new /obj/structure/vampire/ritualrack(user_loc)
 #endif
 
 /datum/antagonist/vampire/on_removal()
 	REMOVE_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
 
-	owner.forget_crafting_recipe(/datum/crafting_recipe/vassalrack)
+	if(!IS_FLEDGLING(owner.current))
+		owner.forget_crafting_recipe(/datum/crafting_recipe/ritualrack)
 	owner.forget_crafting_recipe(/datum/crafting_recipe/candelabrum)
 	owner.forget_crafting_recipe(/datum/crafting_recipe/bloodthrone)
 	owner.forget_crafting_recipe(/datum/crafting_recipe/meatcoffin)

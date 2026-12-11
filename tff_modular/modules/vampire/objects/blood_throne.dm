@@ -10,7 +10,6 @@
 	can_buckle = TRUE
 	ghost_desc = "This is a blood throne. Any vampire sitting on it can remotely speak to all other vampires by attempting to speak aloud."
 	vampire_desc = "This is a blood throne. Sitting on it will allow you to communicate telepathically to all other vampires by simply speaking."
-	vassal_desc = "This is a blood throne. It allows your master to telepathically speak to all other vampires."
 	curator_desc = "This is a chair that hurts those who try to buckle themselves onto it, though the undead have no problem latching on.\n\
 		While buckled, monsters can use this to telepathically communicate with each other."
 

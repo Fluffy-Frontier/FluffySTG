@@ -15,7 +15,7 @@
 		Mice can be fed off if you are in desperate need of blood.\n\
 		<b>Feeding off of someone while you have them aggressively grabbed while in combat mode, will put them to sleep and make you feed faster</b>. \
 		This is very obvious and the radius in which you can be detected is much larger!\n\
-		<b>IMPORTANT:</b> You are given a Masquerade Infraction if a mortal witnesses you while feeding.\n\
+		<b>IMPORTANT:</b> Feeding on dying human will infect him with vampirism.\n\
 		<b>IMPORTANT:</b> Should you drain another vampire, you will absorb their power!"
 	vampire_power_flags = BP_AM_TOGGLE | BP_AM_STATIC_COOLDOWN
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_WHILE_STAKED | BP_CANT_USE_WHILE_INCAPACITATED | BP_CANT_USE_WHILE_UNCONSCIOUS
@@ -43,6 +43,7 @@
 	/// Did we complete the thirster objective this drain?
 	/// We won't give a bad moodlet for dead bodies if so.
 	var/completing_thirster = FALSE
+	var/currently_choosing = FALSE
 
 /datum/action/cooldown/vampire/targeted/feed/can_use()
 	. = ..()
@@ -119,7 +120,7 @@
 		return FALSE
 	// Mindless and snobby?
 	if(!target.mind && vampiredatum_power.my_clan?.blood_drink_type == VAMPIRE_DRINK_SNOBBY && !HAS_TRAIT(owner, TRAIT_FRENZY))
-		owner.balloon_alert(owner, "ew, no!")
+		owner.balloon_alert(owner, "ew, no! I need someone more... Beatiful!")
 		return FALSE
 	// Cannot be a curator
 	if(IS_CURATOR(target))
@@ -351,14 +352,15 @@
 		power_activated_sucessfully()
 		return
 
-	// Adjust blood
-	var/feed_strength_mult = 0.3
-	if(HAS_TRAIT(user, TRAIT_FRENZY))
-		feed_strength_mult = 2
-	else if(!silent_feed)
-		feed_strength_mult = 1.2
+	if(!currently_choosing)
+		// Adjust blood
+		var/feed_strength_mult = 0.3
+		if(HAS_TRAIT(user, TRAIT_FRENZY))
+			feed_strength_mult = 2
+		else if(!silent_feed)
+			feed_strength_mult = 1.2
 
-	handle_feeding(feed_target, feed_strength_mult)
+		handle_feeding(feed_target, feed_strength_mult)
 
 	// Mood events
 	if(vampiredatum_power.my_clan?.blood_drink_type == VAMPIRE_DRINK_SNOBBY && !feed_target.mind) // Snobby
@@ -403,9 +405,33 @@
 			power_activated_sucessfully()
 			return
 
+	if(!currently_choosing && !IS_VAMPIRE(feed_target))
+		if(vampiredatum_power.can_make_vassal(feed_target))
+			if(tgui_alert(owner, "Желаете ли вы обвить смертного своим проклятьем?", "Вампиризм", list("Yes", "No")) == "Yes")
+				if(!currently_choosing)
+					currently_choosing = TRUE
+
+					if(tgui_alert(feed_target, "Вас обвивает странное проклятие бессмертных, будете ли вы ему сопротивляться? Согласие уничтожит ваш щит разума, а попытка противиться может привести к вашей смерти!", "Вампиризм", list("Сдаться", "Сопротивляться")) == "Сдаться")
+						vampiredatum_power.make_vassal(feed_target)
+						to_chat(feed_target, span_awe("Вы не сопротивляетесь, и принимаете свою новую участь... Слыша в последний раз стук своего сердца."))
+						remove_loyalties(feed_target)
+						currently_choosing = FALSE
+						power_activated_sucessfully()
+					else
+						to_chat(feed_target, span_awe("Вы сопротивляетесь! Но у вас осталось так мало сил, сопротивление сделало лишь хуже..."))
+						feed_target.death(FALSE)
+						currently_choosing = FALSE
+						power_activated_sucessfully()
+				return TRUE
 	// Play heartbeat sound effect to vampire and target
 	owner.playsound_local(null, 'sound/effects/singlebeat.ogg', 40, TRUE)
 	feed_target.playsound_local(null, 'sound/effects/singlebeat.ogg', 40, TRUE)
+
+/datum/action/cooldown/vampire/targeted/feed/proc/remove_loyalties(mob/living/target)
+	// Find Mind Implant & Destroy
+	for(var/obj/item/implant/implant as anything in target.implants)
+		if(istype(implant, /obj/item/implant/mindshield) && implant.removed(target, silent = TRUE))
+			qdel(implant)
 
 /// We assume the target is a vampire.
 /datum/action/cooldown/vampire/targeted/feed/proc/diablerie(mob/living/poor_sap)
@@ -458,9 +484,10 @@
 					humanity_deducted = TRUE
 
 				if(feed_fatal && !humanity_deducted)
-					living_owner.add_mood_event("drankkilled", /datum/mood_event/drankkilled)
-					to_chat(owner, span_userdanger("No way will [feed_target.p_they()] survive that..."))
-					vampiredatum_power.adjust_humanity(-1)
+					if(!IS_VAMPIRE(feed_target))
+						living_owner.add_mood_event("drankkilled", /datum/mood_event/drankkilled)
+						to_chat(owner, span_userdanger("No way will [feed_target.p_they()] survive that..."))
+						vampiredatum_power.adjust_humanity(-1)
 
 	feed_fatal = FALSE
 	humanity_deducted = FALSE

@@ -329,20 +329,25 @@
 	var/presence = "[span_tooltip("Presence is the Discipline of supernatural allure and emotional manipulation which allows Kindred to attract, sway, and control crowds.", "Presence")]"
 	// var/protean = "[span_tooltip("Protean is a Discipline that gives vampires the ability to change form, from growing feral claws to turning into something entirely different.", "Protean")]"
 	var/thaumaturgy = "[span_tooltip("Thaumaturgy is the secret blood-art of the clan tremere. Allowing them all manners of blood-sorcery and pacts.", "Thaumaturgy")]"
-
+	var/obtenebration = "[span_tooltip("Obtenebration is the Lasombra's stolen art. They reach into nullspace and drag its darkness out into the world, shaping it into clouds, arms, armor, and finally a body of pure shadow.\n\
+		Every power but Shadow Play costs double while you stand in bright light.", "Obtenebration")]"
+	var/dementation = "[span_tooltip("Dementation is the Discipline of madness. It doesn't plant lunacy in a mind so much as throw open the doors to whatever was already locked inside.\n\
+		The Malkavians are its masters, and the rest of the Kindred pretend not to be afraid of that.", "Dementation")]"
 	/// All the descriptions:
 	var/ventrue = "The Ventrue are the de-facto leaders of the Camarilla. They style themselves as kings and emperors, often inhabiting positions of power.\n\
 		<b>IMPORTANT:</b> Members of the Ventrue Clan are the most eligible for princedom. Please remember that princes are expected to behave in a manner befitting their office.\n\
-		<b>[disciplines]:</b> [presence], [dominate], [fortitude], [potence], [celerity]"
+		<b>[disciplines]:</b> [dominate], [presence], [fortitude]"
 	var/tremere = "With a powerful ancestry of wizards and magicians, the Tremere wield the secret art of blood magic, which they guard with utmost care.\n\
-		<b>[disciplines]:</b> [dominate], [presence], [thaumaturgy], [obfuscate], [potence]"
-	var/toreador = "Artists, Pleasure-workers, Celebrities. These are the people of the Toreador clan. They are by far the closest to humanity of all kindred, each a deeply sensitive individual.\n\
-		<b>[disciplines]:</b> [celerity], [potence], [presence], [dominate], [obfuscate]"
+		<b>[disciplines]:</b> [auspex], [dominate], [thaumaturgy]"
+	var/toreador = "Artists, Pleasure-workers, Celebrities. These are the people of the Toreador clan. They are by far the closest to humanity of all kindred, each a deeply sensitive individual. \n\
+		<b>[disciplines]:</b> [celerity], [auspex], [presence], [dominate]"
 	var/malkavian = "Completely insane. You gain constant hallucinations, become a prophet with unintelligable rambling, and gain insights better left unknown. You can also travel through Phobetor tears, rifts through spacetime only you can travel through.\n\
-		<b>[disciplines]:</b> [auspex], [obfuscate], [dominate], [fortitude], [presence]"
+		<b>[disciplines]:</b> [auspex], [obfuscate], [dementation]"
 	var/brujah = "A clan now, of mostly rebels. Though some still show fragments of their lost lineage of warrior-poets. They are long split from the Camarilla, and often form their own groups.\n\
-		<b>[disciplines]:</b> [celerity], [potence], [presence], [dominate], [fortitude]"
-
+		<b>[disciplines]:</b> [celerity], [potence], [presence]"
+	var/lasombra = "Keepers of shadow and ruthless pragmatists, the Lasombra despise weakness and revere mastery above all else, They seek out stations where nullspace runs thin, reaching through the veil to steal its living dark and shape it to their will. For all their vanity, no mirror will ever return their face, however warm they pretend to be.\n\
+		Where other Kindred scheme from the throne room, the Lasombra rule from the dark behind it. \n\
+		<b>[disciplines]:</b> [dominate], [obtenebration], [potence]"
 	// Now the logic
 	switch(clan_name)
 		if(CLAN_TOREADOR)
@@ -355,7 +360,8 @@
 			return malkavian
 		if(CLAN_TREMERE)
 			return tremere
-
+		if(CLAN_LASOMBRA)
+			return lasombra
 	log_runtime("Unknown clan name passed to get_clan_description: [clan_name]")
 	return "No description available."
 

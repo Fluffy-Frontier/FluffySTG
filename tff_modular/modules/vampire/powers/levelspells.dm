@@ -104,72 +104,18 @@
 
 	promoting = TRUE
 
-	if(vassal) // We don't need to ask a lowly vassal.
+	if(vassal)
+		target_ref = WEAKREF(IS_FLEDGLING(living_target))
 		// Pull them into our clan
 		var/datum/vampire_clan/masterclan_type = vampiredatum_power.my_clan?.type
 
-		if(!masterclan_type) // How did a caitiff get prince, bro. Fine.
+		if(!masterclan_type)
 			owner.balloon_alert(owner, "select clan first!")
 			deactivate_power()
 			return
 
-		vassal.silent = TRUE
-
-		// Make, then give the datum
-		var/datum/antagonist/vampire/fledgling/scourgedatum = new(living_target.mind)
-		scourgedatum.should_forge_objectives = FALSE // their one objective is to enforce their prince's authority
-		scourgedatum.stinger_sound = null // to avoid several sounds stacking on top of each other
-		living_target.mind.add_antag_datum(scourgedatum)
-
-		scourgedatum.my_clan = new masterclan_type(scourgedatum)
-		scourgedatum.my_clan.on_apply()
-
-		// Scourgify and end power
-		scourgedatum.scourgify()
+		vassal.scourgify()
 		target_ref = null
 		power_activated_sucessfully()
 		return
-	else
-		target_ref = WEAKREF(IS_VAMPIRE(living_target))
-
-		owner.balloon_alert(owner, "you offer [living_target] the rank of Scourge...")
-		living_target.playsound_local(null, 'tff_modular/modules/vampire/sound/scourge_offer.ogg', 100, FALSE, pressure_affected = FALSE)
-
-		ASYNC
-			var/choice = tgui_alert(living_target,
-				message = "Your Prince has selected you as [owner.p_their()] enforcer. Should you accept, you will receive the rank of 'Scourge', be bound to [owner.p_their()] authority, and increase in power considerably.",
-				title = "Scourge Offer",
-				buttons = list("Accept", "Refuse"),
-				timeout = cooldown_time - 5 SECONDS,
-				autofocus = TRUE
-			)
-			handle_choice(choice)
-
-	addtimer(CALLBACK(src, PROC_REF(choice_timeout)), cooldown_time)
 	deactivate_power()
-
-/datum/action/cooldown/vampire/targeted/scourgify/proc/accepted()
-	var/datum/antagonist/vampire/target_datum = target_ref.resolve()
-	target_datum.scourgify()
-	target_ref = null
-	power_activated_sucessfully()
-
-/datum/action/cooldown/vampire/targeted/scourgify/proc/refused()
-	owner.balloon_alert(owner, "offer refused")
-	target_ref = null
-	promoting = FALSE
-
-/datum/action/cooldown/vampire/targeted/scourgify/proc/choice_timeout()
-	if(owner && target_ref) // This might happen AFTER we remove the power from our owner.
-		owner.balloon_alert(owner, "offer ignored")
-		target_ref = null
-		promoting = FALSE
-
-/datum/action/cooldown/vampire/targeted/scourgify/proc/handle_choice(choice)
-	switch(choice)
-		if("Accept")
-			accepted()
-			return
-		if("Refuse")
-			refused()
-			return
