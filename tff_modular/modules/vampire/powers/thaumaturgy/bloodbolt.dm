@@ -43,7 +43,7 @@
 /obj/projectile/magic/arcane_barrage/vampire
 	name = "blood bolt"
 	icon_state = "mini_leaper"
-	damage = 50
+	damage = 40
 	hitsound = 'tff_modular/modules/vampire/sound/bloodbolt.ogg'
 	antimagic_flags = MAGIC_RESISTANCE_HOLY
 	// var/datum/action/cooldown/vampire/targeted/bloodbolt/vampire_power
@@ -67,7 +67,7 @@
 		living_target.blood_volume = max(living_target.blood_volume - 50, 0)
 		living_target.emote("scream")
 		living_target.set_jitter_if_lower(6 SECONDS)
-		living_target.Unconscious(3 SECONDS)
+		living_target.Unconscious(2 SECONDS)
 		visible_message(span_danger("[living_target]'s wounds spray boiling hot blood!"), span_userdanger("Oh god it burns!"))
 		qdel(src)
 		return BULLET_ACT_HIT
