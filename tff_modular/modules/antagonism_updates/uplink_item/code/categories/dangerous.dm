@@ -33,3 +33,7 @@
 	desc = "Creates a borer egg that can give you various powers!"
 	item = /obj/effect/mob_spawn/ghost_role/borer_egg/traitor
 	cost = /datum/uplink_item/high_cost::cost
+
+/datum/uplink_item/dangerous/revolver
+	cost = /datum/uplink_item/low_medium_cost/weaponry::cost+2
+// So it will be 8
