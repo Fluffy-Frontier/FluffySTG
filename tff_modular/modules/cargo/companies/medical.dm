@@ -41,10 +41,8 @@
 /datum/supply_pack/companies/medical/first_aid/suture
 	cost = PAYCHECK_LOWER * 3
 
-/*
 /datum/supply_pack/companies/medical/first_aid/medicated_sutures
-	cost = PAYCHECK_LOWER * 7
-*/
+	order_flags = ORDER_INVISIBLE
 
 /datum/supply_pack/companies/medical/first_aid/red_sun
 	cost = PAYCHECK_LOWER * 2
@@ -55,10 +53,8 @@
 /datum/supply_pack/companies/medical/first_aid/mesh
 	cost = PAYCHECK_LOWER * 3
 
-/*
 /datum/supply_pack/companies/medical/first_aid/advanced_mesh
-	cost = PAYCHECK_LOWER * 7
-*/
+	order_flags = ORDER_INVISIBLE
 
 /datum/supply_pack/companies/medical/first_aid/sterile_gauze
 	cost = PAYCHECK_LOWER * 2
