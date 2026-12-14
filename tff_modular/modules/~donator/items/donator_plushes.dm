@@ -25,3 +25,11 @@
 	attack_verb_simple = list("attack", "bite", "scratch")
 	squeak_override = list('modular_nova/modules/emotes/sound/voice/mggaow.ogg' = 1, 'sound/machines/beep/beep.ogg' = 1)
 
+/obj/item/toy/plush/marsie
+	name = "Marseline plushie"
+	desc = "You see before you a plush representative of the space lizard."
+	icon = 'tff_modular/master_files/icons/donator/obj/toys/plushie.dmi'
+	icon_state = "marsi_plushie_spacelizard"
+	attack_verb_continuous = list("attacks", "bites", "scratches")
+	attack_verb_simple = list("attack", "bite", "scratch")
+	squeak_override = list('modular_nova/modules/emotes/sound/voice/mggaow.ogg' = 1, 'sound/machines/beep/beep.ogg' = 1)
