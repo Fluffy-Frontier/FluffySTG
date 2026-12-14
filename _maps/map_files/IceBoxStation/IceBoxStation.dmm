@@ -30655,6 +30655,15 @@
 /obj/machinery/status_display/ai/directional/north,
 /turf/open/floor/engine,
 /area/station/engineering/supermatter/room)
+"iGL" = (
+/obj/structure/table,
+/obj/machinery/fax{
+	pixel_y = 2;
+	fax_name = "Prison Wing";
+	name = "Prison Wing Fax Machine"
+	},
+/turf/open/floor/carpet/red,
+/area/station/security/prison/work)
 "iGQ" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/door/poddoor/shutters/preopen{
@@ -43565,6 +43574,7 @@
 /area/station/medical/medbay/aft)
 "mmZ" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/table,
 /turf/open/floor/iron,
 /area/station/security/prison/visit)
 "mnm" = (
@@ -57837,9 +57847,9 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/command/eva)
 "qdH" = (
-/obj/structure/bookcase/random,
 /obj/structure/sign/poster/official/nanomichi_ad/directional/north,
 /obj/machinery/light/small/directional/north,
+/obj/machinery/photocopier/prebuilt,
 /turf/open/floor/carpet/red,
 /area/station/security/prison/work)
 "qdI" = (
@@ -63068,6 +63078,7 @@
 /obj/machinery/light/directional/north,
 /obj/machinery/airalarm/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/table,
 /turf/open/floor/iron,
 /area/station/security/prison/visit)
 "rAA" = (
@@ -80282,6 +80293,10 @@
 /obj/machinery/computer/records/medical,
 /turf/open/floor/iron/grimy,
 /area/station/security/detectives_office)
+"wzd" = (
+/obj/structure/table,
+/turf/open/floor/carpet/red,
+/area/station/security/prison/work)
 "wzi" = (
 /obj/effect/spawner/random/structure/crate,
 /obj/effect/mapping_helpers/no_atoms_ontop,
@@ -176170,7 +176185,7 @@ iDt
 iDt
 iDt
 oqL
-scl
+iGL
 dck
 scl
 htB
@@ -176684,7 +176699,7 @@ iDt
 ebd
 iDt
 oqL
-scl
+wzd
 dck
 scl
 htB
