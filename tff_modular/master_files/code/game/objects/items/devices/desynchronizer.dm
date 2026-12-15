@@ -13,5 +13,6 @@
 		to_chat(user, span_userdanger("[src] sparks violently! You cannot desynchronize spacetime that is already desynchronized!"))
 		playsound(src, SFX_SPARKS, 50, TRUE)
 		new /obj/effect/particle_effect/sparks(drop_location())
-		return
+		retur
 	return ..()
+
