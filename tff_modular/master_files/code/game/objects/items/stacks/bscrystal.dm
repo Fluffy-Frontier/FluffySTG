@@ -1,4 +1,5 @@
 
+
 /obj/item/stack/ore/bluespace_crystal/attack_self(mob/living/user)
 	if(istype(user.loc, /obj/effect/abstract/sync_holder))
 		user.visible_message(
@@ -24,3 +25,8 @@
 			rip_from_desync(target)
 			return
 	return ..()
+
+/// Throws the target out of the desynchronized pocket onto the turf below, then gibs them with all remains dropped.
+/obj/item/stack/ore/bluespace_crystal/proc/rip_from_desync(mob/living/target)
+	target.forceMove(get_turf(target))
+	target.gib(DROP_ALL_REMAINS)
