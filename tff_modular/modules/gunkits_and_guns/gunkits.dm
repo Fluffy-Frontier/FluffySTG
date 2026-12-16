@@ -1,4 +1,4 @@
-// Why... Uhhh?
+// Why... Uhhh? Yeah...
 
 /obj/item/weaponcrafting/gunkit/ebow
 	name = "energy crossbow part kit (less lethal)"
