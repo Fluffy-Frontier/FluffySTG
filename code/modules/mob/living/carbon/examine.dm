@@ -320,7 +320,8 @@
 
 	var/flavor_text_link
 	/// The first 1-FLAVOR_PREVIEW_LIMIT characters in the mob's "flavor_text" DNA feature. FLAVOR_PREVIEW_LIMIT is defined in flavor_defines.dm.
-	var/preview_text = copytext_char((dna.features["flavor_text"]), 1, FLAVOR_PREVIEW_LIMIT)
+	/// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: the preview shows plain text, so the markup is stripped (plain = TRUE) before truncating
+	var/preview_text = copytext_char(parse_flavor_markup(dna.features["flavor_text"], TRUE), 1, FLAVOR_PREVIEW_LIMIT)
 	// What examine_tgui.dm uses to determine if flavor text appears as "Obscured".
 	var/obj/item/clothing/mask/wear_mask = get_item_by_slot(ITEM_SLOT_MASK)
 	var/obj/item/clothing/head/head = get_item_by_slot(ITEM_SLOT_HEAD)
@@ -617,7 +618,8 @@
 	if(target_record)
 		wanted_status = target_record.wanted_status
 		if(target_record.security_note)
-			security_note = target_record.security_note
+			// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse security note markup to HTML
+			security_note = parse_flavor_markup(target_record.security_note)
 	if(ishuman(user))
 		. += "Criminal status: <a href='byond://?src=[REF(src)];hud=s;status=1;examine_time=[world.time]'>\[[wanted_status]\]</a>"
 	else

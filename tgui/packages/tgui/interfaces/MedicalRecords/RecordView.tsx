@@ -26,6 +26,14 @@ import { getMedicalRecord, getQuirkStrings } from './helpers';
 import { NoteKeeper } from './NoteKeeper';
 import type { MedicalRecordData } from './types';
 
+// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: record text arrives from the server
+// already converted from flavor markup into HTML by parse_flavor_markup(),
+// so we render it raw.
+const formatFlavorText = (text: string) => {
+  if (!text) return null;
+  return <div dangerouslySetInnerHTML={{ __html: text }} />;
+};
+
 /** Views a selected record. */
 export const MedicalRecordView = (props) => {
   const foundRecord = getMedicalRecord();
@@ -271,12 +279,16 @@ export const MedicalRecordView = (props) => {
             {/* NOVA EDIT START - RP Records (Not pretty but it's there) */}
             <LabeledList.Item label="General Records">
               <Box maxWidth="100%" preserveWhitespace>
-                {past_general_records || 'N/A'}
+                {past_general_records
+                  ? formatFlavorText(past_general_records)
+                  : 'N/A'}
               </Box>
             </LabeledList.Item>
             <LabeledList.Item label="Past Medical Records">
               <Box maxWidth="100%" preserveWhitespace>
-                {past_medical_records || 'N/A'}
+                {past_medical_records
+                  ? formatFlavorText(past_medical_records)
+                  : 'N/A'}
               </Box>
             </LabeledList.Item>
             {/* NOVA EDIT END */}

@@ -36,6 +36,14 @@ function formatURLs(text: string) {
   return <div>{parts}</div>;
 }
 
+// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: flavor text arrives from the server
+// already converted from flavor markup (+bold+, <@RRGGBB>color<@/>, etc.)
+// into HTML by parse_flavor_markup() in flavor_markup.dm, so we render it raw.
+function formatFlavorText(text: string) {
+  if (!text) return null;
+  return <div dangerouslySetInnerHTML={{ __html: text }} />;
+}
+
 export function ExaminePanel(props) {
   const { data } = useBackend<ExaminePanelData>();
   const {
@@ -130,8 +138,8 @@ export function ExaminePanel(props) {
                     </>
                   }
                 >
-                  {flavorTextIndex === 'SFW' && formatURLs(flavor_text)}
-                  {flavorTextIndex === 'NSFW' && formatURLs(flavor_text_nsfw)}
+                  {flavorTextIndex === 'SFW' && formatFlavorText(flavor_text)}
+                  {flavorTextIndex === 'NSFW' && formatFlavorText(flavor_text_nsfw)}
                 </Section>
               </Stack.Item>
               <Stack.Item grow>
@@ -216,10 +224,11 @@ export function ExaminePanel(props) {
                               {'\n\n'}
                             </Stack.Item>
                           )}
-                          {formatURLs(ooc_notes)}
+                          {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: OOC notes now support markup, rendered as HTML */}
+                          {formatFlavorText(ooc_notes)}
                         </Stack.Item>
                       )}
-                      {oocNotesIndex === 'NSFW' && formatURLs(ooc_notes_nsfw)}
+                      {oocNotesIndex === 'NSFW' && formatFlavorText(ooc_notes_nsfw)}
                     </Section>
                   </Stack.Item>
                   <Stack.Item grow basis={0}>
@@ -234,7 +243,7 @@ export function ExaminePanel(props) {
                       }
                     >
                       {custom_species
-                        ? formatURLs(custom_species_lore)
+                        ? formatFlavorText(custom_species_lore)
                         : 'Just a normal space dweller.'}
                     </Section>
                   </Stack.Item>

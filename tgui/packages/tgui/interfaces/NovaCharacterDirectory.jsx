@@ -47,6 +47,15 @@ const formatURLs = (text) => {
 
   return <div>{parts}</div>;
 };
+
+// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: flavor text arrives from the server
+// already converted from flavor markup (+bold+, <@RRGGBB>color<@/>, etc.)
+// into HTML by parse_flavor_markup() in flavor_markup.dm, so we render it raw.
+const formatFlavorText = (text) => {
+  if (!text) return null;
+  return <div dangerouslySetInnerHTML={{ __html: text }} />;
+};
+
 const erpTagColor = {
   Unset: '#000000',
   'Top - Dom': '#410308',
@@ -228,9 +237,9 @@ const ViewCharacter = (props) => {
                 </>
               }
             >
-              {flavorTextIndex === 'SFW' && formatURLs(overlay.flavor_text)}
+              {flavorTextIndex === 'SFW' && formatFlavorText(overlay.flavor_text)}
               {flavorTextIndex === 'NSFW' &&
-                formatURLs(overlay.flavor_text_nsfw)}
+                formatFlavorText(overlay.flavor_text_nsfw)}
             </Section>
           </Stack.Item>
           <Stack.Item grow>
@@ -303,11 +312,12 @@ const ViewCharacter = (props) => {
                         </LabeledList.Item>
                       </LabeledList>
                       <Box mt="6px" />
-                      {formatURLs(overlay.ooc_notes_nsfw)}
+                      {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: OOC notes now support markup, rendered as HTML */}
+                      {formatFlavorText(overlay.ooc_notes_nsfw)}
                     </>
                   )}
                   {oocNotesIndex === 'SFW' && (
-                    formatURLs(overlay.ooc_notes)
+                    formatFlavorText(overlay.ooc_notes)
                   )}
                 </Section>
               </Stack.Item>

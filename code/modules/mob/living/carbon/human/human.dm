@@ -261,9 +261,11 @@
 					to_chat(usr,  "<span class='notice ml-1'>No physiological traits found.</span>")
 			//NOVA EDIT ADDITION BEGIN - EXAMINE RECORDS
 			if(href_list["medrecords"])
-				to_chat(usr, fieldset_block("Medical Record", span_info(target_record.past_medical_records), "boxed_message"), type = MESSAGE_TYPE_INFO)
+				// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML
+				to_chat(usr, fieldset_block("Medical Record", span_info(parse_flavor_markup(target_record.past_medical_records)), "boxed_message"), type = MESSAGE_TYPE_INFO)
 			if(href_list["genrecords"])
-				to_chat(usr, fieldset_block("General Record", span_info(target_record.past_general_records), "boxed_message"), type = MESSAGE_TYPE_INFO)
+				// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML
+				to_chat(usr, fieldset_block("General Record", span_info(parse_flavor_markup(target_record.past_general_records)), "boxed_message"), type = MESSAGE_TYPE_INFO)
 			//NOVA EDIT END
 			return //Medical HUD ends here.
 
@@ -323,7 +325,8 @@
 				sec_record_message += "<b>Name:</b> [target_record.name]"
 				sec_record_message += "\n<b>Criminal Status:</b> [target_record.wanted_status]"
 				sec_record_message += "\n<b>Citations:</b> [length(target_record.citations)]"
-				sec_record_message += "\n<b>Note:</b> [target_record.security_note || "None"]"
+				// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse security note markup to HTML
+				sec_record_message += "\n<b>Note:</b> [target_record.security_note ? parse_flavor_markup(target_record.security_note) : "None"]"
 				sec_record_message += "\n<b>Rapsheet:</b> [length(target_record.crimes)] incidents"
 				if(length(target_record.crimes))
 					for(var/datum/crime/crime in target_record.crimes)
@@ -332,7 +335,8 @@
 							continue
 
 						sec_record_message += "\n<b>Crime:</b> [crime.name]"
-						sec_record_message += "\n<b>Details:</b> [crime.details]"
+						// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse crime details markup to HTML
+						sec_record_message += "\n<b>Details:</b> [parse_flavor_markup(crime.details)]"
 						sec_record_message += "\nAdded by [crime.author] at [crime.time]"
 				to_chat(human_or_ghost_user, boxed_message(sec_record_message))
 				return
@@ -346,7 +350,8 @@
 						return
 				else if(!isobserver(usr))
 					return
-				to_chat(usr, fieldset_block("General Record", span_info(target_record.past_general_records), "boxed_message"), type = MESSAGE_TYPE_INFO)
+				// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML
+				to_chat(usr, fieldset_block("General Record", span_info(parse_flavor_markup(target_record.past_general_records)), "boxed_message"), type = MESSAGE_TYPE_INFO)
 			if(href_list["secrecords"])
 				if(ishuman(usr))
 					var/mob/living/carbon/human/human_user = usr
@@ -356,7 +361,8 @@
 						return
 				else if(!isobserver(usr))
 					return
-				to_chat(usr, fieldset_block("Security Record", span_info(target_record.past_security_records), "boxed_message"), type = MESSAGE_TYPE_INFO)
+				// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML
+				to_chat(usr, fieldset_block("Security Record", span_info(parse_flavor_markup(target_record.past_security_records)), "boxed_message"), type = MESSAGE_TYPE_INFO)
 			// NOVA EDIT ADDITION END - EXAMINE RECORDS
 			if(ishuman(human_or_ghost_user))
 				var/mob/living/carbon/human/human_user = human_or_ghost_user
@@ -403,16 +409,19 @@
 		if(isobserver(usr) || usr.mind.can_see_exploitables || usr.mind.has_exploitables_override)
 			var/examined_name = get_face_name(get_id_name(""))
 			var/datum/record/crew/target_record = find_record(examined_name)
-			to_chat(usr, fieldset_block("Background Information", span_info(target_record.background_information), "boxed_message"), type = MESSAGE_TYPE_INFO)
+			// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML
+			to_chat(usr, fieldset_block("Background Information", span_info(parse_flavor_markup(target_record.background_information)), "boxed_message"), type = MESSAGE_TYPE_INFO)
 	if(href_list["exprecords"])
 		if(isobserver(usr) || usr.mind.can_see_exploitables || usr.mind.has_exploitables_override)
 			var/examined_name = get_face_name(get_id_name("")) //Named as such because this is the name we see when we examine
 			var/datum/record/crew/target_record = find_record(examined_name)
-			to_chat(usr, fieldset_block("Exploitable Information", span_info(target_record.exploitable_information), "boxed_message"), type = MESSAGE_TYPE_INFO)
+			// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML
+			to_chat(usr, fieldset_block("Exploitable Information", span_info(parse_flavor_markup(target_record.exploitable_information)), "boxed_message"), type = MESSAGE_TYPE_INFO)
 	if(href_list["medrecords"])
 		var/examined_name = get_face_name(get_id_name("")) //Named as such because this is the name we see when we examine
 		var/datum/record/crew/target_record = find_record(examined_name)
-		to_chat(usr, fieldset_block("Medical Record", span_info(target_record.past_medical_records), "boxed_message"), type = MESSAGE_TYPE_INFO)
+		// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML
+		to_chat(usr, fieldset_block("Medical Record", span_info(parse_flavor_markup(target_record.past_medical_records)), "boxed_message"), type = MESSAGE_TYPE_INFO)
 	//NOVA EDIT ADDITION END
 
 	..() //end of this massive fucking chain. TODO: make the hud chain not spooky. - Yeah, great job doing that.
