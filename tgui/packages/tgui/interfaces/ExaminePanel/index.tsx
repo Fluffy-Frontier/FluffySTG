@@ -36,9 +36,6 @@ function formatURLs(text: string) {
   return <div>{parts}</div>;
 }
 
-// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: flavor text arrives from the server
-// already converted from flavor markup (+bold+, <@RRGGBB>color<@/>, etc.)
-// into HTML by parse_flavor_markup() in flavor_markup.dm, so we render it raw.
 function formatFlavorText(text: string) {
   if (!text) return null;
   return <div dangerouslySetInnerHTML={{ __html: text }} />;
@@ -224,7 +221,6 @@ export function ExaminePanel(props) {
                               {'\n\n'}
                             </Stack.Item>
                           )}
-                          {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: OOC notes now support markup, rendered as HTML */}
                           {formatFlavorText(ooc_notes)}
                         </Stack.Item>
                       )}

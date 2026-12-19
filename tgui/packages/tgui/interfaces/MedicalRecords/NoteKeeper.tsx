@@ -73,7 +73,6 @@ export const NoteKeeper = (props) => {
           <Box color="label" mb={1} mt={1}>
             Content:
           </Box>
-          {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: medical notes now support markup, rendered as HTML */}
           <BlockQuote>
             <div dangerouslySetInnerHTML={{ __html: selectedNote.content }} />
           </BlockQuote>

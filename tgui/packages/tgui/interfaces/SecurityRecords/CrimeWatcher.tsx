@@ -150,7 +150,6 @@ const CrimeDisplay = ({ item }: { item: Crime }) => {
         <Box color="label" mt={1} mb={1}>
           Details:
         </Box>
-        {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: crime details now support markup, rendered as HTML */}
         <BlockQuote>
           <div dangerouslySetInnerHTML={{ __html: details }} />
         </BlockQuote>

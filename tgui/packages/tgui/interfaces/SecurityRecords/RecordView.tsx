@@ -19,9 +19,6 @@ import { getSecurityRecord } from './helpers';
 import { RecordPrint } from './RecordPrint';
 import type { SecurityRecordsData } from './types';
 
-// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: record text arrives from the server
-// already converted from flavor markup into HTML by parse_flavor_markup(),
-// so we render it raw.
 const formatFlavorText = (text: string) => {
   if (!text) return null;
   return <div dangerouslySetInnerHTML={{ __html: text }} />;
