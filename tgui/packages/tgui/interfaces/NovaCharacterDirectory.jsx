@@ -47,6 +47,12 @@ const formatURLs = (text) => {
 
   return <div>{parts}</div>;
 };
+
+const formatFlavorText = (text) => {
+  if (!text) return null;
+  return <div dangerouslySetInnerHTML={{ __html: text }} />;
+};
+
 const erpTagColor = {
   Unset: '#000000',
   'Top - Dom': '#410308',
@@ -228,9 +234,9 @@ const ViewCharacter = (props) => {
                 </>
               }
             >
-              {flavorTextIndex === 'SFW' && formatURLs(overlay.flavor_text)}
+              {flavorTextIndex === 'SFW' && formatFlavorText(overlay.flavor_text)}
               {flavorTextIndex === 'NSFW' &&
-                formatURLs(overlay.flavor_text_nsfw)}
+                formatFlavorText(overlay.flavor_text_nsfw)}
             </Section>
           </Stack.Item>
           <Stack.Item grow>
@@ -303,11 +309,11 @@ const ViewCharacter = (props) => {
                         </LabeledList.Item>
                       </LabeledList>
                       <Box mt="6px" />
-                      {formatURLs(overlay.ooc_notes_nsfw)}
+                      {formatFlavorText(overlay.ooc_notes_nsfw)}
                     </>
                   )}
                   {oocNotesIndex === 'SFW' && (
-                    formatURLs(overlay.ooc_notes)
+                    formatFlavorText(overlay.ooc_notes)
                   )}
                 </Section>
               </Stack.Item>

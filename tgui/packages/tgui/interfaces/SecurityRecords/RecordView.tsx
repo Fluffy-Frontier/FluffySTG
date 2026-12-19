@@ -19,6 +19,11 @@ import { getSecurityRecord } from './helpers';
 import { RecordPrint } from './RecordPrint';
 import type { SecurityRecordsData } from './types';
 
+const formatFlavorText = (text: string) => {
+  if (!text) return null;
+  return <div dangerouslySetInnerHTML={{ __html: text }} />;
+};
+
 /** Views a selected record. */
 export const SecurityRecordView = (props) => {
   const foundRecord = getSecurityRecord();
@@ -226,12 +231,16 @@ const RecordInfo = (props) => {
             {/* NOVA EDIT START - RP Records (Not pretty but it's there) */}
             <LabeledList.Item label="General Records">
               <Box maxWidth="100%" preserveWhitespace>
-                {past_general_records || 'N/A'}
+                {past_general_records
+                  ? formatFlavorText(past_general_records)
+                  : 'N/A'}
               </Box>
             </LabeledList.Item>
             <LabeledList.Item label="Past Security Records">
               <Box maxWidth="100%" preserveWhitespace>
-                {past_security_records || 'N/A'}
+                {past_security_records
+                  ? formatFlavorText(past_security_records)
+                  : 'N/A'}
               </Box>
             </LabeledList.Item>
             {/* NOVA EDIT END */}

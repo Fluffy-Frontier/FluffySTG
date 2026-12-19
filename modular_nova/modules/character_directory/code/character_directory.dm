@@ -251,16 +251,18 @@ GAME_VERB_DESC(/client, show_character_directory, "Character Directory", "Shows 
 			species = human.dna.features["custom_species"] || "Unset"
 			if(species == "Unset")
 				species = "[human.dna.species.name]"
-			flavor_text = human.dna.features[EXAMINE_DNA_FLAVOR_TEXT] || ""
-			flavor_text_nsfw = human.dna.features[EXAMINE_DNA_FLAVOR_TEXT_NSFW] || ""
+			// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: convert flavor text markup to HTML for tgui rendering
+			flavor_text = parse_flavor_markup(human.dna.features[EXAMINE_DNA_FLAVOR_TEXT] || "")
+			flavor_text_nsfw = parse_flavor_markup(human.dna.features[EXAMINE_DNA_FLAVOR_TEXT_NSFW] || "")
 			headshot = human.dna.features[EXAMINE_DNA_HEADSHOT] || ""
 		else if(issilicon(mob))
 			var/mob/living/silicon/silicon = mob
 			//If the target is a silicon, we want it to show its brain as its species
 			species = READ_PREFS(silicon, choiced/brain_type)
 			//Load silicon flavor text in place of normal flavor text
-			flavor_text = READ_PREFS(silicon, text/silicon_flavor_text) || ""
-			flavor_text_nsfw = READ_PREFS(silicon, text/silicon_flavor_text_nsfw) || ""
+			// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: convert flavor text markup to HTML for tgui rendering
+			flavor_text = parse_flavor_markup(READ_PREFS(silicon, text/silicon_flavor_text) || "")
+			flavor_text_nsfw = parse_flavor_markup(READ_PREFS(silicon, text/silicon_flavor_text_nsfw) || "")
 			headshot = READ_PREFS(silicon, text/headshot/silicon) || ""
 		// Don't show if they are not a human or a silicon
 		else
@@ -276,8 +278,9 @@ GAME_VERB_DESC(/client, show_character_directory, "Character Directory", "Shows 
 		noncon = READ_PREFS(mob, choiced/erp_status_nc) || "Ask"
 		hypno = READ_PREFS(mob, choiced/erp_status_hypno) || "Ask"
 		character_ad = READ_PREFS(mob, text/character_ad) || ""
-		ooc_notes = READ_PREFS(mob, text/ooc_notes) || ""
-		ooc_notes_nsfw = READ_PREFS(mob, text/ooc_notes_nsfw) || ""
+		// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: convert OOC notes markup to HTML for tgui rendering
+		ooc_notes = parse_flavor_markup(READ_PREFS(mob, text/ooc_notes) || "")
+		ooc_notes_nsfw = parse_flavor_markup(READ_PREFS(mob, text/ooc_notes_nsfw) || "")
 		nova_star_status = mob.client && SSplayer_ranks.is_nova_star(mob.client, admin_bypass = FALSE)
 		// And finally, we want to get the mob's name, taking into account disguised names.
 		name = mob.real_name ? mob.name : mob.real_name

@@ -6,7 +6,8 @@
 	. = list()
 	var/flavor_text_link
 	/// The first 1-FLAVOR_PREVIEW_LIMIT characters in the mob's client's silicon_flavor_text preference datum. FLAVOR_PREVIEW_LIMIT is defined in flavor_defines.dm.
-	var/silicon_preview_text = copytext_char((client?.prefs.read_preference(/datum/preference/text/silicon_flavor_text)), 1, FLAVOR_PREVIEW_LIMIT)
+	/// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: the preview shows plain text, so the markup is stripped (plain = TRUE) before truncating
+	var/silicon_preview_text = copytext_char(parse_flavor_markup(client?.prefs.read_preference(/datum/preference/text/silicon_flavor_text), TRUE), 1, FLAVOR_PREVIEW_LIMIT)
 
 	flavor_text_link = span_notice("[silicon_preview_text]... <a href='byond://?src=[REF(src)];lookup_info=open_examine_panel'>Look closer?</a>")
 
