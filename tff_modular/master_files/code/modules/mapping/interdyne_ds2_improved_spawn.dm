@@ -17,7 +17,8 @@
 /obj/effect/mob_spawn/ghost_role/human/proc/apply_syndicate_name(mob/living/carbon/human/spawned_human)
 	SIGNAL_HANDLER
 	UnregisterSignal(spawned_human, COMSIG_HUMAN_PREFS_APPLIED)
-	spawned_human.apply_pref_name(/datum/preference/name/syndicate, spawned_human.client)
+	ASYNC
+		spawned_human.apply_pref_name(/datum/preference/name/syndicate, spawned_human.client)
 
 //Регистратор сигнала для спавнеров Интердайна, экипажа и командования DS-2.
 /obj/effect/mob_spawn/ghost_role/human/interdyne_planetary_base/special(mob/living/spawned_mob, mob/mob_possessor, apply_prefs)
