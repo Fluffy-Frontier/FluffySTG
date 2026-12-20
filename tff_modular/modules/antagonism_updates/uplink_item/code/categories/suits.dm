@@ -29,7 +29,7 @@
 
 /datum/uplink_item/suits/assassination_module_base/robo_protean_special
 	item = /obj/item/storage/box/syndie_kit/assassination_module
-	cost = round((/datum/uplink_item/role_restricted/springlock_module::cost + 6) * 0.5)
+	cost = /datum/uplink_item/role_restricted/springlock_module::cost + 2
 
 /datum/uplink_item/suits/assassination_module_base/robo_protean_special/can_be_bought(datum/uplink_handler/source)
 	if(!is_robo_or_protean(source))
