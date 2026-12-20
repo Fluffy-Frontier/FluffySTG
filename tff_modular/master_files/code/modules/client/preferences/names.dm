@@ -1,5 +1,4 @@
-//a new name alias that can be added to ghost roles so the lone infil is not the same doctor that healed you last round.
-
+//Добавление в префы альтернативного имени, которое будет применяться к спаунерам Интердайна и экипажа DS-2.
 /datum/preference/name/syndicate
 	explanation = "Syndicate name"
 	group = "backup_human"
