@@ -13,6 +13,17 @@
 /obj/effect/mob_spawn/ghost_role/human/interdyne_planetary_base/deck_officer/ice
 	flavour_text = "The Sectorial Command has relayed that Nanotrasen is preparing to conduct mining operations in this sector. They are unaware of Interdyne's allegiance to the Syndicate, and you have been specifically instructed to preserve this cover by any means necessary. Continue your work as best you can while maintaining the facade of neutrality before our common foe."
 
+//Добавляем предпочтительное имя для Интердайна.
+/obj/effect/mob_spawn/ghost_role/human/interdyne_planetary_base/special(mob/living/spawned_mob, mob/mob_possessor, apply_prefs)
+	. = ..()
+	if(apply_prefs)
+		RegisterSignal(spawned_mob, COMSIG_HUMAN_PREFS_APPLIED, PROC_REF(apply_syndicate_name))
+
+/obj/effect/mob_spawn/ghost_role/human/interdyne_planetary_base/proc/apply_syndicate_name(mob/living/carbon/human/spawned_human)
+	SIGNAL_HANDLER
+	UnregisterSignal(spawned_human, COMSIG_HUMAN_PREFS_APPLIED)
+	spawned_human.apply_pref_name(/datum/preference/name/syndicate, spawned_human.client)
+
 // убираем спавн оружия дюны в руках... И чистим мусор из рюкзаков.
 /datum/outfit/interdyne_planetary_base
 	r_hand = /obj/item/flashlight/seclite
