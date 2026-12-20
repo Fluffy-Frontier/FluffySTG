@@ -6,6 +6,9 @@
 	cant_discount = TRUE
 	uplink_item_flags = SYNDIE_TRIPS_CONTRABAND
 
+/datum/uplink_item/badass/syndiecash
+	cost = /datum/uplink_item/low_cost::cost
+
 /obj/item/storage/box/syndimaid
 	name = "box of neatly packaged laundry"
 
