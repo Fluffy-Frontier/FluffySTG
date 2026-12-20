@@ -1,8 +1,5 @@
 
 
-/datum/uplink_item/weapon_kits/medium_cost/cqc
-	population_minimum = 40
-
 /datum/uplink_item/weapon_kits/medium_cost/sword_and_board
 	cost = /datum/uplink_item/low_cost/weaponry::cost+3
 
