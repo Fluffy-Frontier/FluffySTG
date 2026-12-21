@@ -2,6 +2,9 @@
 	cost = /datum/uplink_item/low_cost/modsuit::cost-2
 //	So it will be 5
 
+/datum/uplink_item/suits/modsuit_civ
+	cost = /datum/uplink_item/low_cost/modsuit::cost-3
+
 // Максимально всрато! Я старался.
 /datum/uplink_item/suits/assassination_module_base
 	name = "Assassination MOD Module"
