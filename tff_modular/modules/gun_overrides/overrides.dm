@@ -12,11 +12,13 @@
 	inhand_icon_state = "shotgun_combat"
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
+	projectile_damage_multiplier = 1.5 //Im lazy so its here
 
 //Compact combat shotgun
 /obj/item/gun/ballistic/shotgun/automatic/combat/compact
 	worn_icon = 'icons/mob/clothing/back.dmi'
 	worn_icon_state = "cshotgunc"
+	projectile_damage_multiplier = 1.5
 
 //Riot grenade launcher
 /obj/item/gun/grenadelauncher //Begone, demoman
