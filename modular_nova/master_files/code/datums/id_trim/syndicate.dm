@@ -19,6 +19,7 @@
 	assignment = "DS-2 Operative"
 	trim_state = "trim_unknown"
 	department_color = COLOR_ASSEMBLY_BLACK
+	access = list(ACCESS_SYNDICATE, ACCESS_CYBERSUN) // FF ADD
 	subdepartment_color = COLOR_SYNDIE_RED
 	threat_modifier = 5 // Matching the syndicate threat level since DS2 is a syndicate station.
 
@@ -50,7 +51,7 @@
 	assignment = "DS-2 Researcher"
 	trim_state = "trim_ds2researcher"
 	sechud_icon_state = SECHUD_DS2_RESEARCHER
-	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS)
+	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_CYBERSUN) // FF ADD - ACCESS_CYBERSUN
 	honorifics = list("Researcher", "Doctor")
 	honorific_positions = HONORIFIC_POSITION_FIRST | HONORIFIC_POSITION_LAST | HONORIFIC_POSITION_FIRST_FULL | HONORIFIC_POSITION_NONE
 
@@ -75,7 +76,7 @@
 	assignment = "DS-2 Master At Arms"
 	trim_state = "trim_ds2masteratarms"
 	sechud_icon_state = SECHUD_DS2_MASTERATARMS
-	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_SYNDICATE_LEADER)
+	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_SYNDICATE_LEADER, ACCESS_CYBERSUN) // FF ADD - ACCESS_CYBERSUN
 	honorifics = list("M.A.A","Lieutenant","Senior Officer")
 	honorific_positions = HONORIFIC_POSITION_FIRST | HONORIFIC_POSITION_LAST | HONORIFIC_POSITION_FIRST_FULL | HONORIFIC_POSITION_NONE
 
@@ -84,7 +85,7 @@
 	assignment = "DS-2 Brig Officer"
 	trim_state = "trim_ds2brigofficer"
 	sechud_icon_state = SECHUD_DS2_BRIGOFFICER
-	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_SYNDICATE_LEADER)
+	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_SYNDICATE_LEADER, ACCESS_CYBERSUN) // FF ADD - ACCESS_CYBERSUN
 	honorifics = list("Officer","Corporal","Peacekeeper")
 	honorific_positions = HONORIFIC_POSITION_FIRST | HONORIFIC_POSITION_LAST | HONORIFIC_POSITION_FIRST_FULL | HONORIFIC_POSITION_NONE
 
@@ -93,7 +94,7 @@
 	assignment = "DS-2 Corporate Liaison"
 	trim_state = "trim_ds2corporateliaison"
 	sechud_icon_state = SECHUD_DS2_CORPLIAISON
-	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_SYNDICATE_LEADER)
+	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_SYNDICATE_LEADER, ACCESS_CYBERSUN) // FF ADD - ACCESS_CYBERSUN
 	honorifics = list("Liason","Representative","Administrator")
 	honorific_positions = HONORIFIC_POSITION_FIRST | HONORIFIC_POSITION_LAST | HONORIFIC_POSITION_FIRST_FULL | HONORIFIC_POSITION_NONE
 
@@ -102,7 +103,7 @@
 	assignment = "DS-2 Admiral"
 	trim_state = "trim_ds2admiral"
 	sechud_icon_state = SECHUD_DS2_ADMIRAL
-	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_SYNDICATE_LEADER)
+	access = list(ACCESS_SYNDICATE, ACCESS_ROBOTICS, ACCESS_SYNDICATE_LEADER, ACCESS_CYBERSUN) // FF ADD - ACCESS_CYBERSUN
 	honorifics = list("Admiral","Captain","Director", "Cpt.", "Adm.")
 	honorific_positions = HONORIFIC_POSITION_FIRST | HONORIFIC_POSITION_LAST | HONORIFIC_POSITION_FIRST_FULL | HONORIFIC_POSITION_NONE
 
