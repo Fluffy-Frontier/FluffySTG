@@ -21,3 +21,30 @@
 	desc = "Thief's gloves allow you to steal other people's things silently, but it takes some time..."
 	item = /obj/item/clothing/gloves/color/black/thief
 	cost = /datum/uplink_item/low_cost::cost
+
+/datum/uplink_item/device_tools/duffelbag
+	cost = /datum/uplink_item/low_cost::cost-2
+
+/datum/uplink_item/device_tools/surgery_syndie
+	cost = /datum/uplink_item/low_cost::cost-2
+
+/datum/uplink_item/device_tools/tram_remote
+	cost = /datum/uplink_item/low_cost::cost-2
+
+/datum/uplink_item/device_tools/doorjack
+	cost = /datum/uplink_item/low_cost::cost-2
+
+/datum/uplink_item/device_tools/rad_laser
+	cost = /datum/uplink_item/low_cost::cost-2
+
+/datum/uplink_item/device_tools/syndicate_contacts
+	cost = /datum/uplink_item/low_cost::cost-2
+
+/datum/uplink_item/device_tools/powersink
+	cost = /datum/uplink_item/medium_cost::cost
+
+/datum/uplink_item/device_tools/borer_egg
+	name = "Borer Egg"
+	desc = "Creates a borer egg that can give you various powers!"
+	item = /obj/effect/mob_spawn/ghost_role/borer_egg/traitor
+	cost = /datum/uplink_item/high_cost::cost
