@@ -4,8 +4,8 @@
 
 /datum/sprite_accessory/facial_hair/vox/voxmanesmall
 	name = "Vox Mane Small"
-	icon_state = "vox_manesmall"
+	icon_state = "facial_vox_manesmall"
 
 /datum/sprite_accessory/facial_hair/vox/voxtuft
 	name = "Vox Tuft"
-	icon_state = "vox_tuft"
+	icon_state = "facial_vox_tuft"
