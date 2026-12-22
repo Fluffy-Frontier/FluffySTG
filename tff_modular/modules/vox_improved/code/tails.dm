@@ -46,14 +46,6 @@
 	organ_type = /obj/item/organ/tail/lizard
 	spine_key = SPINE_KEY_VOX
 
-/datum/sprite_accessory/tails/stenciled_vox
-	icon = 'tff_modular/modules/vox_improved/icons/vox_tails.dmi'
-	name = "Vox Tail Stenciled"
-	icon_state = "stenciledvox"
-	recommended_species = list(SPECIES_VOX = 1)
-	organ_type = /obj/item/organ/tail/lizard
-	spine_key = SPINE_KEY_VOX
-
 /datum/sprite_accessory/tails/full_vox
 	icon = 'tff_modular/modules/vox_improved/icons/vox_tails.dmi'
 	name = "Vox Tail Full"
