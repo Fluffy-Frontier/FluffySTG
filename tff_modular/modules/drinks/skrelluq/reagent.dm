@@ -17,4 +17,4 @@
 /datum/reagent/consumable/skrelluq/overdose_process(mob/living/affected_mob, seconds_per_tick, times_fired)
 	. = ..()
 	affected_mob.set_jitter_if_lower(10 SECONDS * REM * seconds_per_tick)
-	affected_mob.add_mood_event("numb", /datum/mood_event/narcotic_medium, name) //comfortably numb
+	affected_mob.add_mood_event("numb", /datum/mood_event/narcotic/medium, name) //comfortably numb
