@@ -250,6 +250,7 @@
 		/datum/design/c38_haywire,
 		/datum/design/c38_haywire_mag,
 		/datum/design/ammo_workbench_module_niche,
+		/datum/design/ammo_workbench_module_lethal_variant,	//FLUFFY FRONTIER ADDITION
 		/datum/design/shotgun_dart_pen,
 	)
 	return ..()
