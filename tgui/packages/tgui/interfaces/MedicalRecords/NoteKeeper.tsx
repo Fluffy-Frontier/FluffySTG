@@ -73,7 +73,9 @@ export const NoteKeeper = (props) => {
           <Box color="label" mb={1} mt={1}>
             Content:
           </Box>
-          <BlockQuote>{selectedNote.content}</BlockQuote>
+          <BlockQuote>
+            <div dangerouslySetInnerHTML={{ __html: selectedNote.content }} />
+          </BlockQuote>
         </>
       )}
     </Section>

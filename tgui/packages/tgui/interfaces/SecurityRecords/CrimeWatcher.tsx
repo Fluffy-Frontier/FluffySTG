@@ -150,7 +150,9 @@ const CrimeDisplay = ({ item }: { item: Crime }) => {
         <Box color="label" mt={1} mb={1}>
           Details:
         </Box>
-        <BlockQuote>{details}</BlockQuote>
+        <BlockQuote>
+          <div dangerouslySetInnerHTML={{ __html: details }} />
+        </BlockQuote>
 
         {!editing ? (
           <Box mt={2}>

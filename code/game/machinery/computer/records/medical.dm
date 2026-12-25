@@ -47,7 +47,8 @@
 		for(var/datum/medical_note/note in target.medical_notes)
 			notes += list(list(
 				author = note.author,
-				content = note.content,
+				// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse medical note markup to HTML for tgui rendering
+				content = parse_flavor_markup(note.content),
 				note_ref = REF(note),
 				time = note.time,
 			))
@@ -71,8 +72,9 @@
 			species = target.species,
 			trim = target.trim,
 			// NOVA EDIT ADDITION START - Expanded records!
-			past_medical_records = target.past_medical_records,
-			past_general_records = target.past_general_records,
+			// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML for tgui rendering
+			past_medical_records = parse_flavor_markup(target.past_medical_records),
+			past_general_records = parse_flavor_markup(target.past_general_records),
 			// NOVA EDIT END
 		))
 

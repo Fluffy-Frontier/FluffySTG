@@ -109,10 +109,11 @@
 		custom_species = "Silicon"
 		custom_species_lore = "A silicon unit, like a cyborg or pAI."
 		if(preferences)
-			flavor_text = preferences.read_preference(/datum/preference/text/silicon_flavor_text)
-			flavor_text_nsfw = preferences.read_preference(/datum/preference/text/silicon_flavor_text_nsfw)
-			ooc_notes += preferences.read_preference(/datum/preference/text/ooc_notes)
-			ooc_notes_nsfw += preferences.read_preference(/datum/preference/text/ooc_notes_nsfw)
+			// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: convert flavor text markup to HTML for tgui rendering
+			flavor_text = parse_flavor_markup(preferences.read_preference(/datum/preference/text/silicon_flavor_text))
+			flavor_text_nsfw = parse_flavor_markup(preferences.read_preference(/datum/preference/text/silicon_flavor_text_nsfw))
+			ooc_notes += parse_flavor_markup(preferences.read_preference(/datum/preference/text/ooc_notes))
+			ooc_notes_nsfw += parse_flavor_markup(preferences.read_preference(/datum/preference/text/ooc_notes_nsfw))
 			headshot += preferences.read_preference(/datum/preference/text/headshot/silicon)
 
 	if(ishuman(holder))
@@ -120,11 +121,13 @@
 		var/can_bypass_obscure = holder == user || (user?.client?.holder && isobserver(user)) // A variable for bypassing data hide due to a mask, for the player themselves (against themselves) or for the administration as an observer.
 		obscured = !can_bypass_obscure && ((holder_human.wear_mask && (holder_human.wear_mask.flags_inv & HIDEFACE)) || (holder_human.head && (holder_human.head.flags_inv & HIDEFACE)))
 		custom_species = obscured ? "Obscured" : holder_human.dna.species.lore_protected ? holder_human.dna.species.name : holder_human.dna.features["custom_species"]
-		flavor_text = obscured ? "Obscured" : holder_human.dna.features[EXAMINE_DNA_FLAVOR_TEXT]
-		flavor_text_nsfw = obscured ? "Obscured" : holder_human.dna.features[EXAMINE_DNA_FLAVOR_TEXT_NSFW]
-		custom_species_lore = obscured ? "Obscured" : holder_human.dna.species.lore_protected ? holder_human.dna.species.get_species_lore().Join("\n") : holder_human.dna.features["custom_species_lore"]
-		ooc_notes += holder_human.dna.features[EXAMINE_DNA_OOC_NOTES]
-		ooc_notes_nsfw += holder_human.dna.features[EXAMINE_DNA_OOC_NOTES_NSFW]
+		// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: convert flavor text markup to HTML for tgui rendering
+		flavor_text = obscured ? "Obscured" : parse_flavor_markup(holder_human.dna.features[EXAMINE_DNA_FLAVOR_TEXT])
+		flavor_text_nsfw = obscured ? "Obscured" : parse_flavor_markup(holder_human.dna.features[EXAMINE_DNA_FLAVOR_TEXT_NSFW])
+		// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: convert species lore and OOC notes markup to HTML for tgui rendering
+		custom_species_lore = obscured ? "Obscured" : holder_human.dna.species.lore_protected ? parse_flavor_markup(holder_human.dna.species.get_species_lore().Join("\n")) : parse_flavor_markup(holder_human.dna.features["custom_species_lore"])
+		ooc_notes += parse_flavor_markup(holder_human.dna.features[EXAMINE_DNA_OOC_NOTES])
+		ooc_notes_nsfw += parse_flavor_markup(holder_human.dna.features[EXAMINE_DNA_OOC_NOTES_NSFW])
 		if(!obscured)
 			headshot += holder_human.dna.features[EXAMINE_DNA_HEADSHOT]
 
