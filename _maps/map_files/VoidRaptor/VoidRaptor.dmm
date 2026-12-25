@@ -5662,7 +5662,12 @@
 /turf/open/floor/iron/large,
 /area/station/hallway/primary/fore)
 "bHq" = (
-/obj/structure/bookcase/random/fiction,
+/obj/structure/table,
+/obj/machinery/fax{
+	fax_name = "Prison Wing";
+	name = "Prison Wing Fax Machine";
+	pixel_y = 2
+	},
 /turf/open/floor/wood,
 /area/station/security/prison/garden)
 "bHP" = (
@@ -7970,7 +7975,7 @@
 /turf/open/floor/iron/smooth_large,
 /area/station/engineering/atmos)
 "cst" = (
-/obj/structure/bookcase/random/adult,
+/obj/machinery/photocopier/prebuilt,
 /turf/open/floor/wood,
 /area/station/security/prison/garden)
 "csL" = (

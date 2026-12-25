@@ -61920,7 +61920,12 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
-/obj/structure/bookcase/manuals/engineering,
+/obj/structure/table/wood,
+/obj/machinery/fax{
+	fax_name = "Prison Wing";
+	name = "Prison Wing Fax Machine";
+	pixel_y = 2
+	},
 /turf/open/floor/wood,
 /area/station/security/prison/rec)
 "mCP" = (
@@ -101621,7 +101626,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
-/obj/structure/bookcase/manuals/research_and_development,
+/obj/machinery/photocopier/prebuilt,
 /turf/open/floor/wood,
 /area/station/security/prison/rec)
 "uuF" = (
