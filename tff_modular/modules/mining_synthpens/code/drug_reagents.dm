@@ -41,29 +41,3 @@
 	strengthdiv = 3
 	modifier = 3
 
-
-// Метамфетамин для синтетиков. Нельзя синтезировать и найти. Появляется только в шахтёрских пенах. К сожалению у монке стейшн спагетти код, поэтому я собрал свою реализацию
-/datum/reagent/drug/methamphetamine/robo
-	name = "RoboMeth" // Было "Positronic Excitement Salts"
-	description = "An experimental excitement chemical for synthetic life, this produces a similar effect to methamphetamine, but on robots."
-	randomized_spawns = REAGENT_SPAWN_NO_RANDOM
-	process_flags = REAGENT_SYNTHETIC
-	chemical_flags = NONE
-	addiction_types = null
-
-/datum/movespeed_modifier/reagent/methamphetamine/robo
-	multiplicative_slowdown = -0.35
-
-/datum/reagent/drug/methamphetamine/robo/on_mob_metabolize(mob/living/affected_mob)
-	affected_mob.add_movespeed_modifier(/datum/movespeed_modifier/reagent/methamphetamine/robo)
-
-/datum/reagent/drug/methamphetamine/robo/on_mob_end_metabolize(mob/living/affected_mob)
-	affected_mob.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/methamphetamine/robo)
-
-/datum/reagent/drug/methamphetamine/robo/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
-	. = ..()
-	var/need_mob_update
-	affected_mob.AdjustAllImmobility(-26.67 * metabolization_ratio * seconds_per_tick)
-	need_mob_update = affected_mob.adjust_stamina_loss(-3.34 * metabolization_ratio * seconds_per_tick, updating_stamina = FALSE, required_biotype = affected_biotype)
-	if(need_mob_update)
-		. = UPDATE_MOB_HEALTH
