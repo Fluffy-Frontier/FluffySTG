@@ -14,3 +14,6 @@
 
 /datum/supply_pack/companies/modsuits/novelty_modules/rave
 	//contraband = TRUE
+
+/datum/supply_pack/companies/modsuits/anomalock
+	order_flags = ORDER_INVISIBLE

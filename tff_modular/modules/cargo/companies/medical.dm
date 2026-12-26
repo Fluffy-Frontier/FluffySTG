@@ -162,6 +162,21 @@
 		RND_CATEGORY_SYNDICATE
 	)
 
+/datum/supply_pack/companies/medical/equipment/advanced_health_analyer
+	order_flags = ORDER_INVISIBLE
+
+/datum/supply_pack/companies/medical/equipment/advanced_scalpel
+	order_flags = ORDER_INVISIBLE
+
+/datum/supply_pack/companies/medical/equipment/advanced_retractor
+	order_flags = ORDER_INVISIBLE
+
+/datum/supply_pack/companies/medical/equipment/advanced_cautery
+	order_flags = ORDER_INVISIBLE
+
+/datum/supply_pack/companies/medical/equipment/advanced_blood_filter
+	order_flags = ORDER_INVISIBLE
+
 // Изменение цен для заказов карго вот этих вот -> 'modular_nova\modules\deforest_medical_items\code\cargo_packs.dm'
 
 /datum/supply_pack/medical/civil_defense

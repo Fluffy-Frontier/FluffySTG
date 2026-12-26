@@ -20,6 +20,9 @@
 /datum/supply_pack/goody/medipen_twopak
 
 
+/datum/supply_pack/companies/tools_weapons/sol_fed/tele_shield
+	order_flags = ORDER_INVISIBLE
+
 // Изменение цен для заказов карго вот этих вот -> 'modular_nova\modules\cargo\code\goodies.dm'
 
 /datum/supply_pack/goody/firstaid_pouch
