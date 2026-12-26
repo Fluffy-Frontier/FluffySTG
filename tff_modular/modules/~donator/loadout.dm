@@ -202,3 +202,4 @@
 	name = "Mk. 45 Anomalist Armor"
 	item_path = /obj/item/clothing/neck/cloak/mark45_armor_anomalist
 	ckeywhitelist = list("regiska", "gsvden", "oni3288")
+

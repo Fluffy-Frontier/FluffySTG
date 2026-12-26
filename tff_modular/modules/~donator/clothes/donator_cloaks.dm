@@ -158,3 +158,4 @@
 	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/neck.dmi'
 	resistance_flags = FIRE_PROOF
 	supports_variations_flags = NONE
+
