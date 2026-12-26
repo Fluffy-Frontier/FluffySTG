@@ -197,3 +197,8 @@
 	name = "Vanguard Cloak"
 	item_path = /obj/item/clothing/suit/hooded/cloak/paddedsec
 	ckeywhitelist = list("IamHyddra", "napaslavandos", "blackrainman")
+
+/datum/loadout_item/neck/mark45_armor_anomalist
+	name = "Mk. 45 Anomalist Armor"
+	item_path = /obj/item/clothing/neck/cloak/mark45_armor_anomalist
+	ckeywhitelist = list("regiska", "gsvden", "oni3288")
