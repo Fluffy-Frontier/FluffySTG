@@ -198,8 +198,9 @@
 	item_path = /obj/item/clothing/suit/hooded/cloak/paddedsec
 	ckeywhitelist = list("IamHyddra", "napaslavandos", "blackrainman")
 
-/datum/loadout_item/neck/mark45_armor_anomalist
+/datum/loadout_item/suit/mark45_anomalist
 	name = "Mk. 45 Anomalist Armor"
-	item_path = /obj/item/clothing/neck/cloak/mark45_armor_anomalist
+	item_path = /obj/item/clothing/suit/hooded/mark45_anomalist
+	restricted_roles = list(JOB_SECURITY_OFFICER, JOB_WARDEN, JOB_HEAD_OF_SECURITY, JOB_CORRECTIONS_OFFICER, JOB_BOUNCER, JOB_ORDERLY, JOB_SCIENCE_GUARD, JOB_CUSTOMS_AGENT, JOB_ENGINEERING_GUARD, JOB_BLUESHIELD)
 	ckeywhitelist = list("regiska", "gsvden", "oni3288")
 

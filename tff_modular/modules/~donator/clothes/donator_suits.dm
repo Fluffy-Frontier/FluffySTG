@@ -89,3 +89,45 @@
 	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/suit.dmi'
 	worn_icon_state = "sailor_coat"
 	resistance_flags = FIRE_PROOF
+
+/obj/item/clothing/suit/hooded/mark45_anomalist
+	name = "Mk. 45 Anomalist Armor"
+	desc = "Armor made on the basis of Mk. 45. This armor is worn by Catcrin anomalists, those who study the otherworldly world of ghosts, as well as associated with the elimination of various kinds of hostile anomalies. It is also decorated with special light armored fabric, showing the status of the carrier, and also protects it from potential shrapnel. The personal code of the person who wears this armor is written on the outside."
+	icon = 'tff_modular/master_files/icons/donator/obj/clothing/suit.dmi'
+	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/suit.dmi'
+	icon_state = "mark45_armor_anomalist"
+	worn_icon_state = "mark45_armor_anomalist"
+	hoodtype = /obj/item/clothing/head/hooded/mark45_anomalist
+	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+	body_parts_covered = CHEST
+	armor_type = /datum/armor/suit_armor
+	resistance_flags = FIRE_PROOF
+
+/obj/item/clothing/suit/hooded/mark45_anomalist/Initialize(mapload)
+	. = ..()
+	if(islist(GLOB.security_wintercoat_allowed))
+		allowed |= GLOB.security_wintercoat_allowed
+	var/datum/component/toggle_attached_clothing/hood_comp = GetComponent(/datum/component/toggle_attached_clothing)
+	if(hood_comp)
+		hood_comp.parent_icon_state_suffix = ""
+	RegisterSignal(src, COMSIG_ATOM_UPDATED_ICON, PROC_REF(lock_mark45_state))
+
+/obj/item/clothing/suit/hooded/mark45_anomalist/proc/lock_mark45_state()
+	SIGNAL_HANDLER
+	if(icon_state != "mark45_armor_anomalist" || worn_icon_state != "mark45_armor_anomalist")
+		icon_state = "mark45_armor_anomalist"
+		worn_icon_state = "mark45_armor_anomalist"
+
+/obj/item/clothing/head/hooded/mark45_anomalist
+	name = "Mk. 45 Anomalist helmet"
+	desc = "Helmet of the anomalist of the Catcrin army with additional decoration in the form of light armored fabric on it. It also provides protection from small shrapnel and shows the status of the wearer. The personal code of the person who wears this helmet is written on the outside."
+	icon = 'tff_modular/master_files/icons/donator/obj/clothing/head.dmi'
+	worn_icon = 'tff_modular/master_files/icons/donator/mob/clothing/head.dmi'
+	icon_state = "mark45_helmet_anomalist"
+	worn_icon_state = "mark45_helmet_anomalist"
+	clothing_flags = SNUG_FIT | STACKABLE_HELMET_EXEMPT
+	flags_cover = HEADCOVERSEYES|EARS_COVERED
+	flags_inv = HIDEHAIR
+	armor_type = /datum/armor/head_helmet
+	resistance_flags = FIRE_PROOF
+
