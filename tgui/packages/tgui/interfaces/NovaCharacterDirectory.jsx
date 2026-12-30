@@ -18,7 +18,38 @@ import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { CharacterPreview } from './common/CharacterPreview';
-import { renderFlavorText } from './FlavorText';
+import { renderFlavorText } from './FlavorText'; // FLUFFY FRONTIER ADDITION - FLAVOR MARKUP: shared renderer that sanitizes parser output with DOMPurify
+
+// FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: the local formatURLs() link helper is gone, renderFlavorText() handles links server-side.
+// const formatURLs = (text) => {
+//   if (!text) return;
+//   const parts = [];
+//   const regex = /https?:\/\/[^\s/$.?#].[^\s]*/gi;
+//   let lastIndex = 0;
+//
+//   text.replace(regex, (url, index) => {
+//     parts.push(text.substring(lastIndex, index));
+//     parts.push(
+//       <a
+//         style={{
+//           color: '#0591e3',
+//           textDecoration: 'none',
+//           borderBottom: 'solid 1.25px',
+//         }}
+//         href={url}
+//       >
+//         {url}
+//       </a>,
+//     );
+//     lastIndex = index + url.length;
+//     return url;
+//   });
+//
+//   parts.push(text.substring(lastIndex));
+//
+//   return <div>{parts}</div>;
+// };
+// FLUFFY FRONTIER REMOVAL END
 
 const erpTagColor = {
   Unset: '#000000',
@@ -201,9 +232,15 @@ const ViewCharacter = (props) => {
                 </>
               }
             >
+              {/* FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: both lines below are replaced by renderFlavorText() */}
+              {/* {flavorTextIndex === 'SFW' && formatURLs(overlay.flavor_text)} */}
+              {/* {flavorTextIndex === 'NSFW' && formatURLs(overlay.flavor_text_nsfw)} */}
+              {/* FLUFFY FRONTIER REMOVAL END */}
+              {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
               {flavorTextIndex === 'SFW' && renderFlavorText(overlay.flavor_text)}
               {flavorTextIndex === 'NSFW' &&
                 renderFlavorText(overlay.flavor_text_nsfw)}
+              {/* FLUFFY FRONTIER ADDITION END */}
             </Section>
           </Stack.Item>
           <Stack.Item grow>
@@ -276,12 +313,22 @@ const ViewCharacter = (props) => {
                         </LabeledList.Item>
                       </LabeledList>
                       <Box mt="6px" />
+                      {/* FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: the line below is replaced by renderFlavorText() */}
+                      {/* {formatURLs(overlay.ooc_notes_nsfw)} */}
+                      {/* FLUFFY FRONTIER REMOVAL END */}
+                      {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
                       {renderFlavorText(overlay.ooc_notes_nsfw)}
+                      {/* FLUFFY FRONTIER ADDITION END */}
                     </>
                   )}
+                  {/* FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: the line below is replaced by renderFlavorText() */}
+                  {/* {oocNotesIndex === 'SFW' && formatURLs(overlay.ooc_notes)} */}
+                  {/* FLUFFY FRONTIER REMOVAL END */}
                   {oocNotesIndex === 'SFW' && (
                     renderFlavorText(overlay.ooc_notes)
                   )}
+                  {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
+                  {/* FLUFFY FRONTIER ADDITION END */}
                 </Section>
               </Stack.Item>
               <Stack.Item grow>

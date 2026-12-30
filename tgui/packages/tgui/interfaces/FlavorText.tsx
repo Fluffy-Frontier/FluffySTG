@@ -1,3 +1,4 @@
+// FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: shared renderer for flavor text markup. All tgui interfaces that display flavor text (ExaminePanel, Character Directory, medical and security records) render it through this helper instead of raw dangerouslySetInnerHTML.
 import { sanitizeText } from '../sanitize';
 
 /**
@@ -42,3 +43,4 @@ export function renderFlavorText(text: string) {
     />
   );
 }
+// FLUFFY FRONTIER ADDITION END

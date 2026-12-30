@@ -114,8 +114,8 @@
 			crimes += list(list(
 				author = crime.author,
 				crime_ref = REF(crime),
-				// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse crime details markup to HTML for tgui rendering
-				details = parse_flavor_markup(crime.details),
+				// details = crime.details,
+				details = parse_flavor_markup(crime.details), // FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse crime details markup to HTML for tgui rendering. ORIGINAL: details = crime.details,
 				name = crime.name,
 				time = crime.time,
 				valid = crime.valid,
@@ -138,9 +138,14 @@
 			job_icon = SSjob.get_job(target.trim)?.tgui_icon,
 			wanted_status = target.wanted_status,
 			// NOVA EDIT ADDITION - RP Records
-			// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse record markup to HTML for tgui rendering
+			// FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: both record fields are wrapped in parse_flavor_markup() below
+			// past_general_records = target.past_general_records,
+			// past_security_records = target.past_security_records,
+			// FLUFFY FRONTIER REMOVAL END
+			// FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: record fields wrapped in parse_flavor_markup()
 			past_general_records = parse_flavor_markup(target.past_general_records),
 			past_security_records = parse_flavor_markup(target.past_security_records),
+			// FLUFFY FRONTIER ADDITION END
 			// NOVA EDIT END
 		))
 

@@ -113,7 +113,7 @@
 
 /// Escapes the raw HTML-significant characters of user content.
 ///
-/// FLUFFY FRONTIER EDIT - SECURITY. Called exactly once per line, from
+/// FLUFFY FRONTIER EDIT - FLAVOR MARKUP: security fix. Called exactly once per line, from
 /// parse_flavor_markup_line(). Deliberately NOT called from
 /// flavor_markup_inline(): nested calls operate on HTML the outer passes have
 /// already generated, and escaping it again turns those tags into visible

@@ -11,7 +11,7 @@ import {
   Tooltip,
 } from 'tgui-core/components';
 
-import { renderFlavorText } from '../FlavorText';
+import { renderFlavorText } from '../FlavorText'; // FLUFFY FRONTIER ADDITION - FLAVOR MARKUP: shared renderer that sanitizes parser output with DOMPurify
 import { getMedicalRecord } from './helpers';
 import type { MedicalNote, MedicalRecordData } from './types';
 
@@ -74,6 +74,7 @@ export const NoteKeeper = (props) => {
           <Box color="label" mb={1} mt={1}>
             Content:
           </Box>
+          {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: render note markup through renderFlavorText(). ORIGINAL: <BlockQuote>{selectedNote.content}</BlockQuote> */}
           <BlockQuote>{renderFlavorText(selectedNote.content)}</BlockQuote>
         </>
       )}
