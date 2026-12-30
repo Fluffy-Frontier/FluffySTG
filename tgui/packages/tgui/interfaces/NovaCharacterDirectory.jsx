@@ -18,40 +18,7 @@ import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { CharacterPreview } from './common/CharacterPreview';
-
-const formatURLs = (text) => {
-  if (!text) return;
-  const parts = [];
-  const regex = /https?:\/\/[^\s/$.?#].[^\s]*/gi;
-  let lastIndex = 0;
-
-  text.replace(regex, (url, index) => {
-    parts.push(text.substring(lastIndex, index));
-    parts.push(
-      <a
-        style={{
-          color: '#0591e3',
-          textDecoration: 'none',
-          borderBottom: 'solid 1.25px',
-        }}
-        href={url}
-      >
-        {url}
-      </a>,
-    );
-    lastIndex = index + url.length;
-    return url;
-  });
-
-  parts.push(text.substring(lastIndex));
-
-  return <div>{parts}</div>;
-};
-
-const formatFlavorText = (text) => {
-  if (!text) return null;
-  return <div dangerouslySetInnerHTML={{ __html: text }} />;
-};
+import { renderFlavorText } from './FlavorText';
 
 const erpTagColor = {
   Unset: '#000000',
@@ -234,9 +201,9 @@ const ViewCharacter = (props) => {
                 </>
               }
             >
-              {flavorTextIndex === 'SFW' && formatFlavorText(overlay.flavor_text)}
+              {flavorTextIndex === 'SFW' && renderFlavorText(overlay.flavor_text)}
               {flavorTextIndex === 'NSFW' &&
-                formatFlavorText(overlay.flavor_text_nsfw)}
+                renderFlavorText(overlay.flavor_text_nsfw)}
             </Section>
           </Stack.Item>
           <Stack.Item grow>
@@ -309,11 +276,11 @@ const ViewCharacter = (props) => {
                         </LabeledList.Item>
                       </LabeledList>
                       <Box mt="6px" />
-                      {formatFlavorText(overlay.ooc_notes_nsfw)}
+                      {renderFlavorText(overlay.ooc_notes_nsfw)}
                     </>
                   )}
                   {oocNotesIndex === 'SFW' && (
-                    formatFlavorText(overlay.ooc_notes)
+                    renderFlavorText(overlay.ooc_notes)
                   )}
                 </Section>
               </Stack.Item>

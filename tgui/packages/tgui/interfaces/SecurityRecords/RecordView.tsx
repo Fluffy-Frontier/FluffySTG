@@ -13,16 +13,12 @@ import {
 
 import { CharacterPreview } from '../common/CharacterPreview';
 import { EditableText } from '../common/EditableText';
+import { renderFlavorText } from '../FlavorText';
 import { CRIMESTATUS2COLOR, CRIMESTATUS2DESC } from './constants';
 import { CrimeWatcher } from './CrimeWatcher';
 import { getSecurityRecord } from './helpers';
 import { RecordPrint } from './RecordPrint';
 import type { SecurityRecordsData } from './types';
-
-const formatFlavorText = (text: string) => {
-  if (!text) return null;
-  return <div dangerouslySetInnerHTML={{ __html: text }} />;
-};
 
 /** Views a selected record. */
 export const SecurityRecordView = (props) => {
@@ -232,14 +228,14 @@ const RecordInfo = (props) => {
             <LabeledList.Item label="General Records">
               <Box maxWidth="100%" preserveWhitespace>
                 {past_general_records
-                  ? formatFlavorText(past_general_records)
+                  ? renderFlavorText(past_general_records)
                   : 'N/A'}
               </Box>
             </LabeledList.Item>
             <LabeledList.Item label="Past Security Records">
               <Box maxWidth="100%" preserveWhitespace>
                 {past_security_records
-                  ? formatFlavorText(past_security_records)
+                  ? renderFlavorText(past_security_records)
                   : 'N/A'}
               </Box>
             </LabeledList.Item>

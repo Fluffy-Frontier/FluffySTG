@@ -17,6 +17,7 @@ import {
   Tooltip,
 } from 'tgui-core/components';
 
+import { renderFlavorText } from '../FlavorText';
 import { getSecurityRecord } from './helpers';
 import { type Crime, SECURETAB, type SecurityRecordsData } from './types';
 
@@ -150,9 +151,7 @@ const CrimeDisplay = ({ item }: { item: Crime }) => {
         <Box color="label" mt={1} mb={1}>
           Details:
         </Box>
-        <BlockQuote>
-          <div dangerouslySetInnerHTML={{ __html: details }} />
-        </BlockQuote>
+        <BlockQuote>{renderFlavorText(details)}</BlockQuote>
 
         {!editing ? (
           <Box mt={2}>

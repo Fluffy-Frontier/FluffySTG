@@ -11,6 +11,7 @@ import {
   Tooltip,
 } from 'tgui-core/components';
 
+import { renderFlavorText } from '../FlavorText';
 import { getMedicalRecord } from './helpers';
 import type { MedicalNote, MedicalRecordData } from './types';
 
@@ -73,9 +74,7 @@ export const NoteKeeper = (props) => {
           <Box color="label" mb={1} mt={1}>
             Content:
           </Box>
-          <BlockQuote>
-            <div dangerouslySetInnerHTML={{ __html: selectedNote.content }} />
-          </BlockQuote>
+          <BlockQuote>{renderFlavorText(selectedNote.content)}</BlockQuote>
         </>
       )}
     </Section>

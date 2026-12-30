@@ -6,7 +6,6 @@
  *
  *   +bold+
  *   _underline_
- *   ~strikethrough~
  *   %RRGGBB colored text&/      (color tag; if &/ is missing, the color applies
  *                                until the end of the line. No <> characters,
  *                                since flavor text input strips them)
@@ -14,6 +13,11 @@
  *   #Heading                    (a line starting with # becomes a big heading, like <h1>)
  *   \marker                     (backslash escape: \+ \_ \~ \% \& \# \( produce
  *                                a literal marker instead of starting a tag)
+ *
+ * NOTE: ~strikethrough~ was dropped on purpose: DOMPurify's default allow-list
+ * in tgui/sanitize.ts does not carry the <s> tag, so strikethrough was either
+ * rendered as literal markup or stripped in the browser. \~ still unescapes,
+ * so old text keeps its literal tildes.
  *
  * IMPLEMENTATION: pass-based parser.
  *
@@ -24,32 +28,36 @@
  * same technique say.dm uses for message emphasis (|bold|, _italic_).
  *
  * Pass order (HTML mode):
- *   0. html-escape  < >            -> &lt; &gt;   (user content, see below)
+ *   0. html-escape  < >            -> &lt; &gt;   (user content, once, see below)
  *   1. color      %RRGGBB ... &/   -> <span style='color:#RRGGBB'> ... </span>
  *   2. bold       +...+            -> <b>...</b>
  *   3. underline  _..._            -> <u>...</u>
- *   4. strike     ~...~            -> <s>...</s>
- *   5. linkify    http...          -> <a href=...>...</a> (URL is escaped)
- *   6. unescape   \marker          -> marker
+ *   4. linkify    http...          -> <a href=...>...</a> (URL is escaped)
+ *   5. unescape   \marker          -> marker
  *
  * SECURITY: the tgui interfaces render the parser output with
  * dangerouslySetInnerHTML, and the to_chat record branches render it into
  * the BYOND output window. The flavor/notes input fields strip < > on the
  * client, but that is not server-side validation, so the parser must not
  * trust its input:
- *   - flavor_markup_inline() escapes < and > in user content before any
- *     pass runs, so content can never close a generated tag or open a new
- *     one. Only < and > are escaped (not & or the markers), which keeps
- *     &/ color closes and \escapes working and makes the escape idempotent
- *     across recursive calls.
+ *   - parse_flavor_markup_line() escapes < and > in user content once, before
+ *     any pass runs, so content can never close a generated tag or open a new
+ *     one. Only < and > are escaped (not & or the markers), which keeps &/ color
+ *     closes and \escapes working. Escaping deliberately does NOT happen in
+ *     flavor_markup_inline(): the recursive calls there receive HTML the outer
+ *     passes already generated, and escaping it again would print those tags as
+ *     visible text (~+bold+~ used to come out as &lt;b&gt;bold&lt;/b&gt;).
  *   - flavor_markup_linkify() escapes the URL (' " &) before inserting it
  *     into href='...' and the link text, so a quote inside the URL cannot
  *     close the href attribute and inject extra attributes (e.g.
  *     http://x.com/'onmouseover='alert(1)).
+ *   - on the tgui side every render site runs the result through
+ *     sanitizeText() (tgui/sanitize.ts, DOMPurify) with an explicit allow-list,
+ *     so anything the parser let through is stripped in the browser.
  *
  * Pass order (plain mode, used for the examine preview):
  *   1. color      %RRGGBB ... &/   -> content only
- *   2. bold/underline/strike       -> content only
+ *   2. bold/underline              -> content only
  *   3. unescape   \marker          -> marker
  *   (no linkify - the preview is plain text)
  *
@@ -83,9 +91,12 @@
 	return output
 
 /// Handles line-level markup: # headings and (centered) lines.
+/// `line` is raw user content, so < and > are escaped here, once, before any
+/// inline pass sees it (see the SECURITY note above).
 /proc/parse_flavor_markup_line(line, plain = FALSE)
 	if(!length(line))
 		return ""
+	line = flavor_markup_escape_content(line)
 	// Heading: a line starting with # (but not \#)
 	if(copytext_char(line, 1, 2) == "#" && copytext_char(line, 2, 3) != "\\")
 		var/header_text = copytext_char(line, 2)
@@ -100,21 +111,32 @@
 		return "<div style='text-align:center'>[flavor_markup_inline(centered_text)]</div>"
 	return flavor_markup_inline(line, 0, plain)
 
+/// Escapes the raw HTML-significant characters of user content.
+///
+/// FLUFFY FRONTIER EDIT - SECURITY. Called exactly once per line, from
+/// parse_flavor_markup_line(). Deliberately NOT called from
+/// flavor_markup_inline(): nested calls operate on HTML the outer passes have
+/// already generated, and escaping it again turns those tags into visible
+/// text instead of markup.
+///
+/// Only < and > are escaped: markers, & and backslashes are left alone so
+/// &/ color closes and \escapes keep working.
+/proc/flavor_markup_escape_content(text)
+	if(!findtext_char(text, "<") && !findtext_char(text, ">"))
+		return text
+	var/output = replacetext(text, "<", "&lt;")
+	output = replacetext(output, ">", "&gt;")
+	return output
+
 /// Runs every inline pass over one line of text.
+/// `text` is expected to be ALREADY HTML-escaped (see
+/// flavor_markup_escape_content()): the recursive calls below feed it generated
+/// HTML on purpose, so escaping here again would break nested tags.
 /// depth guards against runaway recursion (each pass recurses into content).
 /proc/flavor_markup_inline(text, depth = 0, plain = FALSE)
 	if(!length(text) || depth > FLAVOR_MARKUP_MAX_DEPTH)
 		return text
 	var/output = text
-
-	// Pass 0: escape raw HTML-significant characters in user content so it
-	// cannot close a generated tag or inject markup (FLUFFY FRONTIER EDIT -
-	// SECURITY). Only < and > are escaped: markers, & and backslashes are
-	// left alone so &/ color closes and \escapes keep working, and the
-	// escape is idempotent for the recursive calls below.
-	if(findtext_char(output, "<") || findtext_char(output, ">"))
-		output = replacetext(output, "<", "&lt;")
-		output = replacetext(output, ">", "&gt;")
 
 	// Pass 1: color tags %RRGGBB ... &/ (or to end of line if &/ is missing)
 	output = flavor_markup_color_pass(output, plain, depth)
@@ -122,14 +144,12 @@
 	output = flavor_markup_pair_pass(output, "+", "b", plain, depth)
 	// Pass 3: underline _..._
 	output = flavor_markup_pair_pass(output, "_", "u", plain, depth)
-	// Pass 4: strikethrough ~...~
-	output = flavor_markup_pair_pass(output, "~", "s", plain, depth)
-	// Pass 5: linkify plain URLs (HTML mode only).
+	// Pass 4: linkify plain URLs (HTML mode only).
 	// Only at the top level (depth 0): nested calls already linkified their
 	// content, and running linkify again on generated HTML would corrupt it.
 	if(!plain && !depth)
 		output = flavor_markup_linkify(output)
-	// Pass 6: unescape \marker -> marker
+	// Pass 5: unescape \marker -> marker
 	output = flavor_markup_unescape(output)
 
 	return output
@@ -200,7 +220,7 @@
 
 /// Pair pass: MARKER content MARKER -> <tag>content</tag> (non-greedy, same
 /// marker). Recurses into the content so nested tags still get parsed.
-/// Used for +bold+, _underline_ and ~strikethrough~.
+/// Used for +bold+ and _underline_.
 /proc/flavor_markup_pair_pass(text, marker, html_tag, plain, depth)
 	var/output = ""
 	var/i = 1

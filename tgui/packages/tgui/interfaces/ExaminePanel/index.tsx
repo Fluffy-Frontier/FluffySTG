@@ -1,45 +1,12 @@
 // THIS IS A NOVA SECTOR UI FILE
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { Button, ByondUi, Section, Stack } from 'tgui-core/components';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
+import { renderFlavorText } from '../FlavorText';
 import type { ExaminePanelData } from './data';
-
-function formatURLs(text: string) {
-  if (!text) return;
-  const parts: ReactNode[] = [];
-  const regex = /https?:\/\/[^\s/$.?#].[^\s]*/gi;
-  let lastIndex = 0;
-
-  text.replace(regex, (url, index) => {
-    parts.push(text.substring(lastIndex, index));
-    parts.push(
-      <a
-        style={{
-          color: '#0591e3',
-          textDecoration: 'none',
-          borderBottom: 'solid 1.25px',
-        }}
-        href={url}
-      >
-        {url}
-      </a>,
-    );
-    lastIndex = index + url.length;
-    return url;
-  });
-
-  parts.push(text.substring(lastIndex));
-
-  return <div>{parts}</div>;
-}
-
-function formatFlavorText(text: string) {
-  if (!text) return null;
-  return <div dangerouslySetInnerHTML={{ __html: text }} />;
-}
 
 export function ExaminePanel(props) {
   const { data } = useBackend<ExaminePanelData>();
@@ -135,8 +102,8 @@ export function ExaminePanel(props) {
                     </>
                   }
                 >
-                  {flavorTextIndex === 'SFW' && formatFlavorText(flavor_text)}
-                  {flavorTextIndex === 'NSFW' && formatFlavorText(flavor_text_nsfw)}
+                  {flavorTextIndex === 'SFW' && renderFlavorText(flavor_text)}
+                  {flavorTextIndex === 'NSFW' && renderFlavorText(flavor_text_nsfw)}
                 </Section>
               </Stack.Item>
               <Stack.Item grow>
@@ -221,10 +188,10 @@ export function ExaminePanel(props) {
                               {'\n\n'}
                             </Stack.Item>
                           )}
-                          {formatFlavorText(ooc_notes)}
+                          {renderFlavorText(ooc_notes)}
                         </Stack.Item>
                       )}
-                      {oocNotesIndex === 'NSFW' && formatFlavorText(ooc_notes_nsfw)}
+                      {oocNotesIndex === 'NSFW' && renderFlavorText(ooc_notes_nsfw)}
                     </Section>
                   </Stack.Item>
                   <Stack.Item grow basis={0}>
@@ -239,7 +206,7 @@ export function ExaminePanel(props) {
                       }
                     >
                       {custom_species
-                        ? formatFlavorText(custom_species_lore)
+                        ? renderFlavorText(custom_species_lore)
                         : 'Just a normal space dweller.'}
                     </Section>
                   </Stack.Item>

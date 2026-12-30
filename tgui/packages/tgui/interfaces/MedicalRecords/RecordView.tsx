@@ -14,6 +14,7 @@ import {
 import { useBackend } from '../../backend';
 import { CharacterPreview } from '../common/CharacterPreview';
 import { EditableText } from '../common/EditableText';
+import { renderFlavorText } from '../FlavorText';
 import {
   MENTALSTATUS2COLOR,
   MENTALSTATUS2DESC,
@@ -25,11 +26,6 @@ import {
 import { getMedicalRecord, getQuirkStrings } from './helpers';
 import { NoteKeeper } from './NoteKeeper';
 import type { MedicalRecordData } from './types';
-
-const formatFlavorText = (text: string) => {
-  if (!text) return null;
-  return <div dangerouslySetInnerHTML={{ __html: text }} />;
-};
 
 /** Views a selected record. */
 export const MedicalRecordView = (props) => {
@@ -277,14 +273,14 @@ export const MedicalRecordView = (props) => {
             <LabeledList.Item label="General Records">
               <Box maxWidth="100%" preserveWhitespace>
                 {past_general_records
-                  ? formatFlavorText(past_general_records)
+                  ? renderFlavorText(past_general_records)
                   : 'N/A'}
               </Box>
             </LabeledList.Item>
             <LabeledList.Item label="Past Medical Records">
               <Box maxWidth="100%" preserveWhitespace>
                 {past_medical_records
-                  ? formatFlavorText(past_medical_records)
+                  ? renderFlavorText(past_medical_records)
                   : 'N/A'}
               </Box>
             </LabeledList.Item>
