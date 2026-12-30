@@ -238,8 +238,7 @@ const ViewCharacter = (props) => {
               {/* FLUFFY FRONTIER REMOVAL END */}
               {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
               {flavorTextIndex === 'SFW' && renderFlavorText(overlay.flavor_text)}
-              {flavorTextIndex === 'NSFW' &&
-                renderFlavorText(overlay.flavor_text_nsfw)}
+              {flavorTextIndex === 'NSFW' && renderFlavorText(overlay.flavor_text_nsfw)}
               {/* FLUFFY FRONTIER ADDITION END */}
             </Section>
           </Stack.Item>
@@ -313,22 +312,16 @@ const ViewCharacter = (props) => {
                         </LabeledList.Item>
                       </LabeledList>
                       <Box mt="6px" />
-                      {/* FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: the line below is replaced by renderFlavorText() */}
                       {/* {formatURLs(overlay.ooc_notes_nsfw)} */}
-                      {/* FLUFFY FRONTIER REMOVAL END */}
-                      {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
+                      {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
                       {renderFlavorText(overlay.ooc_notes_nsfw)}
-                      {/* FLUFFY FRONTIER ADDITION END */}
                     </>
                   )}
-                  {/* FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: the line below is replaced by renderFlavorText() */}
                   {/* {oocNotesIndex === 'SFW' && formatURLs(overlay.ooc_notes)} */}
-                  {/* FLUFFY FRONTIER REMOVAL END */}
+                  {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
                   {oocNotesIndex === 'SFW' && (
                     renderFlavorText(overlay.ooc_notes)
                   )}
-                  {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
-                  {/* FLUFFY FRONTIER ADDITION END */}
                 </Section>
               </Stack.Item>
               <Stack.Item grow>

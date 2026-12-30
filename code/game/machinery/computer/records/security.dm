@@ -115,7 +115,7 @@
 				author = crime.author,
 				crime_ref = REF(crime),
 				// details = crime.details,
-				details = parse_flavor_markup(crime.details), // FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse crime details markup to HTML for tgui rendering. ORIGINAL: details = crime.details,
+				details = parse_flavor_markup(crime.details), // FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse crime details markup to HTML for tgui rendering
 				name = crime.name,
 				time = crime.time,
 				valid = crime.valid,

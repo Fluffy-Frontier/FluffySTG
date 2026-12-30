@@ -48,7 +48,7 @@
 			notes += list(list(
 				author = note.author,
 				// content = note.content,
-				content = parse_flavor_markup(note.content), // FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse note markup to HTML for tgui rendering. ORIGINAL: content = note.content,
+				content = parse_flavor_markup(note.content), // FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse note markup to HTML for tgui rendering
 				note_ref = REF(note),
 				time = note.time,
 			))

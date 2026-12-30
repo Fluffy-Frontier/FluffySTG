@@ -195,16 +195,12 @@ export function ExaminePanel(props) {
                               {'\n\n'}
                             </Stack.Item>
                           )}
-                          {/* FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: the lines below are replaced by renderFlavorText() */}
-                          {/* {formatURLs(ooc_notes)} */}
-                          {/* {oocNotesIndex === 'NSFW' && formatURLs(ooc_notes_nsfw)} */}
-                          {/* FLUFFY FRONTIER REMOVAL END */}
-                          {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
+                          {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
                           {renderFlavorText(ooc_notes)}
                         </Stack.Item>
                       )}
+                      {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
                       {oocNotesIndex === 'NSFW' && renderFlavorText(ooc_notes_nsfw)}
-                      {/* FLUFFY FRONTIER ADDITION END */}
                     </Section>
                   </Stack.Item>
                   <Stack.Item grow basis={0}>
@@ -218,14 +214,10 @@ export function ExaminePanel(props) {
                           : 'No Custom Species!'
                       }
                     >
-                      {/* FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: the line below is replaced by renderFlavorText() */}
-                      {/* {custom_species ? formatURLs(custom_species_lore) : 'Just a normal space dweller.'} */}
-                      {/* FLUFFY FRONTIER REMOVAL END */}
-                      {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
+                      {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
                       {custom_species
                         ? renderFlavorText(custom_species_lore)
                         : 'Just a normal space dweller.'}
-                      {/* FLUFFY FRONTIER ADDITION END */}
                     </Section>
                   </Stack.Item>
                 </Stack>
