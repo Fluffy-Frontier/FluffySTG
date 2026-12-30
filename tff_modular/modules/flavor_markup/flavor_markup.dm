@@ -273,7 +273,7 @@
 /proc/is_flavor_markup_hex(hex_string)
 	var/static/list/hex_characters = list("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f")
 	for(var/i = 1 to length(hex_string))
-		if(!(lowertext(copytext(hex_string, i, i + 1)) in hex_characters))
+		if(!(LOWER_TEXT(copytext(hex_string, i, i + 1)) in hex_characters))
 			return FALSE
 	return TRUE
 
