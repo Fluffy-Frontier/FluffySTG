@@ -10,17 +10,17 @@
 	icon_state = "sharknofin"
 
 /datum/sprite_accessory/tails/mammal/fish_simple
-	name = "Simple (Fish Infusion, 2 colors)"
+	name = "Simple (Fish Infusion, 3 colors)"
 	icon = 'tff_modular/modules/customization/icons/tails_tg.dmi'
 	icon_state = "simple"
 
 /datum/sprite_accessory/tails/mammal/fish_crescent
-	name = "Crescent (Fish Infusion, 2 colors)"
+	name = "Crescent (Fish Infusion, 3 colors)"
 	icon = 'tff_modular/modules/customization/icons/tails_tg.dmi'
 	icon_state = "crescent"
 
 /datum/sprite_accessory/tails/mammal/fish_long
-	name = "Long (Fish Infusion, 2 colors)"
+	name = "Long (Fish Infusion, 3 colors)"
 	icon = 'tff_modular/modules/customization/icons/tails_tg.dmi'
 	icon_state = "long"
 	center = TRUE
