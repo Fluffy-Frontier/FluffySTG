@@ -64913,6 +64913,10 @@
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
+"vYX" = (
+/obj/machinery/photocopier/prebuilt,
+/turf/open/floor/iron,
+/area/station/security/prison)
 "vZb" = (
 /obj/machinery/disposal/bin{
 	desc = "A pneumatic waste disposal unit. This one leads to the morgue.";
@@ -68524,8 +68528,12 @@
 /area/station/engineering/atmos)
 "xkY" = (
 /obj/structure/table,
-/obj/item/instrument/harmonica,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/fax{
+	fax_name = "Prison Wing";
+	name = "Prison Wing Fax Machine";
+	pixel_y = 2
+	},
 /turf/open/floor/iron,
 /area/station/security/prison)
 "xld" = (
@@ -92150,7 +92158,7 @@ aaa
 rrt
 aaa
 suD
-iFz
+vYX
 jmv
 iFz
 fhP

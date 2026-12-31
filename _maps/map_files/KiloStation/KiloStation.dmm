@@ -5354,6 +5354,16 @@
 	},
 /turf/open/floor/iron,
 /area/station/security/courtroom)
+"bNI" = (
+/obj/structure/cable,
+/obj/structure/table,
+/obj/machinery/fax{
+	fax_name = "Prison Wing";
+	name = "Prison Wing Fax Machine";
+	pixel_y = 2
+	},
+/turf/open/floor/iron,
+/area/station/security/prison)
 "bNO" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 8
@@ -20319,6 +20329,7 @@
 	c_tag = "Prison Cells";
 	network = list("ss13","prison")
 	},
+/obj/machinery/photocopier/prebuilt,
 /turf/open/floor/iron,
 /area/station/security/prison)
 "gDe" = (
@@ -83721,7 +83732,7 @@ aeu
 aeU
 aeU
 mWy
-ssF
+bNI
 goj
 eCu
 goj

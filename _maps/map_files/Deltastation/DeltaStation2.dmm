@@ -32797,6 +32797,11 @@
 /obj/structure/table,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/fax{
+	fax_name = "Prison Wing";
+	name = "Prison Wing Fax Machine";
+	pixel_y = 2
+	},
 /turf/open/floor/iron,
 /area/station/security/prison)
 "ibh" = (
@@ -95122,7 +95127,7 @@
 /turf/open/floor/iron,
 /area/station/security/checkpoint/arrivals)
 "xxf" = (
-/obj/item/kirbyplants/random,
+/obj/machinery/photocopier/prebuilt,
 /turf/open/floor/iron,
 /area/station/security/prison)
 "xxj" = (

@@ -3248,6 +3248,7 @@
 	network = list("ss13","Security","prison");
 	c_tag = "Security - Prison Main North-West"
 	},
+/obj/machinery/photocopier/prebuilt,
 /turf/open/floor/iron,
 /area/station/security/prison)
 "auc" = (
@@ -69360,6 +69361,15 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/carpet,
 /area/station/command/heads_quarters/hos)
+"wHP" = (
+/obj/structure/table,
+/obj/machinery/fax{
+	fax_name = "Prison Wing";
+	name = "Prison Wing Fax Machine";
+	pixel_y = 2
+	},
+/turf/open/floor/iron,
+/area/station/security/prison)
 "wHT" = (
 /turf/closed/wall/r_wall,
 /area/station/command/heads_quarters/hop)
@@ -90694,7 +90704,7 @@ fZX
 eWr
 gvI
 hXK
-kHT
+wHP
 mIN
 ezb
 rBz
