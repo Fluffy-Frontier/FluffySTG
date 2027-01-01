@@ -47,8 +47,7 @@
 		for(var/datum/medical_note/note in target.medical_notes)
 			notes += list(list(
 				author = note.author,
-				// content = note.content,
-				content = parse_flavor_markup(note.content), // FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse note markup to HTML for tgui rendering
+				content = parse_flavor_markup(note.content), // FLUFFY FRONTIER EDIT - FLAVOR MARKUP: parse note markup to HTML for tgui rendering. ORIGINAL: content = note.content,
 				note_ref = REF(note),
 				time = note.time,
 			))
