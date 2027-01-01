@@ -83,7 +83,7 @@
 		return ""
 	var/list/lines = splittext(text, "\n")
 	var/output = ""
-	for(var/line as anything in lines)
+	for(var/line in lines)
 		output += "[parse_flavor_markup_line(line, plain)]<br>"
 	// strip the trailing <br>
 	if(length(output) > 4)
