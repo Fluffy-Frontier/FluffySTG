@@ -1,40 +1,13 @@
 // THIS IS A NOVA SECTOR UI FILE
-import { type ReactNode, useState } from 'react';
+// import { type ReactNode, useState } from 'react'; // FLUFFY FRONTIER EDIT - FLAVOR MARKUP: ReactNode is no longer needed, formatURLs was removed. ORIGINAL: import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { Button, ByondUi, Section, Stack } from 'tgui-core/components';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
+import { renderFlavorText } from '../FlavorText'; // FLUFFY FRONTIER ADDITION - FLAVOR MARKUP: shared renderer that sanitizes parser output with DOMPurify
 import type { ExaminePanelData } from './data';
-
-function formatURLs(text: string) {
-  if (!text) return;
-  const parts: ReactNode[] = [];
-  const regex = /https?:\/\/[^\s/$.?#].[^\s]*/gi;
-  let lastIndex = 0;
-
-  text.replace(regex, (url, index) => {
-    parts.push(text.substring(lastIndex, index));
-    parts.push(
-      <a
-        style={{
-          color: '#0591e3',
-          textDecoration: 'none',
-          borderBottom: 'solid 1.25px',
-        }}
-        href={url}
-      >
-        {url}
-      </a>,
-    );
-    lastIndex = index + url.length;
-    return url;
-  });
-
-  parts.push(text.substring(lastIndex));
-
-  return <div>{parts}</div>;
-}
 
 export function ExaminePanel(props) {
   const { data } = useBackend<ExaminePanelData>();
@@ -130,8 +103,14 @@ export function ExaminePanel(props) {
                     </>
                   }
                 >
-                  {flavorTextIndex === 'SFW' && formatURLs(flavor_text)}
-                  {flavorTextIndex === 'NSFW' && formatURLs(flavor_text_nsfw)}
+                  {/* FLUFFY FRONTIER REMOVAL START - FLAVOR MARKUP: both lines below are replaced by renderFlavorText() */}
+                  {/* {flavorTextIndex === 'SFW' && formatURLs(flavor_text)} */}
+                  {/* {flavorTextIndex === 'NSFW' && formatURLs(flavor_text_nsfw)} */}
+                  {/* FLUFFY FRONTIER REMOVAL END */}
+                  {/* FLUFFY FRONTIER ADDITION START - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
+                  {flavorTextIndex === 'SFW' && renderFlavorText(flavor_text)}
+                  {flavorTextIndex === 'NSFW' && renderFlavorText(flavor_text_nsfw)}
+                  {/* FLUFFY FRONTIER ADDITION END */}
                 </Section>
               </Stack.Item>
               <Stack.Item grow>
@@ -216,10 +195,12 @@ export function ExaminePanel(props) {
                               {'\n\n'}
                             </Stack.Item>
                           )}
-                          {formatURLs(ooc_notes)}
+                          {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
+                          {renderFlavorText(ooc_notes)}
                         </Stack.Item>
                       )}
-                      {oocNotesIndex === 'NSFW' && formatURLs(ooc_notes_nsfw)}
+                      {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
+                      {oocNotesIndex === 'NSFW' && renderFlavorText(ooc_notes_nsfw)}
                     </Section>
                   </Stack.Item>
                   <Stack.Item grow basis={0}>
@@ -233,8 +214,9 @@ export function ExaminePanel(props) {
                           : 'No Custom Species!'
                       }
                     >
+                      {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() replaces the old formatURLs() helper */}
                       {custom_species
-                        ? formatURLs(custom_species_lore)
+                        ? renderFlavorText(custom_species_lore)
                         : 'Just a normal space dweller.'}
                     </Section>
                   </Stack.Item>

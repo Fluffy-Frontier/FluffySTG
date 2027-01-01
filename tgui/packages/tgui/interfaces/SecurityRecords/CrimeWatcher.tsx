@@ -17,6 +17,7 @@ import {
   Tooltip,
 } from 'tgui-core/components';
 
+import { renderFlavorText } from '../FlavorText'; // FLUFFY FRONTIER ADDITION - FLAVOR MARKUP: shared renderer that sanitizes parser output with DOMPurify
 import { getSecurityRecord } from './helpers';
 import { type Crime, SECURETAB, type SecurityRecordsData } from './types';
 
@@ -150,7 +151,8 @@ const CrimeDisplay = ({ item }: { item: Crime }) => {
         <Box color="label" mt={1} mb={1}>
           Details:
         </Box>
-        <BlockQuote>{details}</BlockQuote>
+        {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: render crime details markup through renderFlavorText(). ORIGINAL: <BlockQuote>{details}</BlockQuote> */}
+        <BlockQuote>{renderFlavorText(details)}</BlockQuote>
 
         {!editing ? (
           <Box mt={2}>

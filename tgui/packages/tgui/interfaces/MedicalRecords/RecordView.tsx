@@ -14,6 +14,7 @@ import {
 import { useBackend } from '../../backend';
 import { CharacterPreview } from '../common/CharacterPreview';
 import { EditableText } from '../common/EditableText';
+import { renderFlavorText } from '../FlavorText'; // FLUFFY FRONTIER ADDITION - FLAVOR MARKUP: shared renderer that sanitizes parser output with DOMPurify
 import {
   MENTALSTATUS2COLOR,
   MENTALSTATUS2DESC,
@@ -271,12 +272,20 @@ export const MedicalRecordView = (props) => {
             {/* NOVA EDIT START - RP Records (Not pretty but it's there) */}
             <LabeledList.Item label="General Records">
               <Box maxWidth="100%" preserveWhitespace>
-                {past_general_records || 'N/A'}
+                {/* {past_general_records || 'N/A'} */}
+                {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() renders the record markup instead of plain text */}
+                {past_general_records
+                  ? renderFlavorText(past_general_records)
+                  : 'N/A'}
               </Box>
             </LabeledList.Item>
             <LabeledList.Item label="Past Medical Records">
               <Box maxWidth="100%" preserveWhitespace>
-                {past_medical_records || 'N/A'}
+                {/* {past_medical_records || 'N/A'} */}
+                {/* FLUFFY FRONTIER EDIT - FLAVOR MARKUP: renderFlavorText() renders the record markup instead of plain text */}
+                {past_medical_records
+                  ? renderFlavorText(past_medical_records)
+                  : 'N/A'}
               </Box>
             </LabeledList.Item>
             {/* NOVA EDIT END */}
