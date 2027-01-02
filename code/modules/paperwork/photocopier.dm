@@ -216,6 +216,10 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks()) // FLUFFY FRONTIER CHANGE - 
 	if(GLOB.paper_blanks)
 		for(var/blank_id in GLOB.paper_blanks)
 			var/list/paper_blank = GLOB.paper_blanks[blank_id]
+			// FLUFFY FRONTIER ADDITION START
+			if(!allow_admin_blanks && paper_blank["is_admin"])
+				continue
+			// FLUFFY FRONTIER ADDITION END
 			blank_infos += list(list(
 				name = paper_blank["name"],
 				category = paper_blank["category"],
